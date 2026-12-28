@@ -22,7 +22,8 @@ button[aria-pressed=true]{background:#1d232b;color:#fff}
 <div id="panel"><h1>Pedal seti</h1><p>Kavram modeli, baskıya hazır değil. <span class="fare">Sürükle: döndür, tekerlek: yakınlaş, sağ tuş: kaydır.</span><span class="dokun">Tek parmak: döndür, iki parmak: yakınlaş.</span></p>
 <div id="sekme"></div><div id="pedler"></div>
 <div id="ozel"></div>
-<p class="not">Grafik: yatay pedal yolu, dikey basma kuvveti. <b>Temsilidir</b>; yay ve TPU sertliği daha ölçülmedi, her pedal kendi ölçeğinde.</p>
+<p class="not">Grafik: yatay pedal yolu, dikey basma kuvveti. <b>Temsilidir</b>; amortisör ve TPU sertliği daha ölçülmedi, her pedal kendi ölçeğinde.</p>
+<p class="not">Amortisörün açık ve basılı boyu, yay çapı, delikleri ve uç kalınlıkları kumpas ölçüsüdür. İki delik merkezinin arası fotoğraftan çıkarıldı (yaklaşık ±0,6 mm).</p>
 <label for="ayir">Parçaları ayır</label><input id="ayir" type="range" min="0" max="100" value="0">
 <button id="oynat" aria-pressed="false">Oynat</button><button id="etiket" aria-pressed="true">İsimler</button><button id="seffaf" aria-pressed="false">Kulakları saydam yap</button><button id="yakin">Sensöre yaklaş</button><button id="genel">Genel görünüm</button></div>
 <script>/*LISANS*/</script>
@@ -37,12 +38,12 @@ ren.setPixelRatio(H.get('dpr')||devicePixelRatio); ren.setClearColor(0xe9edf1,1)
 sahne.add(new HemisphereLight(0xffffff,0x9aa4b0,2.2));
 for(const [x,y,z,g] of [[250,400,250,2.2],[-300,200,-100,1.0]]){const l=new DirectionalLight(0xffffff,g);l.position.set(x,y,z);sahne.add(l)}
 const PED=D.pedal, ADLAR=['debriyaj','fren','gaz'], RENK={debriyaj:'#7a52b3',fren:'#d8344f',gaz:'#1d8a4a'};
-const DL={debriyaj:+(H.get('delik')||2),fren:0,gaz:0}, bas={debriyaj:0,fren:0,gaz:0}, g0={debriyaj:K.AYAR0,fren:K.AYAR0,gaz:K.AYAR0};
-for(const a of ADLAR){bas[a]=+(H.get(a)||0);if(H.has('ayar'))g0[a]=+H.get('ayar')}
+const DL={debriyaj:+(H.get('delik')||2),fren:0,gaz:0}, bas={debriyaj:0,fren:0,gaz:0};
+for(const a of ADLAR)bas[a]=+(H.get(a)||0);
 let sec=H.get('sec')||'hepsi', tpu=1; const TPU=[['Yumuşak (düşük doluluk)',.5],['Orta',1],['Sert (yüksek doluluk)',1.7]];
 const GEO={};for(const h in D.geo){const [v,f]=D.geo[h];let g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(v,3));g.setIndex(f);g=g.toNonIndexed();g.computeVertexNormals();yumusat(g);g.computeBoundingBox();GEO[h]=g}
 const KG={},G={'':{ray:new Group()}};kok.add(G[''].ray);
-for(const a of ADLAR){KG[a]=new Group();kok.add(KG[a]);G[a]={};for(const g of ['sabit','kol','on','somun','arka','pul','yay','tpu','pim']){G[a][g]=new Group();KG[a].add(G[a][g])}}
+for(const a of ADLAR){KG[a]=new Group();kok.add(KG[a]);G[a]={};for(const g of ['sabit','kol','on','arka','yay','tpu','pim']){G[a][g]=new Group();KG[a].add(G[a][g])}}
 const PR=D.parca.map(p=>{const m=new Mesh(GEO[p.g],new MeshStandardMaterial({color:p.renk,roughness:.6,metalness:.05,side:DoubleSide}));G[p.ped][p.grup].add(m);return {...p,m}});
 // Küçük açılı komşu yüzleri yumuşat, keskin kenarları koru
 function yumusat(g){const p=g.attributes.position.array,n=g.attributes.normal.array,M=new Map(),o=n.slice();
@@ -50,10 +51,11 @@ function yumusat(g){const p=g.attributes.position.array,n=g.attributes.normal.ar
   for(const L of M.values())for(const i of L){let x=0,y=0,z=0;for(const j of L)if(n[i]*n[j]+n[i+1]*n[j+1]+n[i+2]*n[j+2]>.85){x+=n[j];y+=n[j+1];z+=n[j+2]}
     const l=Math.hypot(x,y,z)||1;o[i]=x/l;o[i+1]=y/l;o[i+2]=z/l}
   n.set(o)}
-function kin(ad,a){const c=PED[ad],t=a*Math.PI/180,[v,u]=c.P,p=[K.MIL[0]+u*Math.sin(t)+v*Math.cos(t),K.MIL[1]+u*Math.cos(t)-v*Math.sin(t)],R=c.delik[DL[ad]],y=R[0]-p[0],z=R[1]-p[1],L=Math.hypot(y,z);
-  const ez=c.tpu?Math.max(0,K.GOVDE_UC+c.boru-L):0;
-  return{p,R,L,y:y/L,z:z/L,ez,yl:L-(c.arka0-ez)-K.PUL_K-K.SOMUN0-K.SOMUN_K-g0[ad],kol:((p[1]-K.MIL[1])*y-(p[0]-K.MIL[0])*z)/L}}
-function kuvvet(ad,a){const c=PED[ad],k=kin(ad,a);let f=c.k*(c.serbest-k.yl);if(k.ez)f+=c.tpu*TPU[tpu][1]*(k.ez+.06*k.ez*k.ez);return f*k.kol/c.kaldirac}
+function don([v,u],a){const t=a*Math.PI/180;return[u*Math.sin(t)+v*Math.cos(t),u*Math.cos(t)-v*Math.sin(t)]}
+function kin(ad,a){const c=PED[ad],q=don(c.P,a),p=[K.MIL[0]+q[0],K.MIL[1]+q[1]],R=c.delik[DL[ad]],y=R[0]-p[0],z=R[1]-p[1],L=Math.hypot(y,z);
+  let ez=0;if(c.tpu)ez=Math.max(0,Math.max(...[-1,1].map(i=>{const w=don([c.itV,c.itU+i*K.ITICI_R],a);return w[0]*c.eksen[0]+w[1]*c.eksen[1]}))-c.s0);
+  return{p,R,L,y:y/L,z:z/L,ez,kol:(q[1]*y-q[0]*z)/L}}
+function kuvvet(ad,a){const c=PED[ad],k=kin(ad,a);let m=c.yer.length*K.K_YAY*(K.LA-k.L+K.ON_YUK)*k.kol;if(k.ez)m+=c.tpu*TPU[tpu][1]*(k.ez+.06*k.ez*k.ez)*c.yan0;return m/c.kaldirac}
 const aci=(ad,y)=>K.BIRAK+PED[ad].strok*y/100;
 function yer(g,x,y,z,dy,dz){ // yerel z -> (0,dy,dz), yerel x sabit
   g.position.set(x,y,z); g.rotation.set(Math.atan2(-dy,dz),0,0)}
@@ -63,44 +65,48 @@ for(const [k,t] of [['hepsi','Hepsi'],...ADLAR.map(a=>[a,PED[a].ad])]){const b=d
 const UI={};
 for(const a of ADLAR){const d=document.createElement('div');d.className='ped';d.innerHTML=`<label for="b_${a}"><span style="color:${RENK[a]}">${PED[a].ad}</span><small></small></label><input id="b_${a}" type="range" min="0" max="100" style="accent-color:${RENK[a]}"><svg class="graf" viewBox="0 0 300 64"><path fill="none" stroke="#c4ccd4" d="M4 4V58H296"/><path class="c" fill="none" stroke-width="2.5" stroke="${RENK[a]}"/><circle r="5" fill="${RENK[a]}" stroke="#fff" stroke-width="1.5"/></svg>`;
   $('pedler').append(d);UI[a]={d,s:d.querySelector('input'),t:d.querySelector('small'),c:d.querySelector('.c'),o:d.querySelector('circle'),svg:d.querySelector('svg')};UI[a].s.value=bas[a];UI[a].s.oninput=e=>{dur();bas[a]=+e.target.value;guncelle()}}
-// Dikey ölçek: seçili delikte, en sıkı ayarda ve en sert TPU ile ulaşılan en büyük kuvvet
-const OL={};function olcek(a){const n=a+DL[a];if(OL[n])return OL[n];const s=g0[a],t=tpu;g0[a]=K.AYAR_MAX;tpu=2;let m=0;for(let i=0;i<=50;i++)m=Math.max(m,kuvvet(a,aci(a,i*2)));g0[a]=s;tpu=t;return OL[n]=m}
-const DELIK=['Alt delik: düz yay hissi','Orta delik: hafif yumuşama','Üst delik: belirgin hafifleme'];
+// Dikey ölçek: seçili delikte, en sert TPU ile ulaşılan en büyük kuvvet
+const OL={};function olcek(a){const n=a+DL[a];if(OL[n])return OL[n];const t=tpu;tpu=2;let m=0;for(let i=0;i<=50;i++)m=Math.max(m,kuvvet(a,aci(a,i*2)));tpu=t;return OL[n]=m}
+const DELIK=['Alt delik: hafifleme yok','Orta delik: hafif yumuşama','Üst delik: belirgin hafifleme'];
+const AMT={debriyaj:'2 amortisör yan yana',fren:'1 amortisör ve TPU',gaz:'1 amortisör, iki kolun arasında'};
 function ozelPanel(){const o=$('ozel');o.innerHTML='';if(sec==='hepsi')return;
-  const l=document.createElement('label');l.textContent='Ön gerilim somunu';const s=document.createElement('input');s.type='range';s.min=0;s.max=K.AYAR_MAX;s.step=.5;s.value=g0[sec];s.id='ongerilim';l.htmlFor=s.id;s.oninput=()=>{g0[sec]=+s.value;guncelle()};o.append(l,s);
+  const n=document.createElement('p');n.className='not';n.id='amt';o.append(n);
   const sc=sec==='debriyaj'?DELIK:sec==='fren'?TPU.map(t=>'TPU: '+t[0]):null;if(!sc)return;
-  const q=document.createElement('select');q.setAttribute('aria-label',sec==='fren'?'TPU sertliği':'Yay deliği');sc.forEach((t,i)=>q.add(new Option(t,i)));q.value=sec==='fren'?tpu:DL.debriyaj;q.onchange=()=>{if(sec==='fren')tpu=+q.value;else DL.debriyaj=+q.value;guncelle()};o.append(q)}
-const HIS={gaz:()=>'eşit ve hafif artış',fren:k=>k.ez>0?'TPU devrede, sertleşti':'yay sıkışıyor',debriyaj:()=>{const a=aci('debriyaj',bas.debriyaj);return DL.debriyaj===0?'düz yay hissi':kuvvet('debriyaj',a+.3)<kuvvet('debriyaj',a)?'kavrama geçildi, hafifliyor':'sertleşiyor'}};
+  const q=document.createElement('select');q.setAttribute('aria-label',sec==='fren'?'TPU sertliği':'Arka destek deliği');sc.forEach((t,i)=>q.add(new Option(t,i)));q.value=sec==='fren'?tpu:DL.debriyaj;q.onchange=()=>{if(sec==='fren')tpu=+q.value;else DL.debriyaj=+q.value;guncelle()};o.append(q)}
+const HIS={gaz:()=>'eşit ve hafif artış',fren:k=>k.ez>0?'TPU devrede, sertleşti':'amortisör sıkışıyor',debriyaj:()=>{const a=aci('debriyaj',bas.debriyaj);return DL.debriyaj===0?'düz artış, hafifleme yok':kuvvet('debriyaj',a+.3)<kuvvet('debriyaj',a)?'kavrama geçildi, hafifliyor':'sertleşiyor'}};
 function guncelle(){
   const u=ayir/100;
   for(const a of ADLAR){const c=PED[a],e=aci(a,bas[a]),k=kin(a,e),g=G[a];
     KG[a].position.x=c.x*(sec==='hepsi'?1+1.5*u:1);
     g.kol.position.set(0,...K.MIL);g.kol.rotation.x=-e*Math.PI/180;
     const f=(q,s)=>yer(q,0,k.p[0]+k.y*s,k.p[1]+k.z*s,k.y,k.z),r=(q,d)=>yer(q,0,k.R[0]-k.y*d,k.R[1]-k.z*d,-k.y,-k.z);
-    f(g.on,0);f(g.somun,K.SOMUN0+g0[a]);f(g.yay,K.SOMUN0+K.SOMUN_K+g0[a]);r(g.arka,0);r(g.tpu,K.TPU0);r(g.pul,c.arka0-k.ez);g.pim.position.set(0,...k.R);
-    g.yay.scale.z=k.yl/c.yl0;const s=(K.TPU_L-k.ez)/K.TPU_L;g.tpu.scale.set(1/Math.sqrt(s),1/Math.sqrt(s),s);
+    f(g.on,0);f(g.yay,K.YAY_ON);r(g.arka,0);g.pim.position.set(0,...k.R);g.yay.scale.z=(k.L-K.YAY_ON-K.YAY_ARKA)/c.yl0;
+    if(c.tpu){const [ey,ez]=c.eksen,s=(K.TPU_L-k.ez)/K.TPU_L;yer(g.tpu,0,c.tpu_yer[0]+ey*k.ez,c.tpu_yer[1]+ez*k.ez,ey,ez);g.tpu.scale.set(1/Math.sqrt(s),1/Math.sqrt(s),s)}
+    if(a===sec)$('amt').textContent=`${AMT[a]}. Delikten deliğe ${k.L.toFixed(1).replace('.',',')} mm, dibe vurmasına ${(k.L-K.LB).toFixed(1).replace('.',',')} mm var.`;
     let y='';for(let i=0;i<=60;i++)y+=(i?'L':'M')+(4+292*i/60).toFixed(1)+' '+(58-52*kuvvet(a,aci(a,i/.6))/olcek(a)).toFixed(1);
     UI[a].c.setAttribute('d',y);UI[a].o.setAttribute('cx',4+2.92*bas[a]);UI[a].o.setAttribute('cy',58-52*kuvvet(a,e)/olcek(a));UI[a].s.value=bas[a];
     UI[a].t.textContent=bas[a]<1?'bırakılmış':HIS[a](k)}
-  for(const p of PR){const q=G[p.ped][p.grup],v=new Vector3(...p.pat).multiplyScalar(u);if(!['sabit','kol','pim','ray'].includes(p.grup))v.add(new Vector3(0,0,34*u));v.applyQuaternion(q.quaternion.clone().invert());v.divide(q.scale);p.m.position.copy(v)}
+  for(const p of PR){const q=G[p.ped][p.grup],v=new Vector3(...p.pat).multiplyScalar(u);if(!['sabit','kol','pim','ray','tpu'].includes(p.grup))v.add(new Vector3(0,0,34*u));v.applyQuaternion(q.quaternion.clone().invert());v.divide(q.scale);p.m.position.copy(v)}
   $('ayir').value=ayir;ciz();
 }
 function gorunum(ilk){for(const a of ADLAR){const g=sec==='hepsi'||sec===a;KG[a].visible=g;UI[a].d.style.display=g?'':'none'}
   for(const b of $('sekme').children)b.setAttribute('aria-pressed',b.dataset.k===sec);
   if(!ilk||!H.has('r')){V=genelV()}
   ozelPanel();if(!ilk){saydam(ss=false);ayar=null}guncelle()}
-const genelV=()=>sec==='hepsi'?{h:[0,0,36],az:-32,el:27,r:760}:{h:[PED[sec].x,5,42],az:-52,el:22,r:540};
-const ET={kol_sag:'Çift kol',kulak_sag:'Yan kulak',yatak_sag:'',mil:'8 mm düz mil',yay:'Geri itme yayı',tpu:'TPU baskı parça',hucre:'Yük hücresi yeri (dolgu)',somun:'Ön gerilim somunu',dayama_on:'Bırakma dayaması',dayama_arka:'Basma dayaması',yuz:'',arka_destek:'Arka destek',taban:'Taban',profil:'Alüminyum profil',sensor:'Hall sensörü (sabit)',miknatis_s:'Mıknatıslar (kolla döner)',cubuk:'Kılavuz çubuk'};
+const genelV=()=>sec==='hepsi'?{h:[0,0,36],az:-32,el:27,r:760}:{h:[PED[sec].x,5,42],az:sec==='fren'?52:-52,el:22,r:540};
+const ET={kol_sag:'Çift kol',kulak_sag:'Yan kulak',yatak_sag:'',mil:'8 mm düz mil',yay:'Amortisör yayı',am_govde:'Amortisör (87 mm)',pim_on:'M5 cıvata',pim_arka:'M3 vida',ara_on:'Ara parçası',tpu:'TPU baskı parça',itici:'Fren iticisi',hucre:'Yük hücresi yeri (dolgu)',dayama_on:'Bırakma dayaması',dayama_arka:'Basma dayaması',yuz:'',arka_destek:'Arka destek',taban:'Taban',profil:'Alüminyum profil',sensor:'Hall sensörü (sabit)',miknatis_s:'Mıknatıslar (kolla döner)'};
 // Etiketin tutunacağı yerel nokta (verilmezse parçanın ortası)
-const UC={yuz:[15,-18,104],kol_sag:[16.5,2,41],mil:[31,0,0],taban:[24,10,8],profil:[145,-70.5,0],yay:[0,-11,30],kulak_sag:[25,-45,14],kulak_sol:[-25,-62,33],arka_destek:[15,63,14],tpu:[11,0,11],hucre:[9,0,9],somun:[0,-16,2.5]};
+const UC={yuz:[15,-18,104],kol_sag:[16.5,2,41],mil:[31,0,0],taban:[24,10,8],profil:[145,-70.5,0],kulak_sag:[25,-45,14],kulak_sol:[-25,-62,33],tpu:[11,0,11]};
 let ayar=H.has('goster')?H.get('goster').split(','):null, etAcik=H.get('etiket')!=='0';
-const TEK=['yuz','kol_sag','kulak_sag','yatak_sag','mil','somun','yay','tpu','hucre','arka_destek','taban','sensor'];
+const TEK=['yuz','kol_sag','kulak_sag','yatak_sag','mil','am_govde','pim_on','pim_arka','itici','tpu','hucre','arka_destek','taban','sensor'];
 const sat={};
 for(const k of [...Object.keys(ET),...ADLAR.map(a=>'@'+a)]){const d=document.createElement('div');d.className='et';if(k[0]==='@'){d.textContent=PED[k.slice(1)].ad;d.style.fontWeight=600}else d.textContent=ET[k];$('etiketler').append(d);const l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('stroke','#3b4450');l.setAttribute('stroke-width','1.2');l.setAttribute('fill','none');$('cizgi').append(l);sat[k]=[d,l]}
 function etiketle(){
   const W=$('sahne').clientWidth,He=$('sahne').clientHeight,L=[];
-  const hep=sec==='hepsi';for(const k in ET){const [d,l]=sat[k],pd=hep?null:sec;const goster=etAcik&&(ayar||TEK).includes(k)&&!hep&&PR.some(q=>q.k===k&&q.ped===sec);if(goster&&(k==='yatak_sag'))d.textContent=sec==='fren'?'688ZZ rulman':'Basılmış burç';if(goster&&k==='yuz')d.textContent=PED[sec].ad+' pedalı';d.style.display=l.style.display=goster?'':'none';if(!goster)continue;
-    const p=PR.find(q=>q.k===k&&(q.ped===sec||!q.ped)),b=p.m.geometry.boundingBox,v=UC[k]?new Vector3(...UC[k]):b.getCenter(new Vector3());p.m.localToWorld(v);v.project(cam);
+  const hep=sec==='hepsi';const sol=sec==='fren'&&!ayir&&!ayar; // fren soldan görünür: isimler sol yandaki eş parçalara bağlanır
+  for(const k in ET){const [d,l]=sat[k],pd=hep?null:sec;const goster=etAcik&&!(sol&&k==='sensor')&&(ayar||TEK).includes(k)&&!hep&&PR.some(q=>q.k===k&&q.ped===sec);if(goster&&(k==='yatak_sag'))d.textContent=sec==='fren'?'688ZZ rulman':'Basılmış burç';if(goster&&k==='yuz')d.textContent=PED[sec].ad+' pedalı';d.style.display=l.style.display=goster?'':'none';if(!goster)continue;
+    const p=PR.find(q=>q.k===k&&(q.ped===sec||!q.ped)),b=p.m.geometry.boundingBox,v=UC[k]?new Vector3(...UC[k]):b.getCenter(new Vector3()),yx=PED[sec].yer.at(-1);if(k==='am_govde')v.set(yx,0,30);if(k==='pim_on'||k==='pim_arka')v.x=yx||18;
+    if(sol){if(k==='taban')v.set(-33,0,7);else if(['mil','kol_sag','kulak_sag','yatak_sag','tpu'].includes(k))v.x=-v.x}p.m.localToWorld(v);v.project(cam);
     L.push({d,l,x:(v.x+1)/2*W,y:(1-v.y)/2*He,w:d.offsetWidth})}
   for(const a of ADLAR){const [d,l]=sat['@'+a];const s=hep&&etAcik;d.style.display=l.style.display=s?'':'none';if(s){const v=new Vector3(0,-18,140);G[a].kol.localToWorld(v);v.project(cam);d.style.left=(v.x+1)/2*W+'px';d.style.top=(1-v.y)/2*He+'px'}}
   if(!L.length)return;
@@ -135,6 +141,6 @@ let ss=H.get('saydam')==='1';$('seffaf').onclick=()=>{saydam(ss=!ss);ciz()};
 $('yakin').onclick=()=>{if(sec==='hepsi'){sec='fren';gorunum()}V={h:[PED[sec].x+20,-58,46],az:-28,el:16,r:150};saydam(ss=true);ayar=['sensor','miknatis_s','kol_sag','mil','yatak_sag','dayama_on'];ciz()};
 $('genel').onclick=()=>{gorunum()};
 if(H.get('ui')==='0')$('panel').style.display='none'; $('etiket').setAttribute('aria-pressed',etAcik);
-saydam(ss);addEventListener('resize',ciz);gorunum(true);window.__t={kuvvet,aci,DL,PED};requestAnimationFrame(ciz);document.title+=' ✓';
+saydam(ss);addEventListener('resize',ciz);gorunum(true);window.__t={kuvvet,aci,kin,DL,PED};requestAnimationFrame(ciz);document.title+=' ✓';
 })();
 </script></body></html>

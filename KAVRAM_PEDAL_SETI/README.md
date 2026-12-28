@@ -1,22 +1,31 @@
 # Pedal seti kavram modeli (debriyaj, fren, gaz)
 
-Son planı gösterir, **baskıya hazır değildir**; dayanım hesabı yapılmadı.
+Son planı eldeki 4 adet 87 mm RC amortisörle gösterir, **baskıya hazır değildir**; dayanım hesabı yapılmadı.
 
 - **Açmak için:** `pedal_seti.html` dosyasına çift tıkla. İnternet gerekmez.
 - `pedal_seti.step`, `pedal_seti.stl`: bırakılmış konumda bütün set.
 
-| | Dönüş | Yatak | Yay hattı |
-|---|---|---|---|
-| Debriyaj | 22° | basılmış burç | arka destekte 3 delik |
-| Fren | 13° | 688ZZ rulman | yay, 7,5 dereceden sonra TPU (23 mm çap, 22 mm boy) |
-| Gaz | 25° | basılmış burç | tek yumuşak yay |
+| | Dönüş | Yatak | Amortisör | En sıkışık hâlde dibe kalan |
+|---|---|---|---|---|
+| Debriyaj | 22° | basılmış burç | 2 adet, kolların dışında yan yana; arka destekte 3 delik | alt 3,0 / orta 5,6 / üst 8,8 mm |
+| Fren | 13° | 688ZZ rulman | 1 adet solda; 7,5 dereceden sonra ortadaki TPU (23 mm çap, 22 mm boy) | 6,9 mm |
+| Gaz | 25° | basılmış burç | 1 adet, iki kolun arasında | 2,8 mm |
 
-- Debriyaj, üst delikte: kuvvet yolun %46'sında tepe yapıyor, sonda tepeye göre %26 düşüyor. Orta delikte düşüş %10 kadar, alt delikte hiç düşmüyor.
-  Oranlar yayın 13 mm ön sıkışmasına bağlı, yay sertliğine bağlı değil. Sürtünme hesaba katılmadı.
-- Grafiklerdeki sertlikler tahmindir (`pedal_seti.py` içinde `PEDAL`).
+## Amortisör ölçüleri
+
+- Kumpasla ölçülen: açık 96,8 ve basılı 74,0 mm (dıştan dışa), strok 22,8; yay dış çapı 16,6; siyah uç deliği 5,0 ve kalınlığı 3,8; pirinç uç deliği 3,0 ve burç boyu 5,7.
+- **Ölçülmeyen:** iki delik merkezinin arası. Fotoğraftan açıkken 88,2 mm alındı (yaklaşık ±0,6). Parça basılmadan önce ölçülmeli.
+- Siyah uç kola M5 ile, pirinç uç arka desteğe M3 ile bağlanır. Boşlukları basılmış ara parçaları doldurur.
+- Pedalı her zaman kendi dayaması durdurur, amortisör hiçbir delikte dibe vurmaz. Vidalı ön gerilim somunu kaldırıldı.
+
+## Davranış
+
+- Debriyaj, üst delikte: kuvvet yolun %56'sında tepe yapıyor, sonda tepeye göre %25 kadar düşüyor. Orta delikte düşüş %6 kadar, alt delikte yok.
+  Oranlar yayın içindeki ön sıkışmaya bağlı (hesapta 5 mm, tahmin). Sürtünme ve yağ direnci hesaba katılmadı.
+- Grafiklerdeki sertlikler tahmindir (`pedal_seti.py` içinde `K_YAY`, `ON_YUK` ve `tpu`).
 - Frende yük hücresi için 25 mm çap, 10 mm kalınlık boşluk var; şimdilik dolgu parçası duruyor.
-- Sensör: bırakılmışken S, basılınca N yüzü sensörün önüne gelir; SS49E'nin yazılı yüzü mıknatıslara bakarsa gerilim basınca düşer.
-- Üç delik, üç ön gerilim ayarı ve strok boyunca toplam 50 konumda çakışma yok.
+- Sensör: bırakılmışken S, basınca N yüzü sensörün önüne gelir; SS49E'nin yazılı yüzü mıknatıslara bakarsa gerilim basınca düşer.
+- Bütün delikler ve strok boyunca toplam 40 konumda çakışma yok.
 
 Yeniden üretmek için:
 

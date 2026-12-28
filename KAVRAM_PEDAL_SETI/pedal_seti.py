@@ -21,80 +21,78 @@ rad = math.radians
 # --- ortak ölçüler ---------------------------------------------------------
 BIRAK = -5.0                       # bırakılmış kol açısı (dikeyden)
 MIL = (-61.5, 20.0)                # dönme mili (y, z)
-ARKA0 = (63.1, 20.0)               # arka pimin temel yeri (y, z)
 TABAN_K = 8.0
 KOL_IC, KOL_DIS = 8.5, 16.5
 KULAK_IC, KULAK_DIS = 17.0, 25.0
 MIK_R, MIK_D, MIK_H, SENSOR_BOSLUK = 28.0, 6.0, 3.0, 3.0
-GOVDE_UC = 24.0                    # yay başındaki vidalı gövdenin ucu (ön pimden)
-SOMUN0, SOMUN_K = 11.0, 5.0        # ön gerilim somununun başlangıcı ve kalınlığı
-AYAR0, AYAR_MAX = 2.0, 6.0         # somunun olağan / en çok kaydırması
-PUL_K = 4.0                        # arka yay oturağının kalınlığı
-TPU_L, TPU_R, HUCRE_L = 22.0, 11.5, 10.0        # frende TPU boyu ve yük hücresine ayrılan boşluk
+TPU_L, TPU_R, HUCRE_L, ITICI_R = 22.0, 11.5, 10.0, 13.0   # frende TPU boyu, yarıçapı ve yük hücresine ayrılan boşluk
 
+# --- AMORTİSÖR (Mali'nin 87 mm'lik RC amortisörü, 4 adet) ------------------
+# Kumpasla ölçülen: açık 96,8 ve basılı 74,0 (dıştan dışa), yay dış çapı 16,6,
+# siyah uç deliği 5,0 / kalınlığı 3,8, pirinç uç deliği 3,0 / burç boyu 5,7.
+AM_ACIK, AM_BASILI = 96.8, 74.0
+AM_UCLAR = 8.6                     # iki delik merkezinin dış uçlara toplam payı; FOTOĞRAFTAN, yaklaşık +-0,6
+LA, LB = AM_ACIK - AM_UCLAR, AM_BASILI - AM_UCLAR      # delikten deliğe açık / basılı
+YAY_CAP, TEL = 16.6, 1.24          # tel kalınlığı fotoğraftan
+L0 = 87.0                          # pedal bırakılmışken delikten deliğe boy
+PAY = 2.5                          # basılıyken dibe vurmadan önce kalması gereken en az pay
+YAN = 25.2                         # kolun dışına takılan amortisörün x yeri
+YAY_ON, YAY_ARKA = 17.0, 13.0      # yayın oturduğu yerler (siyah / pirinç uç merkezinden)
+K_YAY, ON_YUK = 0.6, 5.0           # TEMSİLİ: sertlik N/mm ve açıkken içindeki ön sıkışma mm
 
-def debriyaj_delikleri():
-    """Arka destekteki delikler: hepsi bırakılmış konumda yayı aynı boyda tutar."""
-    p = on_pim(PEDAL["debriyaj"], BIRAK)
-    L = math.hypot(ARKA0[0] - p[0], ARKA0[1] - p[1])
-    return [(p[0] + math.sqrt(L * L - (ARKA0[1] + h - p[1]) ** 2), ARKA0[1] + h) for h in (0, 32, 48)]
-
-
-# P: yay piminin kol üstündeki (v, u) yeri. k, onyuk, tpu: TEMSİLİ sertlikler (N/mm) ve ön sıkışma (mm)
+# P: amortisörün siyah ucunun koldaki (v, u) yeri. h: pirinç ucun mile göre yüksekliği. x: amortisörlerin yeri
 PEDAL = {
-    "debriyaj": dict(ad="Debriyaj", x=-100, strok=22, P=(55 * math.cos(rad(50)), 55 * math.sin(rad(50))),
-                     k=3.0, onyuk=13, yuz=(52, 78), tel=1.25, tur=9),
-    "fren": dict(ad="Fren", x=0, strok=13, temas=7.5, P=(15, 69), k=2.0, onyuk=10, tpu=40, yuz=(52, 78), tel=1.4, tur=9),
-    "gaz": dict(ad="Gaz", x=100, strok=25, P=(15, 69), k=0.8, onyuk=12, yuz=(45, 90), tel=1.0, tur=11),
+    "debriyaj": dict(ad="Debriyaj", x=-100, strok=22, P=(56 * math.cos(rad(52)), 56 * math.sin(rad(52))), h=(20, 36, 52),
+                     yer=(-YAN, YAN), yuz=(52, 78)),
+    "fren": dict(ad="Fren", x=0, strok=13, temas=7.5, P=(15, 69), h=(20,), yer=(-YAN,), tpu=90, itU=44, itV=16, yuz=(52, 78)),
+    "gaz": dict(ad="Gaz", x=100, strok=25, P=(12, 42), h=(0,), yer=(0,), yuz=(45, 90)),
 }
 
 
-def on_pim(c, aci):
+def don(p, aci):
+    """Kol eksenindeki (v, u) noktasının mile göre (y, z) yeri."""
     t = rad(aci)
-    v, u = c["P"]
-    return MIL[0] + u * math.sin(t) + v * math.cos(t), MIL[1] + u * math.cos(t) - v * math.sin(t)
+    return p[1] * math.sin(t) + p[0] * math.cos(t), p[1] * math.cos(t) - p[0] * math.sin(t)
 
 
 def kinematik(c, aci, d=0):
-    """Ön pim, arka pim, yay hattı boyu, yönü ve hattın mile dik uzaklığı."""
-    p, r = on_pim(c, aci), c["delik"][d]
-    y, z = r[0] - p[0], r[1] - p[1]
-    L = math.hypot(y, z)
-    kol = ((p[1] - MIL[1]) * y - (p[0] - MIL[0]) * z) / L
-    return p, r, L, (y / L, z / L), kol
+    """Ön pim, arka pim, delikten deliğe boy, yön ve hattın mile dik uzaklığı."""
+    y, z = don(c["P"], aci)
+    p, r = (MIL[0] + y, MIL[1] + z), c["delik"][d]
+    a, b = r[0] - p[0], r[1] - p[1]
+    L = math.hypot(a, b)
+    return p, r, L, (a / L, b / L), (z * a - y * b) / L
+
+
+def itici(c, aci):
+    """Fren iticisinin yüzünün TPU ekseni boyunca en ileri noktası."""
+    e = c["eksen"]
+    return max(sum(a * b for a, b in zip(don((c["itV"], c["itU"] + q), aci), e)) for q in (-ITICI_R, ITICI_R))
 
 
 for _ad, _c in PEDAL.items():
     _c["bas"] = BIRAK + _c["strok"]
-    _c["delik"] = [ARKA0]
-PEDAL["debriyaj"]["delik"] = debriyaj_delikleri()
-for _ad, _c in PEDAL.items():
-    _c["arka0"] = 10 + 4 + HUCRE_L + TPU_L if _ad == "fren" else 16.0      # yay oturağının arkası, pimden
-    if _ad == "fren":
-        _c["boru"] = kinematik(_c, BIRAK + _c["temas"])[2] - GOVDE_UC      # bu açıda yay başına dayanır
-        _c["cubuk"] = GOVDE_UC + _c["boru"] - (_c["arka0"] + 2) - 1
-    else:
-        _Lm = min(kinematik(_c, _c["bas"], d)[2] for d in range(len(_c["delik"])))
-        _c["boru"] = _Lm - GOVDE_UC - 1
-        _c["cubuk"] = _Lm - 13
-    _c["serbest"] = kinematik(_c, BIRAK)[2] - _c["arka0"] - PUL_K - SOMUN0 - SOMUN_K - AYAR0 + _c["onyuk"]
+    _y, _z = don(_c["P"], BIRAK)
+    _c["delik"] = [(MIL[0] + _y + math.sqrt(L0 ** 2 - (h - _z) ** 2), MIL[1] + h) for h in _c["h"]]
     _c["kaldirac"] = 46 + _c["yuz"][1] / 2
+    if "tpu" in _c:
+        _o = rad((BIRAK + _c["temas"] + _c["bas"]) / 2)
+        _c["eksen"] = (math.cos(_o), -math.sin(_o))
+        _c["s0"] = itici(_c, BIRAK + _c["temas"])                 # TPU ön yüzü
+        _m = don((_c["itV"], _c["itU"]), math.degrees(_o))
+        _c["yan0"] = _m[0] * math.sin(_o) + _m[1] * math.cos(_o)   # eksenin dik uzaklığı
 
 
-def durum(c, aci, d=0, g=AYAR0):
-    """(TPU ezilmesi, yay boyu)"""
-    L = kinematik(c, aci, d)[2]
-    ez = max(0.0, GOVDE_UC + c["boru"] - L) if "tpu" in c else 0.0
-    return ez, L - (c["arka0"] - ez) - PUL_K - SOMUN0 - SOMUN_K - g
+def ezilme(c, aci):
+    return max(0.0, itici(c, aci) - c["s0"]) if "tpu" in c else 0.0
 
 
-def kuvvet(c, aci, d=0, g=AYAR0):
-    """Pedal yüzünün ortasındaki TEMSİLİ kuvvet (N); sürtünme yok."""
-    ez, y = durum(c, aci, d, g)
-    f = c["k"] * (c["serbest"] - y)
-    if ez:
-        f += c["tpu"] * (ez + .06 * ez * ez)
-    return f * kinematik(c, aci, d)[4] / c["kaldirac"]
+def kuvvet(c, aci, d=0):
+    """Pedal yüzünün ortasındaki TEMSİLİ kuvvet (N); sürtünme ve yağ direnci yok."""
+    _, _, L, _, kol = kinematik(c, aci, d)
+    m = len(c["yer"]) * K_YAY * (LA - L + ON_YUK) * kol
+    ez = ezilme(c, aci)
+    return (m + c.get("tpu", 0) * (ez + .06 * ez * ez) * c.get("yan0", 0)) / c["kaldirac"]
 
 
 # --- çizim yardımcıları ----------------------------------------------------
@@ -131,17 +129,6 @@ def vida_x(r, x0, x1, y, z, bas_r, bas_h):
     return silx(r, x0, x1, y, z) + silx(bas_r, x1, x1 + bas_h, y, z) + somun
 
 
-def vidali(r, z0, z1, adim=2.0, der=.6):
-    """Diş görünümü veren halkalı silindir (gerçek helis değil)."""
-    n = int((z1 - z0) / adim)
-    p = [(0, z0), (r, z0)]
-    for i in range(n):
-        p += [(r - der, z0 + (i + .5) * adim), (r, z0 + (i + 1) * adim)]
-    p += [(r, z1)] if p[-1][1] < z1 - 1e-6 else []
-    p += [(0, z1)]
-    return revolve(Plane.XZ * make_face(Polyline(*p, close=True)), Axis.Z)
-
-
 def kol_sekli(c):
     v, u = c["P"]
     zarf = Sketch() + sar(daire(11, 0, 0), daire(9, 0, 76))
@@ -163,11 +150,8 @@ def dayama_yerleri(c):
         return f(b)
 
     on = bul(lambda q: (-25 * q, 24))
-    arka = bul(lambda q: (18, 40 - 25 * q)) if c["P"][0] > 20 else bul(lambda q: (25 * q, 24))
+    arka = bul(lambda q: (18, 40 - 25 * q)) if c["P"][0] > 20 else bul(lambda q: (25 * q, 18))
 
-    def don(p, aci):
-        t = rad(aci)
-        return p[1] * math.sin(t) + p[0] * math.cos(t), p[1] * math.cos(t) - p[0] * math.sin(t)
     return don(on, BIRAK), don(arka, c["bas"])
 
 
@@ -179,13 +163,16 @@ def ray():
     return [Pos(0, s * 70.5, -10) * r for s in (-1, 1)]
 
 
-# Gruplar: sabit, kol, on, somun, arka, pul, yay, tpu, pim (seçilen delikteki arka pim)
+# Gruplar: sabit, kol, on (amortisörün siyah ucu), arka (pirinç ucu), yay, tpu, pim (seçilen delikteki arka pim)
 def parcalar(ped):
     c, P = PEDAL[ped], []
     y0 = MIL[0]
 
     def ekle(k, ad, renk, grup, pat, s):
         P.append(dict(k=k, ad=ad, renk=renk, grup=grup, pat=pat, s=s))
+
+    # Arka ayağın taban üstündeki (y0, y1) yeri ve vidaları
+    ay0, ay1, ay_vida = {"debriyaj": (28, 74, (34, 58)), "fren": (-9, 70, (0, 58)), "gaz": (14, 38, (26,))}[ped]
 
     # Taban
     t = extrude(RectangleRounded(56, 155, 6), TABAN_K)
@@ -195,7 +182,8 @@ def parcalar(ped):
             t -= silz(2.75, -1, 9, sx * 33.5, s * 70.5)
             t -= kutu(sx * 21 - 4.15, sx * 21 + 4.15, y0 - 9.15, y0 + 25.15, -1, 9)
             t -= kutu(sx * 21 - 4.15, sx * 21 + 4.15, y0 - 14.15, y0 + 30.15, -1, 4.15)
-            t -= silz(1.65, -1, 9, sx * 21, ARKA0[0])
+            for q in ay_vida:
+                t -= silz(1.65, -1, 9, sx * 21, q)
     ekle("taban", "Taban", "#3b4048", "sabit", (0, 0, -18), t)
 
     # Kulaklar
@@ -237,6 +225,9 @@ def parcalar(ped):
         s = yan_levha(kg, x0, x1) - silx(4, x0 - 1, x1 + 1) - silx(2.55, x0 - 1, x1 + 1, *c["P"])
         for u in (58, 77):
             s -= silx(2.05, x0 - 1, x1 + 1, 0, u)
+        if fren:       # iticinin gömme vidası
+            s -= silx(2.05, x0 - 1, x1 + 1, 0, c["itU"])
+            s -= silx(3.6, 13.4, 17, 0, c["itU"]) if sx > 0 else silx(3.6, -17, -13.4, 0, c["itU"])
         s -= Plane((sx * 12.5, 0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * extrude(Circle(1.25), 14)
         if sx > 0:
             for q in (-1, 1):
@@ -259,50 +250,84 @@ def parcalar(ped):
     ekle("yuz", "Pedal yüzü", "#23262b", "kol", (0, -75, 28), yuz)
     ekle("vida_yuz", "Pedal yüzü vidaları (M4)", "#9aa1a9", "kol", (72, -45, 24),
          [vida_x(2, -KOL_DIS, KOL_DIS, 0, u, 3.5, 3) for u in (58, 77)])
-    ekle("pim_on", "Yayın ön pimi (M5)", "#9aa1a9", "kol", (84, 10, 22), vida_x(2.5, -KOL_DIS, KOL_DIS, *c["P"], 4.25, 3.5))
 
-    # Yay başı: göz + vidalı gövde. Somun döndükçe yayın ön yüzünü iter.
-    on = silx(7, -8, 8) + kutu(-8, 8, -5, 5, 0, 10.5) + vidali(9, 10, GOVDE_UC)
-    on -= silx(2.55, -9, 9)
-    on -= silz(4, 8, GOVDE_UC + 1)
-    ekle("yay_basi", "Vidalı yay başı", "#1d9a8a", "on", (0, 0, -12), on)
-    ekle("cubuk", "Kılavuz çubuk", "#dfe3e8", "on", (0, 0, 34), silz(4, 8, c["cubuk"]))
-    som = silz(16, 0, SOMUN_K) - silz(9.05, -1, SOMUN_K + 1)
-    for a in range(8):
-        som -= Rot(0, 0, 45 * a + 22.5) * Pos(16.6, 0, 0) * silz(2, -1, SOMUN_K + 1)
-    ekle("somun", "Ön gerilim somunu (elle döner)", "#ff5fa2", "somun", (0, 0, 14), som)
+    # Amortisörler. Yerel z: siyah uçta (on) arkaya, pirinç uçta (arka) öne bakar.
+    n = len(c["yer"])
+    def cok(f):
+        return [f(x) for x in c["yer"]]
 
-    # Arka taraf: yerel z arka pimden öne bakar
-    boru = silz(7, 0, c["boru"] - c["arka0"])
-    if fren:
-        hucre0 = 14.0
-        ar = silx(7, -8, 8) + kutu(-8, 8, -7, 7, 0, 10.5) + silz(17, 10, c["arka0"] + 6) - silx(2.55, -9, 9)
-        ar -= silz(14.7, hucre0, 200)
-        ar -= kutu(-20, 20, -9, 9, hucre0 + 2, c["arka0"] - 3)       # yandan görünen pencere
-        ekle("arka_yuva", "TPU yuvası", "#1d9a8a", "arka", (0, 0, 14), ar)
-        ekle("hucre", "Yük hücresi yeri (şimdilik dolgu)", "#b9e34b", "arka", (0, 0, 40), silz(12.5, hucre0, hucre0 + HUCRE_L))
-        ekle("piston", "İtici (yay oturağı + boru)", "#15756a", "pul", (0, 0, 96), silz(14.4, 0, PUL_K) + boru - silz(4.3, 2, 200))
-        ekle("tpu", "TPU baskı parça", "#ff9500", "tpu", (0, 0, 68), silz(TPU_R, 0, TPU_L))
-    else:
-        ar = silx(7, -8, 8) + kutu(-8, 8, -5, 5, 0, 16.5) + Pos(0, 0, 16) * (silz(13.5, 0, PUL_K) + silz(7, 0, c["boru"] - 16))
-        ar -= silx(2.55, -9, 9)
-        ar -= silz(4.3, 12, 200)
-        ekle("arka_yuva", "Arka yay oturağı", "#1d9a8a", "arka", (0, 0, 14), ar)
+    def govde(x):
+        s = Pos(x, 0, 0) * (kutu(-1.9, 1.9, -4.3, 4.3, 0, 6) + silx(4.3, -1.9, 1.9) + silz(3, 5, 14) + silz(5.6, 13, 47.6) + silz(8.4, 14, YAY_ON))
+        return s - Pos(x, 0, 0) * (silx(2.5, -3, 3) + silz(1.55, 20, 60))
+
+    def kapak(x):
+        return Pos(x, 0, 5.7) * extrude(RegularPolygon(7.1, 8, major_radius=False), 7.3) - Pos(x, 0, 0) * silz(3, 0, 20)
+
+    def alt(x):
+        s = Pos(x, 0, 0) * (silx(4.4, -2.2, 2.2) + silz(2.6, 3, 8) + silz(5, 7.5, 10.6) + silz(8.4, 10.6, YAY_ARKA))
+        return s - Pos(x, 0, 0) * (silx(2.4, -3, 3) + silz(1.5, 7, 14))
+
+    ekle("am_govde", "Amortisör gövdesi", "#2b2e33", "on", (0, 0, 10), cok(lambda x: govde(x) - kapak(x)))
+    ekle("am_kapak", "Amortisör kapağı", "#d5dae0", "on", (0, 0, 10), cok(kapak))
+    ekle("am_alt", "Amortisörün pirinç burçlu ucu", "#2b2e33", "arka", (0, 0, 20), cok(alt))
+    ekle("am_burc", "Pirinç burç (3 mm delik)", "#d9b44a", "arka", (0, 0, 20),
+         cok(lambda x: silx(2.4, x - 2.85, x + 2.85) - silx(1.5, x - 3, x + 3)))
+    ekle("am_mil", "Amortisör mili", "#dfe3e8", "arka", (0, 0, 20), cok(lambda x: Pos(x, 0, 0) * silz(1.5, 7, 47)))
+
+    # Ön pim (M5) ve arka pim (M3): amortisör iki kolun arasındaysa boşluğu, dışındaysa çıkıntıyı ara parçaları doldurur
+    def pim(r, yari, bas_r, bas_h, dis):
+        """r: vida, yari: amortisör ucunun yarı kalınlığı, dis: kolun / desteğin dış yüzü"""
+        if c["yer"] == (0,):
+            a, b, ara = -dis, dis, [(yari, KOL_IC), (-KOL_IC, -yari)]
+        else:
+            a, b = -YAN - yari, (YAN + yari if n > 1 else dis)
+            ara = [(-YAN + yari, -dis)] + ([(dis, YAN - yari)] if n > 1 else [])
+        return a, b, ara
+
+    v, u = c["P"]
+    for k, ad, grup, pat, r, yari, br, bh, dis, kr, yer in (
+            ("on", "Amortisörün ön cıvatası (M5)", "kol", (84, 10, 22), 2.5, 1.9, 4.25, 3.5, KOL_DIS, 4.0, (v, u)),
+            ("arka", "Amortisörün arka vidası (M3)", "pim", (70, 40, 0), 1.5, 2.85, 2.75, 2.4, KOL_DIS, 3.5, (0, 0))):
+        a, b, ara = pim(r, yari, br, bh, dis)
+        ekle("pim_" + k, ad, "#9aa1a9", grup, pat, vida_x(r, a, b, *yer, br, bh))
+        ekle("ara_" + k, "Ara parçası (baskı)", "#1d9a8a", grup, (pat[0] * .45, pat[1], pat[2]),
+             [silx(kr, p, q, *yer) - silx(r + .05, p - 1, q + 1, *yer) for p, q in ara])
 
     # Arka destek
-    a0, D = ARKA0[0], c["delik"]
-    ds = kutu(-26, 26, a0 - 8, a0 + 13, TABAN_K, 12)
-    g2 = Sketch() + sar(dikd(a0 - 8, a0 + 13, 12.5, 13), *[daire(7, *q) for q in D]) + dikd(a0 - 8, a0 + 13, TABAN_K, 13)
-    for x0, x1 in ((8.5, 15), (-15, -8.5)):
-        ds += yan_levha(g2, x0, x1)
+    D = c["delik"]
+    ds = kutu(-26, 26, ay0, ay1, TABAN_K, 12)
+    if fren:
+        # TPU ekseninin arkasını tutan üçgen dayanak; amortisörün arka vidası da bundan geçer
+        ex, ez_ = c["eksen"]
+        def nokta(s, q=0.0):       # eksen boyunca s, eksene dik q (yukarı)
+            return MIL[0] + ex * s - ez_ * (c["yan0"] + q), MIL[1] + ez_ * s + ex * (c["yan0"] + q)
+        arka_s = c["s0"] + TPU_L + HUCRE_L
+        TP = Location(Plane((0, *nokta(c["s0"])), x_dir=(1, 0, 0), z_dir=(0, ex, ez_)))
+        c["tpu_yer"] = nokta(c["s0"])
+        levha = make_face(Polyline(nokta(arka_s, -16.5), nokta(arka_s, 16.5), nokta(arka_s + 5, 16.5), nokta(arka_s + 5, -16.5), close=True))
+        kule = Sketch() + sar(levha, dikd(ay0 + 2, ay1, TABAN_K, 13))
+        ds += yan_levha(kule, -KOL_DIS, KOL_DIS)
+        ds += TP * (silz(16.4, TPU_L - 8, TPU_L + HUCRE_L + 1) - silz(14.2, 0, TPU_L + HUCRE_L))
+        ekle("hucre", "Yük hücresi yeri (şimdilik dolgu)", "#b9e34b", "sabit", (0, -14, 46), TP * silz(12.5, TPU_L, TPU_L + HUCRE_L))
+        ekle("tpu", "TPU baskı parça", "#ff9500", "tpu", (0, -30, 62), silz(TPU_R, 0, TPU_L))
+        it = Plane((0, c["itV"] - 5, c["itU"]), x_dir=(1, 0, 0), z_dir=(0, 1, 0)) * extrude(Circle(ITICI_R), 5)
+        it += kutu(-8.4, 8.4, -6, c["itV"] - 4, c["itU"] - 5.5, c["itU"] + 5.5)
+        ekle("itici", "Fren iticisi (TPU'ya basar)", "#15756a", "kol", (0, 30, 4), it - silx(2.05, -10, 10, 0, c["itU"]))
+        ekle("vida_itici", "İtici vidası (M4, gömme)", "#9aa1a9", "kol", (60, 0, 4), vida_x(2, -13.5, 13.5, 0, c["itU"], 3.4, 3))
+    else:
+        prof = Sketch() + sar(dikd(ay0 + 3, ay1 - 3, TABAN_K, 13), *[daire(6.5, *q) for q in D])
+        for x0, x1 in ((8.5, 16.5), (-16.5, -8.5)):
+            ds += yan_levha(prof, x0, x1)
+        if ped == "debriyaj":      # iki yanağı bağlayan perde
+            ds += kutu(-8.5, 8.5, D[-1][0] - 5, D[-1][0] + 5, 11, D[-1][1])
     for q in D:
-        ds -= silx(2.55, -20, 20, *q)
+        ds -= silx(1.55, -20, 20, *q)
     for sx in (-1, 1):
-        ds -= silz(2.05, 5, 14, sx * 21, a0)
+        for q in ay_vida:
+            ds -= silz(2.05, 5, 14, sx * 21, q)
     ekle("arka_destek", "Arka destek" + (" (3 delikli)" if len(D) > 1 else ""), "#7a52b3", "sabit", (0, 60, 0), ds)
-    ekle("pim_arka", "Arka pim (M5)", "#9aa1a9", "pim", (60, 60, 0), vida_x(2.5, -15, 15, 0, 0, 4.25, 3.5))
     ekle("vida_destek", "Destek vidaları (M4)", "#9aa1a9", "sabit", (0, 60, 32),
-         [silz(1.65, 1, 12, sx * 21, a0) + silz(3.5, 12, 15, sx * 21, a0) for sx in (-1, 1)])
+         [silz(1.65, 1, 12, sx * 21, q) + silz(3.5, 12, 15, sx * 21, q) for sx in (-1, 1) for q in ay_vida])
     ekle("vida_profil", "Profil vidaları (M5) ve T somun", "#9aa1a9", "sabit", (0, 0, 40),
          [silz(2.5, -4.9, TABAN_K, a * 33.5, b * 70.5) + silz(4.5, TABAN_K, TABAN_K + 4, a * 33.5, b * 70.5)
           + kutu(a * 33.5 - 5, a * 33.5 + 5, b * 70.5 - 4.2, b * 70.5 + 4.2, -4.9, -2.1) for a in (-1, 1) for b in (-1, 1)])
@@ -317,39 +342,46 @@ def parcalar(ped):
 
 
 def yay_yap(c, L):
-    tel, tur = c["tel"], c["tur"]
-    h = L - 2 * tel - .1
-    yol = Pos(0, 0, tel + .05) * Helix(h / tur, h, 11.1)
-    return sweep(Plane(yol @ 0, z_dir=yol % 0) * Circle(tel), yol, frame=SweepFrame.FRENET)
+    """Sık ve seyrek sarımlı yay (görünüş fotoğraftan)."""
+    h, r, out = L - TEL - .1, (YAY_CAP - TEL) / 2, []
+    for z0, boy, tur in ((TEL / 2 + .05, h * .3, 7), (TEL / 2 + .05 + h * .3, h * .7, 8)):
+        yol = Pos(0, 0, z0) * Helix(boy / tur, boy, r)
+        out.append(sweep(Plane(yol @ 0, z_dir=yol % 0) * Circle(TEL / 2), yol, frame=SweepFrame.FRENET))
+    return [Pos(x, 0, 0) * s for x in c["yer"] for s in out]
 
 
-YAY = dict(k="yay", ad="Geri itme yayı", renk="#f2f2f2", grup="yay", pat=(0, 0, 78))
+YAY = dict(k="yay", ad="Amortisör yayı", renk="#f2f2f2", grup="yay", pat=(0, 0, 34))
 
 
-def yerlesim(c, aci, d=0, g=AYAR0):
+def yay_boyu(L):
+    return L - YAY_ON - YAY_ARKA
+
+
+def yerlesim(c, aci, d=0):
     p, r, L, (ay, az), _ = kinematik(c, aci, d)
-    ez, yl = durum(c, aci, d, g)
     on = Location(Plane((0, *p), x_dir=(1, 0, 0), z_dir=(0, ay, az)))
-    arka = Location(Plane((0, *r), x_dir=(1, 0, 0), z_dir=(0, -ay, -az)))
-    G = dict(sabit=Location(), kol=Pos(0, *MIL) * Rot(-aci, 0, 0), on=on, arka=arka, pim=Pos(0, *r),
-             somun=on * Pos(0, 0, SOMUN0 + g), yay=on * Pos(0, 0, SOMUN0 + SOMUN_K + g),
-             tpu=arka * Pos(0, 0, 14 + HUCRE_L), pul=arka * Pos(0, 0, c["arka0"] - ez))
-    return G, ez, yl
+    G = dict(sabit=Location(), kol=Pos(0, *MIL) * Rot(-aci, 0, 0), on=on, pim=Pos(0, *r), yay=on * Pos(0, 0, YAY_ON),
+             arka=Location(Plane((0, *r), x_dir=(1, 0, 0), z_dir=(0, -ay, -az))))
+    ez = ezilme(c, aci)
+    if "tpu" in c:                 # ön yüzü itilir, arkası sabit
+        e, q = c["eksen"], c["tpu_yer"]
+        G["tpu"] = Location(Plane((0, q[0] + e[0] * ez, q[1] + e[1] * ez), x_dir=(1, 0, 0), z_dir=(0, *e)))
+    return G, ez, yay_boyu(L)
 
 
 def liste(s):
     return s if isinstance(s, list) else [s]
 
 
-def montaj(c, P, aci, d=0, g=AYAR0):
-    G, ez, yl = yerlesim(c, aci, d, g)
+def montaj(c, P, aci, d=0):
+    G, ez, yl = yerlesim(c, aci, d)
     out = []
     for q in P:
         ss = liste(q["s"])
         if q["grup"] == "tpu":     # hacmi koruyarak kısalır
             ss = [silz(TPU_R * math.sqrt(TPU_L / (TPU_L - ez)), 0, TPU_L - ez)]
         out.append((q, [G[q["grup"]] * s for s in ss]))
-    return out + [(YAY, [G["yay"] * yay_yap(c, yl)])]
+    return out + [(YAY, [G["yay"] * s for s in yay_yap(c, yl)])]
 
 
 def cakisma(M, hepsi):
@@ -357,7 +389,7 @@ def cakisma(M, hepsi):
     kati = [(q, s, s.bounding_box()) for q, ss in M for s in ss]
     kotu, n = [], 0
     for (a, sa, ba), (b, sb, bb) in itertools.combinations(kati, 2):
-        if not hepsi and a["grup"] == b["grup"]:
+        if (a["k"] == b["k"] == "yay") or (not hepsi and a["grup"] == b["grup"]):
             continue
         if any(getattr(ba.max, e) <= getattr(bb.min, e) or getattr(bb.max, e) <= getattr(ba.min, e) for e in "XYZ"):
             continue
@@ -380,15 +412,14 @@ def denetle(ped):
                 hata = True
     top = 0
     for d in range(len(c["delik"])):
-        for g in (0, AYAR0, AYAR_MAX):
-            for i in range(6 if g == AYAR0 else 2):
-                aci = BIRAK + c["strok"] * i / (5 if g == AYAR0 else 1)
-                M = montaj(c, P[:-1], aci, d, g) + [(P[-1], P[-1]["s"])]
-                n, kotu = cakisma(M, hepsi=(d == 0 and i == 0 and g == AYAR0))
-                top += 1
-                if kotu:
-                    hata = True
-                    yaz.append(f"delik {d} ayar {g} açı {aci - BIRAK:.1f}: {kotu}")
+        for i in range(8):
+            aci = BIRAK + c["strok"] * i / 7
+            M = montaj(c, P[:-1], aci, d) + [(P[-1], P[-1]["s"])]
+            n, kotu = cakisma(M, hepsi=(d == 0 and i == 0))
+            top += 1
+            if kotu:
+                hata = True
+                yaz.append(f"delik {d} açı {aci - BIRAK:.1f}: {kotu}")
     yaz.append(f"{ped}: {top} konum denetlendi, " + ("SORUN VAR" if hata else "çakışma yok"))
     return hata, "\n".join(yaz)
 
@@ -404,9 +435,14 @@ if __name__ == "__main__":
         for d in range(len(c["delik"])):
             F = [kuvvet(c, BIRAK + c["strok"] * i / 50, d) for i in range(51)]
             m = max(range(51), key=F.__getitem__)
-            yl = [durum(c, a, d, g)[1] for a in (BIRAK, c["bas"]) for g in (0, AYAR_MAX)]
-            print(f"{ad} delik {d}: baş {F[0]:.0f}, tepe {F[m]:.0f} (yolun %{m * 2}), son {F[-1]:.0f} N temsili; "
-                  f"yay boyu {max(yl):.0f}-{min(yl):.0f} mm, sıkı boyu {2 * c['tel'] * c['tur'] + 2 * c['tel']:.0f}")
+            L = [kinematik(c, BIRAK + c["strok"] * i / 50, d)[2] for i in range(51)]
+            print(f"{ad} delik {d}: baş {F[0]:.1f}, tepe {F[m]:.1f} (yolun %{m * 2}), son {F[-1]:.1f} N temsili; "
+                  f"sonda tepeye göre %{100 * (1 - F[-1] / F[m]):.0f} düşüş; amortisör {L[0]:.1f}-{min(L):.1f} mm, dibe {min(L) - LB:.1f} mm kala duruyor")
+            if min(L) - LB < PAY or max(L) > LA:
+                print("SORUN: amortisör sınırı aşılıyor")
+                hata = True
+        if "tpu" in c:
+            print(f"fren TPU ezilmesi {ezilme(c, c['bas']):.1f} mm / {TPU_L:.0f}")
 
     # STEP + STL + görüntüleyici verisi
     geo, kayit, veri, ust = {}, {}, [], []
@@ -419,10 +455,10 @@ if __name__ == "__main__":
             r.append(k)
         return r
 
-    def ag(ss):
+    def ag(ss, aci=.3):
         v, f = [], []
         for s in ss:
-            vs, fs = s.tessellate(.1, .3)
+            vs, fs = s.tessellate(.1, aci)
             b = len(v) // 3
             v += [round(c, 2) for p in vs for c in (p.X, p.Y, p.Z)]
             f += [i + b for t in fs for i in t]
@@ -434,18 +470,17 @@ if __name__ == "__main__":
         P = parcalar(ad)
         cocuk = [k for q, ss in montaj(c, P, BIRAK) for k in bilesik(q["ad"], q["renk"], ss, c["x"])]
         ust.append(Compound(label=c["ad"], children=cocuk))
-        yl0 = durum(c, BIRAK)[1]
+        yl0 = yay_boyu(L0)
         for q in P + [dict(YAY, s=yay_yap(c, yl0))]:
-            veri.append({k: v for k, v in q.items() if k != "s"} | dict(ped=ad, g=ag(liste(q["s"]))))
-        kayit[ad] = {k: v for k, v in c.items()} | dict(yl0=yl0)
+            veri.append({k: v for k, v in q.items() if k != "s"} | dict(ped=ad, g=ag(liste(q["s"]), .8 if q["k"] == "yay" else .3)))
+        kayit[ad] = dict(c) | dict(yl0=yl0)
     rr = ray()
     ust += bilesik("Alüminyum profil", "#c3c8ce", rr, 0)
     veri.append(dict(k="profil", ad="Alüminyum profil", renk="#c3c8ce", grup="ray", pat=(0, 0, -45), ped="", g=ag(rr)))
     c = Compound(label="Pedal seti kavramı", children=ust)
     export_step(c, os.path.join(BURASI, "pedal_seti.step"))
     export_stl(c, os.path.join(BURASI, "pedal_seti.stl"), tolerance=.1, angular_tolerance=.3)
-    sabit = dict(BIRAK=BIRAK, MIL=MIL, GOVDE_UC=GOVDE_UC, SOMUN0=SOMUN0, SOMUN_K=SOMUN_K, AYAR0=AYAR0, AYAR_MAX=AYAR_MAX,
-                 PUL_K=PUL_K, TPU_L=TPU_L, TPU0=14 + HUCRE_L)
+    sabit = dict(BIRAK=BIRAK, MIL=MIL, TPU_L=TPU_L, TPU_R=TPU_R, ITICI_R=ITICI_R, LA=LA, LB=LB, K_YAY=K_YAY, ON_YUK=ON_YUK, YAY_ON=YAY_ON, YAY_ARKA=YAY_ARKA)
     json.dump(dict(sabit=sabit, pedal=kayit, geo=geo, parca=veri), open(os.path.join(BURASI, "parcalar.json"), "w"),
               ensure_ascii=False, separators=(",", ":"))
     sys.exit(hata)
