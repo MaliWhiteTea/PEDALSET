@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedal seti kavram modeli</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:15px/1.4 system-ui,sans-serif;color:#1d232b;background:#e9edf1}
+#sahne{position:absolute;inset:0;touch-action:none}#sahne canvas{display:block}
+#panel{position:absolute;left:16px;bottom:16px;width:330px;max-width:calc(100vw - 32px);background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 2px 14px #0002}
+h1{font-size:17px;margin:0 0 2px}p{margin:0 0 10px;color:#56616e;font-size:13px}
+label{display:block;margin:8px 0 2px;font-weight:600}input[type=range]{width:100%;accent-color:#d8344f}
+#durum{font-size:13px;min-height:38px;color:#1d232b}button{font:inherit;font-size:13px;padding:5px 9px;border:1px solid #b9c2cc;border-radius:6px;background:#f6f8fa;cursor:pointer;margin:6px 4px 0 0}
+button[aria-pressed=true]{background:#1d232b;color:#fff}
+.et{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #8a95a1;border-radius:5px;padding:2px 7px;font-size:13px;white-space:nowrap;pointer-events:none}
+#cizgi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sekme{display:flex;gap:4px;margin:0 0 8px}#sekme button{flex:1;margin:0;padding:6px 2px}
+.ped{border-top:1px solid #dde3e9;padding-top:6px;margin-top:6px}.ped label{display:flex;justify-content:space-between;margin:0}.ped small{font-weight:400;color:#56616e}
+.graf{display:block;width:100%}.not{font-size:12px;color:#56616e;margin:4px 0 0}select{font:inherit;font-size:13px;width:100%;padding:4px}
+#panel{max-height:calc(100vh - 32px);overflow:auto}
+@media(max-width:800px){#panel{max-height:52vh}}
+</style></head><body>
+<div id="sahne"></div><svg id="cizgi"></svg><div id="etiketler"></div>
+<div id="panel"><h1>Pedal seti</h1><p>Kavram modeli, baskıya hazır değil. Sürükle: döndür, tekerlek: yakınlaş, sağ tuş: kaydır.</p>
+<div id="sekme"></div><div id="pedler"></div>
+<div id="ozel"></div>
+<p class="not">Grafik: yatay pedal yolu, dikey basma kuvveti. <b>Temsilidir</b>; yay ve TPU sertliği daha ölçülmedi, her pedal kendi ölçeğinde.</p>
+<label for="ayir">Parçaları ayır</label><input id="ayir" type="range" min="0" max="100" value="0">
+<button id="oynat" aria-pressed="false">Oynat</button><button id="etiket" aria-pressed="true">İsimler</button><button id="seffaf" aria-pressed="false">Kulakları saydam yap</button><button id="yakin">Sensöre yaklaş</button><button id="genel">Genel görünüm</button></div>
+<script>/*LISANS*/</script>
+<script type="module">
+/*KUTUPHANE*/
+;(()=>{
+const D=/*VERI*/;
+const K=D.sabit, $=i=>document.getElementById(i), H=new URLSearchParams(location.hash.slice(1));
+const sahne=new Scene(), kok=new Group(); kok.rotation.x=-Math.PI/2; sahne.add(kok);
+const cam=new PerspectiveCamera(30,1,1,5000), ren=new WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+ren.setPixelRatio(H.get('dpr')||devicePixelRatio); ren.setClearColor(0xe9edf1,1); $('sahne').append(ren.domElement);
+sahne.add(new HemisphereLight(0xffffff,0x9aa4b0,2.2));
+for(const [x,y,z,g] of [[250,400,250,2.2],[-300,200,-100,1.0]]){const l=new DirectionalLight(0xffffff,g);l.position.set(x,y,z);sahne.add(l)}
+const PED=D.pedal, ADLAR=['debriyaj','fren','gaz'], RENK={debriyaj:'#7a52b3',fren:'#d8344f',gaz:'#1d8a4a'};
+const DL={debriyaj:+(H.get('delik')||2),fren:0,gaz:0}, bas={debriyaj:0,fren:0,gaz:0}, g0={debriyaj:K.AYAR0,fren:K.AYAR0,gaz:K.AYAR0};
+for(const a of ADLAR){bas[a]=+(H.get(a)||0);if(H.has('ayar'))g0[a]=+H.get('ayar')}
+let sec=H.get('sec')||'hepsi', tpu=1; const TPU=[['Yumuşak (düşük doluluk)',.5],['Orta',1],['Sert (yüksek doluluk)',1.7]];
+const GEO={};for(const h in D.geo){const [v,f]=D.geo[h];let g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(v,3));g.setIndex(f);g=g.toNonIndexed();g.computeVertexNormals();yumusat(g);g.computeBoundingBox();GEO[h]=g}
+const KG={},G={'':{ray:new Group()}};kok.add(G[''].ray);
+for(const a of ADLAR){KG[a]=new Group();kok.add(KG[a]);G[a]={};for(const g of ['sabit','kol','on','somun','arka','pul','yay','tpu','pim']){G[a][g]=new Group();KG[a].add(G[a][g])}}
+const PR=D.parca.map(p=>{const m=new Mesh(GEO[p.g],new MeshStandardMaterial({color:p.renk,roughness:.6,metalness:.05,side:DoubleSide}));G[p.ped][p.grup].add(m);return {...p,m}});
+// Küçük açılı komşu yüzleri yumuşat, keskin kenarları koru
+function yumusat(g){const p=g.attributes.position.array,n=g.attributes.normal.array,M=new Map(),o=n.slice();
+  for(let i=0;i<p.length;i+=3){const k=p[i].toFixed(2)+','+p[i+1].toFixed(2)+','+p[i+2].toFixed(2);(M.get(k)||M.set(k,[]).get(k)).push(i)}
+  for(const L of M.values())for(const i of L){let x=0,y=0,z=0;for(const j of L)if(n[i]*n[j]+n[i+1]*n[j+1]+n[i+2]*n[j+2]>.85){x+=n[j];y+=n[j+1];z+=n[j+2]}
+    const l=Math.hypot(x,y,z)||1;o[i]=x/l;o[i+1]=y/l;o[i+2]=z/l}
+  n.set(o)}
+function kin(ad,a){const c=PED[ad],t=a*Math.PI/180,[v,u]=c.P,p=[K.MIL[0]+u*Math.sin(t)+v*Math.cos(t),K.MIL[1]+u*Math.cos(t)-v*Math.sin(t)],R=c.delik[DL[ad]],y=R[0]-p[0],z=R[1]-p[1],L=Math.hypot(y,z);
+  const ez=c.tpu?Math.max(0,K.GOVDE_UC+c.boru-L):0;
+  return{p,R,L,y:y/L,z:z/L,ez,yl:L-(c.arka0-ez)-K.PUL_K-K.SOMUN0-K.SOMUN_K-g0[ad],kol:((p[1]-K.MIL[1])*y-(p[0]-K.MIL[0])*z)/L}}
+function kuvvet(ad,a){const c=PED[ad],k=kin(ad,a);let f=c.k*(c.serbest-k.yl);if(k.ez)f+=c.tpu*TPU[tpu][1]*(k.ez+.06*k.ez*k.ez);return f*k.kol/c.kaldirac}
+const aci=(ad,y)=>K.BIRAK+PED[ad].strok*y/100;
+function yer(g,x,y,z,dy,dz){ // yerel z -> (0,dy,dz), yerel x sabit
+  g.position.set(x,y,z); g.rotation.set(Math.atan2(-dy,dz),0,0)}
+let ayir=+(H.get('ayir')||0);
+// Paneli kur
+for(const [k,t] of [['hepsi','Hepsi'],...ADLAR.map(a=>[a,PED[a].ad])]){const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{sec=k;gorunum();};$('sekme').append(b)}
+const UI={};
+for(const a of ADLAR){const d=document.createElement('div');d.className='ped';d.innerHTML=`<label for="b_${a}"><span style="color:${RENK[a]}">${PED[a].ad}</span><small></small></label><input id="b_${a}" type="range" min="0" max="100" style="accent-color:${RENK[a]}"><svg class="graf" viewBox="0 0 300 64"><path fill="none" stroke="#c4ccd4" d="M4 4V58H296"/><path class="c" fill="none" stroke-width="2.5" stroke="${RENK[a]}"/><circle r="5" fill="${RENK[a]}" stroke="#fff" stroke-width="1.5"/></svg>`;
+  $('pedler').append(d);UI[a]={d,s:d.querySelector('input'),t:d.querySelector('small'),c:d.querySelector('.c'),o:d.querySelector('circle'),svg:d.querySelector('svg')};UI[a].s.value=bas[a];UI[a].s.oninput=e=>{dur();bas[a]=+e.target.value;guncelle()}}
+// Dikey ölçek: seçili delikte, en sıkı ayarda ve en sert TPU ile ulaşılan en büyük kuvvet
+const OL={};function olcek(a){const n=a+DL[a];if(OL[n])return OL[n];const s=g0[a],t=tpu;g0[a]=K.AYAR_MAX;tpu=2;let m=0;for(let i=0;i<=50;i++)m=Math.max(m,kuvvet(a,aci(a,i*2)));g0[a]=s;tpu=t;return OL[n]=m}
+const DELIK=['Alt delik: düz yay hissi','Orta delik: hafif yumuşama','Üst delik: belirgin hafifleme'];
+function ozelPanel(){const o=$('ozel');o.innerHTML='';if(sec==='hepsi')return;
+  const l=document.createElement('label');l.textContent='Ön gerilim somunu';const s=document.createElement('input');s.type='range';s.min=0;s.max=K.AYAR_MAX;s.step=.5;s.value=g0[sec];s.id='ongerilim';l.htmlFor=s.id;s.oninput=()=>{g0[sec]=+s.value;guncelle()};o.append(l,s);
+  const sc=sec==='debriyaj'?DELIK:sec==='fren'?TPU.map(t=>'TPU: '+t[0]):null;if(!sc)return;
+  const q=document.createElement('select');q.setAttribute('aria-label',sec==='fren'?'TPU sertliği':'Yay deliği');sc.forEach((t,i)=>q.add(new Option(t,i)));q.value=sec==='fren'?tpu:DL.debriyaj;q.onchange=()=>{if(sec==='fren')tpu=+q.value;else DL.debriyaj=+q.value;guncelle()};o.append(q)}
+const HIS={gaz:()=>'eşit ve hafif artış',fren:k=>k.ez>0?'TPU devrede, sertleşti':'yay sıkışıyor',debriyaj:()=>{const a=aci('debriyaj',bas.debriyaj);return DL.debriyaj===0?'düz yay hissi':kuvvet('debriyaj',a+.3)<kuvvet('debriyaj',a)?'kavrama geçildi, hafifliyor':'sertleşiyor'}};
+function guncelle(){
+  const u=ayir/100;
+  for(const a of ADLAR){const c=PED[a],e=aci(a,bas[a]),k=kin(a,e),g=G[a];
+    KG[a].position.x=c.x*(sec==='hepsi'?1+1.5*u:1);
+    g.kol.position.set(0,...K.MIL);g.kol.rotation.x=-e*Math.PI/180;
+    const f=(q,s)=>yer(q,0,k.p[0]+k.y*s,k.p[1]+k.z*s,k.y,k.z),r=(q,d)=>yer(q,0,k.R[0]-k.y*d,k.R[1]-k.z*d,-k.y,-k.z);
+    f(g.on,0);f(g.somun,K.SOMUN0+g0[a]);f(g.yay,K.SOMUN0+K.SOMUN_K+g0[a]);r(g.arka,0);r(g.tpu,K.TPU0);r(g.pul,c.arka0-k.ez);g.pim.position.set(0,...k.R);
+    g.yay.scale.z=k.yl/c.yl0;const s=(K.TPU_L-k.ez)/K.TPU_L;g.tpu.scale.set(1/Math.sqrt(s),1/Math.sqrt(s),s);
+    let y='';for(let i=0;i<=60;i++)y+=(i?'L':'M')+(4+292*i/60).toFixed(1)+' '+(58-52*kuvvet(a,aci(a,i/.6))/olcek(a)).toFixed(1);
+    UI[a].c.setAttribute('d',y);UI[a].o.setAttribute('cx',4+2.92*bas[a]);UI[a].o.setAttribute('cy',58-52*kuvvet(a,e)/olcek(a));UI[a].s.value=bas[a];
+    UI[a].t.textContent=bas[a]<1?'bırakılmış':HIS[a](k)}
+  for(const p of PR){const q=G[p.ped][p.grup],v=new Vector3(...p.pat).multiplyScalar(u);if(!['sabit','kol','pim','ray'].includes(p.grup))v.add(new Vector3(0,0,34*u));v.applyQuaternion(q.quaternion.clone().invert());v.divide(q.scale);p.m.position.copy(v)}
+  $('ayir').value=ayir;ciz();
+}
+function gorunum(ilk){for(const a of ADLAR){const g=sec==='hepsi'||sec===a;KG[a].visible=g;UI[a].d.style.display=g?'':'none'}
+  for(const b of $('sekme').children)b.setAttribute('aria-pressed',b.dataset.k===sec);
+  if(!ilk||!H.has('r')){V=genelV()}
+  ozelPanel();if(!ilk){saydam(ss=false);ayar=null}guncelle()}
+const genelV=()=>sec==='hepsi'?{h:[0,0,36],az:-32,el:27,r:760}:{h:[PED[sec].x,5,42],az:-52,el:22,r:540};
+const ET={kol_sag:'Çift kol',kulak_sag:'Yan kulak',yatak_sag:'',mil:'8 mm düz mil',yay:'Geri itme yayı',tpu:'TPU baskı parça',hucre:'Yük hücresi yeri (dolgu)',somun:'Ön gerilim somunu',dayama_on:'Bırakma dayaması',dayama_arka:'Basma dayaması',yuz:'',arka_destek:'Arka destek',taban:'Taban',profil:'Alüminyum profil',sensor:'Hall sensörü (sabit)',miknatis_s:'Mıknatıslar (kolla döner)',cubuk:'Kılavuz çubuk'};
+// Etiketin tutunacağı yerel nokta (verilmezse parçanın ortası)
+const UC={yuz:[15,-18,104],kol_sag:[16.5,2,41],mil:[31,0,0],taban:[24,10,8],profil:[145,-70.5,0],yay:[0,-11,30],kulak_sag:[25,-45,14],kulak_sol:[-25,-62,33],arka_destek:[15,63,14],tpu:[11,0,11],hucre:[9,0,9],somun:[0,-16,2.5]};
+let ayar=H.has('goster')?H.get('goster').split(','):null, etAcik=H.get('etiket')!=='0';
+const TEK=['yuz','kol_sag','kulak_sag','yatak_sag','mil','somun','yay','tpu','hucre','arka_destek','taban','sensor'];
+const sat={};
+for(const k of [...Object.keys(ET),...ADLAR.map(a=>'@'+a)]){const d=document.createElement('div');d.className='et';if(k[0]==='@'){d.textContent=PED[k.slice(1)].ad;d.style.fontWeight=600}else d.textContent=ET[k];$('etiketler').append(d);const l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('stroke','#3b4450');l.setAttribute('stroke-width','1.2');l.setAttribute('fill','none');$('cizgi').append(l);sat[k]=[d,l]}
+function etiketle(){
+  const W=innerWidth,He=innerHeight,L=[];
+  const hep=sec==='hepsi';for(const k in ET){const [d,l]=sat[k],pd=hep?null:sec;const goster=etAcik&&(ayar||TEK).includes(k)&&!hep&&PR.some(q=>q.k===k&&q.ped===sec);if(goster&&(k==='yatak_sag'))d.textContent=sec==='fren'?'688ZZ rulman':'Basılmış burç';if(goster&&k==='yuz')d.textContent=PED[sec].ad+' pedalı';d.style.display=l.style.display=goster?'':'none';if(!goster)continue;
+    const p=PR.find(q=>q.k===k&&(q.ped===sec||!q.ped)),b=p.m.geometry.boundingBox,v=UC[k]?new Vector3(...UC[k]):b.getCenter(new Vector3());p.m.localToWorld(v);v.project(cam);
+    L.push({d,l,x:(v.x+1)/2*W,y:(1-v.y)/2*He,w:d.offsetWidth})}
+  for(const a of ADLAR){const [d,l]=sat['@'+a];const s=hep&&etAcik;d.style.display=l.style.display=s?'':'none';if(s){const v=new Vector3(0,-18,140);G[a].kol.localToWorld(v);v.project(cam);d.style.left=(v.x+1)/2*W+'px';d.style.top=(1-v.y)/2*He+'px'}}
+  if(!L.length)return;
+  // iki yana diz, üst üste binmesin
+  const xs=L.map(q=>q.x),or=(Math.min(...xs)+Math.max(...xs))/2;
+  for(const yan of [-1,1]){const S=L.filter(q=>(q.x<or?-1:1)===yan).sort((a,b)=>a.y-b.y);if(!S.length)continue;
+    const kx=yan<0?Math.max(W>800&&$('panel').offsetWidth?$('panel').offsetWidth+100:75,Math.min(...xs)-90):Math.min(W-75,Math.max(...xs)+90);let son=-1e9;
+    for(const q of S){q.ly=Math.max(q.y-20,son+30);son=q.ly}
+    const tas=Math.max(0,son-(He-20));
+    for(const q of S){const y=Math.max(16,q.ly-tas);q.d.style.left=kx+'px';q.d.style.top=y+'px';q.l.setAttribute('d',`M${kx-yan*q.w/2} ${y}L${q.x} ${q.y}`)}}
+}
+// Kamera: hedef (montaj ekseninde), azimut, yükseklik, uzaklık
+let V=genelV(); for(const k of ['az','el','r'])if(H.has(k))V[k]=+H.get(k); if(H.has('h'))V.h=H.get('h').split(',').map(Number);
+function ciz(){
+  const W=innerWidth,He=innerHeight;ren.setSize(W,He);cam.aspect=W/He;cam.fov=30;{const P=$('panel'),g=P.offsetParent!==null||P.offsetWidth>0;if(!g)cam.clearViewOffset();else if(W>800)cam.setViewOffset(W,He,-(P.offsetWidth+16)/2,0,W,He);else cam.setViewOffset(W,He,0,P.offsetHeight/2,W,He)}cam.updateProjectionMatrix();
+  const a=V.az*Math.PI/180,e=V.el*Math.PI/180,r=V.r*Math.max(1,1.15/cam.aspect),d=[-Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)],m=q=>new Vector3(q[0],q[2],-q[1]);
+  const h=m(V.h);cam.position.copy(h).add(m(d).multiplyScalar(r));cam.lookAt(h);cam.updateMatrixWorld();kok.updateMatrixWorld(true);ren.render(sahne,cam);etiketle()}
+const tut=new Map();const el=ren.domElement;let ara=0;
+el.oncontextmenu=e=>e.preventDefault();
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);tut.set(e.pointerId,[e.clientX,e.clientY]);ara=0};
+el.onpointerup=el.onpointercancel=e=>{tut.delete(e.pointerId);ara=0};
+el.onpointermove=e=>{const o=tut.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];tut.set(e.pointerId,[e.clientX,e.clientY]);
+  if(tut.size===2){const [p,q]=[...tut.values()],m=Math.hypot(p[0]-q[0],p[1]-q[1]);if(ara)V.r=Math.min(2500,Math.max(60,V.r*ara/m));ara=m}
+  else if(e.buttons&2||e.shiftKey){const s=V.r*.54/innerHeight,a=V.az*Math.PI/180,E=V.el*Math.PI/180;V.h=[V.h[0]-(dx*Math.cos(a)+dy*Math.sin(E)*-Math.sin(a))*s,V.h[1]+(dx*Math.sin(a)+dy*Math.sin(E)*Math.cos(a))*s,V.h[2]+dy*Math.cos(E)*s]}
+  else{V.az+=dx*.4;V.el=Math.max(-85,Math.min(88,V.el+dy*.4))}ciz()};
+el.onwheel=e=>{e.preventDefault();V.r=Math.min(2500,Math.max(60,V.r*Math.exp(e.deltaY*.001)));ciz()};
+let oyn=0;const dur=()=>{cancelAnimationFrame(oyn);oyn=0;$('oynat').setAttribute('aria-pressed','false')};
+$('ayir').oninput=e=>{ayir=+e.target.value;guncelle()};$('oynat').onclick=()=>{if(oyn)return dur();$('oynat').setAttribute('aria-pressed','true');const t0=performance.now();const f=t=>{ADLAR.forEach((a,i)=>{const f=(t-t0)/900-(sec==='hepsi'?i*2.1:0);bas[a]=f<0?0:50-50*Math.cos(f)});guncelle();oyn=requestAnimationFrame(f)};oyn=requestAnimationFrame(f)};
+$('etiket').onclick=e=>{etAcik=!etAcik;e.target.setAttribute('aria-pressed',etAcik);ciz()};
+function saydam(s){for(const p of PR){if(p.k==='kart')p.m.visible=!s;if(p.k!=='kulak_sag')continue;const m=p.m.material;m.transparent=s;m.opacity=s?.22:1;m.depthWrite=!s;m.polygonOffset=s;m.polygonOffsetFactor=2;m.polygonOffsetUnits=2;m.needsUpdate=true}$('seffaf').setAttribute('aria-pressed',s)}
+let ss=H.get('saydam')==='1';$('seffaf').onclick=()=>{saydam(ss=!ss);ciz()};
+$('yakin').onclick=()=>{if(sec==='hepsi'){sec='fren';gorunum()}V={h:[PED[sec].x+20,-58,46],az:-28,el:16,r:150};saydam(ss=true);ayar=['sensor','miknatis_s','kol_sag','mil','yatak_sag','dayama_on'];ciz()};
+$('genel').onclick=()=>{gorunum()};
+if(H.get('ui')==='0')$('panel').style.display='none'; $('etiket').setAttribute('aria-pressed',etAcik);
+saydam(ss);addEventListener('resize',ciz);gorunum(true);window.__t={kuvvet,aci,DL,PED};requestAnimationFrame(ciz);document.title+=' ✓';
+})();
+</script></body></html>
