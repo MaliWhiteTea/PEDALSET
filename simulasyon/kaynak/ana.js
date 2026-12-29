@@ -30,7 +30,10 @@ const panel = new Panel(sim, ayak, RENKLER, {
 });
 
 // Seçili pedal boştaysa kolla basılan pedala geç
-const xboxKolu = new XboxKolu(ayak, SIRA, { basildi: (ad) => { if (!sim.pedal[panel.secili].hedef) panel.sec(ad); } });
+const xboxKolu = new XboxKolu(ayak, SIRA, {
+  basildi: (ad) => { if (!sim.pedal[panel.secili].hedef) panel.sec(ad); },
+  kameraDondur: (yatay, dikey) => sahne.dondur(yatay, dikey),
+});
 
 const etiketler = Object.fromEntries(SIRA.map(([ad, baslik]) => {
   const e = document.createElement('div');
@@ -58,7 +61,7 @@ function adim(dt) {
 let sure = 0, birikmis = 0, onceki = performance.now();
 function kare(simdi) {
   ayak.guncelle(simdi);
-  xboxKolu.guncelle();
+  xboxKolu.guncelle(simdi);
   birikmis += Math.min(EN_UZUN_KARE_MS, simdi - onceki);
   onceki = simdi;
   for (const dt = yazilim.okumaAraligiMs; birikmis >= dt; birikmis -= dt) adim(dt);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { basilma, kaynakAdi, Ogrenici, varsayilanAtama } from '../kaynak/xbox-kolu.js';
+import { basilma, kameraHizi, kaynakAdi, Ogrenici, varsayilanAtama } from '../kaynak/xbox-kolu.js';
 
 const kol = (mapping, axes, tuslar = {}) => ({
   mapping, axes, buttons: Array.from({ length: 17 }, (_, i) => ({ value: tuslar[i] ?? 0 })),
@@ -30,4 +30,13 @@ test('atama öğrenme: tetik, çubuk yönü ve dokunulmamış ham tetik', () => 
   o = new Ogrenici(kol('', [0, 0, 0, 0, 0, 0]));
   assert.equal(o.dene(kol('', [0, 0, 0, 0, 0, -0.95])), null);
   assert.deepEqual(o.dene(kol('', [0, 0, 0, 0, 0, 0.2])), { tur: 'axes', no: 5, bos: -1, dolu: 1 });
+});
+
+test('sağ çubuk kamerayı döndürür, pedala atanınca döndürmez', () => {
+  const k = kol('standard', [0, 0, 1, 0]), a = varsayilanAtama(k);
+  assert.ok(kameraHizi(k, a)[0] > 2 && kameraHizi(k, a)[1] === 0);
+  assert.deepEqual(kameraHizi(kol('standard', [1, 1, 0.08, -0.05]), a), [0, 0]);
+  assert.deepEqual(kameraHizi(k, { ...a, debriyaj: { tur: 'axes', no: 3, bos: 0, dolu: 1 } }), [0, 0]);
+  const ham = kol('', [0, 0, 1, 0, -1, 0]);
+  assert.ok(kameraHizi(ham, varsayilanAtama(ham))[1] < -2);
 });

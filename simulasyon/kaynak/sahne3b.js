@@ -145,6 +145,15 @@ export class Sahne3B {
     for (const a in this.gruplar) this.gruplar[a].ana.visible = !yakin || a === ad;
   }
 
+  // Kamerayı baktığı noktanın çevresinde döndürür (radyan)
+  dondur(yatay, dikey) {
+    const { target, maxPolarAngle } = this.kontrol;
+    const k = new T.Spherical().setFromVector3(this.kamera.position.clone().sub(target));
+    k.theta -= yatay;
+    k.phi = Math.max(0.05, Math.min(maxPolarAngle, k.phi - dikey));
+    this.kamera.position.setFromSpherical(k).add(target);
+  }
+
   pedalGuncelle(ad, konum, kabloKopuk) {
     const h = this.kinematik[ad].hesapla(konum), g = this.gruplar[ad], { MIL } = this.model.sabit;
     const yonlendir = (q, [y, z], [dy, dz]) => {

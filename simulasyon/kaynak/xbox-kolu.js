@@ -1,9 +1,14 @@
 // GEÇİCİ DENEME GİRİŞİ: Xbox kolunun tetik ve çubuklarını ayak yerine kullanır.
 // Kol yalnızca pedala ne kadar basıldığını verir; sensör, kablo ve yazılım hesabı aynen çalışır.
 //
-// Kaldırmak için: bu dosyayı, testler/xbox-kolu.test.mjs'yi ve ana.js'de adı geçen üç satırı sil.
+// Sağ çubuk kamerayı döndürür.
+//
+// Kaldırmak için: bu dosyayı, testler/xbox-kolu.test.mjs'yi, ana.js'de xboxKolu geçen yerleri ve
+// sahne3b.js'deki dondur() işlevini sil.
 const CUBUK_BOSLUGU = 0.08; // Çubuklar ortada tam 0 durmaz
 const OGRENME_ESIGI = 0.6;
+const KAMERA_BOSLUGU = 0.12;
+const KAMERA_HIZI = 2.4; // Çubuk sonuna kadar itiliyken radyan/saniye
 
 // Kaynak: { tur: 'axes' | 'buttons', no, bos: boştaki değer, dolu: tam basılı değer }
 const tetik = (no) => ({ tur: 'buttons', no, bos: 0, dolu: 1 });
@@ -22,6 +27,17 @@ export function basilma(kol, kaynak) {
   const ham = (oku(kol, kaynak) - kaynak.bos) / (kaynak.dolu - kaynak.bos);
   const bosluk = kaynak.tur === 'axes' && kaynak.bos === 0 ? CUBUK_BOSLUGU : 0;
   return Math.max(0, Math.min(1, (ham - bosluk) / (1 - bosluk)));
+}
+
+// Sağ çubuğun [yatay, dikey] kamera hızı. Çubuk bir pedala atandıysa kamera dönmez.
+export function kameraHizi(kol, atama) {
+  const eksenler = kol.mapping === 'standard' ? [2, 3] : [3, 4];
+  if (Object.values(atama).some((k) => k.tur === 'axes' && eksenler.includes(k.no))) return [0, 0];
+  const [x, y] = eksenler.map((no) => kol.axes[no] ?? 0), boy = Math.hypot(x, y);
+  if (boy <= KAMERA_BOSLUGU) return [0, 0];
+  // Az itince yavaş ve hassas, sonuna kadar itince hızlı
+  const hiz = (Math.min(1, (boy - KAMERA_BOSLUGU) / (1 - KAMERA_BOSLUGU)) ** 2 * KAMERA_HIZI) / boy;
+  return [x * hiz, y * hiz];
 }
 
 const TUS_ADI = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Görünüm', 'Menü', 'Sol çubuğa basma', 'Sağ çubuğa basma', 'Yukarı', 'Aşağı', 'Sol', 'Sağ', 'Xbox'];
@@ -63,11 +79,13 @@ export class XboxKolu {
   #ilkEksen = [];
   #oynadi = new Set();
   #basili = {};
+  #onceki = 0;
 
   // pedallar: [[ad, başlık], ...]
-  constructor(ayak, pedallar, { basildi }) {
+  constructor(ayak, pedallar, { basildi, kameraDondur }) {
     this.ayak = ayak;
     this.basildi = basildi;
+    this.kameraDondur = kameraDondur;
     this.#panel(pedallar);
   }
 
@@ -109,8 +127,9 @@ export class XboxKolu {
   }
 
   // Her karede bir çağrılır
-  guncelle() {
-    const kol = this.#bul();
+  guncelle(simdi) {
+    const kol = this.#bul(), sn = Math.min(0.1, (simdi - this.#onceki) / 1000);
+    this.#onceki = simdi;
     if (kol && kol.id !== this.#kolId) {
       this.#kolId = kol.id;
       this.#atama = varsayilanAtama(kol);
@@ -125,6 +144,11 @@ export class XboxKolu {
         if (kaynak.tur === 'axes') this.#oynadi.add(kaynak.no);
         this.#ogrenilen = null;
       }
+    }
+
+    if (kol && !this.#ogrenilen) {
+      const [x, y] = kameraHizi(kol, this.#atama);
+      if (x || y) this.kameraDondur(x * sn, y * sn);
     }
 
     for (const ad in this.satir) {
@@ -144,7 +168,7 @@ export class XboxKolu {
     const yaz = (e, m) => { if (e.textContent !== m) e.textContent = m; };
     this.liste.hidden = !kol;
     yaz(this.durum, kol
-      ? 'Kol bağlı. Tetiğe ne kadar basarsan pedal o kadar iner.'
+      ? 'Kol bağlı. Tetiğe ne kadar basarsan pedal o kadar iner. Sağ çubuk kamerayı döndürür.'
       : 'Kolu bilgisayara bağla, sonra herhangi bir tuşuna bas. Sayfa kolu ancak o zaman görür.');
     if (!kol) return;
     for (const [ad, e] of Object.entries(this.satir)) {
