@@ -7,6 +7,10 @@ KiCad'de yollar üst yüzde (F.Cu), parçalar arka yüzdedir. Bu yüzden hiçbir
 - Yön kontrolü: "ALT" yazısı hem görüntüde hem bakırda düz okunmalı. Ters okunuyorsa kart yanlıştır.
 - Adacık ortalarındaki 0,35 mm noktalar matkap ucunu yönlendirir.
 
+- Boş alanlar GND dolgusudur, asit yalnızca kanalları eritir: SHIELD 5,9 cm² (%22), SOKET_KARTI 1,5 cm² (%25). Dolgu kanalı 0,8 mm, sıkışık yerlerde en az 0,5 mm.
+- Shield'de soketin önündeki kenar bilerek bakırsız: altında Leonardo'nun ICSP pinleri var.
+- Lehimden sonra 5V ile GND arasını, sonra her sinyal ile GND arasını multimetreyle kısa devre için ölç.
+
 ## Matkap uçları
 
 | Delik | Uç | Delikten sonra kalan en dar halka |
