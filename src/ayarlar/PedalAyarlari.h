@@ -11,7 +11,7 @@
 #include "../cekirdek/PedalAyari.h"
 
 // Kablo koparsa pedal "basılmamış" sayılsın mı? Üç pedal için ortak.
-constexpr bool KOPUK_KORUMASI = false;
+constexpr bool KOPUK_KORUMASI = true;
 
 constexpr PedalAyari PEDAL_AYARLARI[PEDAL_SAYISI] = {
     // bırakılmış, basılı, ölü bölge alt/üst, eğri yol/değer, yumuşatma, hızlı eşik, arıza alt/üst, koruma
