@@ -1727,7 +1727,7 @@
 	(symbol (lib_id "MCU_Module:Arduino_Leonardo") (at 66.04 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "33f49760-51e4-5b1d-8364-44d29459883c")
 		(property "Reference" "U1" (at 41.91 64.77 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "Arduino Leonardo" (at 41.91 67.31 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Module:Arduino_UNO_R3" (at 66.04 96.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "PEDALSET:Arduino_Leonardo_Shield" (at 66.04 96.52 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 66.04 96.52 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "28d3f04a-72db-5e5c-a9d3-5006ae364a24"))
 		(pin "2" (uuid "640d7771-7a50-5622-a799-1233f29e0e43"))

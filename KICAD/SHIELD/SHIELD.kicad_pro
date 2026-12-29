@@ -8,5 +8,29 @@
       "0a97b7d3-4a71-5972-942f-efe022007745",
       "Root"
     ]
-  ]
+  ],
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.4,
+        "min_track_width": 0.8,
+        "min_copper_edge_clearance": 0.5
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.5,
+        "track_width": 1.0,
+        "via_diameter": 2.0,
+        "via_drill": 0.8,
+        "priority": 2147483647
+      }
+    ],
+    "meta": {
+      "version": 4
+    }
+  }
 }
