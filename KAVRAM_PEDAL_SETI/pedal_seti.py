@@ -44,10 +44,13 @@ ARKA_BOSLUK = 22.0                          # kart ile çıkış paneli arası
 # Kumpasla ölçülen: açık 96,8 ve basılı 74,0 (dıştan dışa), yay dış çapı 16,6,
 # siyah uç deliği 5,0 / kalınlığı 3,8, pirinç uç deliği 3,0 / burç boyu 5,7.
 AM_ACIK, AM_BASILI = 96.8, 74.0
-AM_UCLAR = 8.6                     # iki delik merkezinin dış uçlara toplam payı; FOTOĞRAFTAN, yaklaşık +-0,6
-LA, LB = AM_ACIK - AM_UCLAR, AM_BASILI - AM_UCLAR      # delikten deliğe açık / basılı
+# Tam açıkken deliklerin iç kenarları arası 82-84: pirinç burç yaklaşık 2 mm oynuyor.
+IC_KISA, IC_UZUN = 82.0, 84.0
+DELIK_R = 2.5 + 1.5                # iki deliğin yarıçapları: iç kenardan merkeze
+LA = IC_KISA + DELIK_R             # merkezden merkeze açık boyun en kısası; yay bundan sonra kesin iter
+LB = IC_UZUN + DELIK_R - (AM_ACIK - AM_BASILI)         # dibe vurma boyunun en uzunu; ikisi de kötü durum
 YAY_CAP, TEL = 16.6, 1.24          # tel kalınlığı fotoğraftan
-L0 = 87.0                          # pedal bırakılmışken delikten deliğe boy
+L0 = 85.0                          # pedal bırakılmışken delikten deliğe boy
 PAY = 2.5                          # basılıyken dibe vurmadan önce kalması gereken en az pay
 YAN = 25.2                         # kolun dışına takılan amortisörün x yeri
 YAY_ON, YAY_ARKA = 17.0, 13.0      # yayın oturduğu yerler (siyah / pirinç uç merkezinden)
@@ -55,10 +58,10 @@ K_YAY, ON_YUK = 0.6, 5.0           # TEMSİLİ: sertlik N/mm ve açıkken içind
 
 # P: amortisörün siyah ucunun koldaki (v, u) yeri. h: pirinç ucun mile göre yüksekliği. x: amortisörlerin yeri
 PEDAL = {
-    "debriyaj": dict(ad="Debriyaj", x=-100, strok=22, P=(56 * math.cos(rad(52)), 56 * math.sin(rad(52))), h=(20, 36, 52),
+    "debriyaj": dict(ad="Debriyaj", x=-100, strok=22, P=(56 * math.cos(rad(52)), 56 * math.sin(rad(52))), h=(30, 41, 52),
                      yer=(-YAN, YAN), yuz=(52, 78)),
     "fren": dict(ad="Fren", x=0, strok=13, temas=7.5, P=(15, 69), h=(20,), yer=(-YAN,), tpu=90, itU=44, itV=16, yuz=(52, 78)),
-    "gaz": dict(ad="Gaz", x=100, strok=25, P=(12, 42), h=(0,), yer=(0,), yuz=(45, 90)),
+    "gaz": dict(ad="Gaz", x=100, strok=23, P=(12, 42), h=(0,), yer=(0,), yuz=(45, 90)),
 }
 
 
@@ -590,7 +593,7 @@ if __name__ == "__main__":
             L = [kinematik(c, BIRAK + c["strok"] * i / 50, d)[2] for i in range(51)]
             print(f"{ad} delik {d}: baş {F[0]:.1f}, tepe {F[m]:.1f} (yolun %{m * 2}), son {F[-1]:.1f} N temsili; "
                   f"sonda tepeye göre %{100 * (1 - F[-1] / F[m]):.0f} düşüş; amortisör {L[0]:.1f}-{min(L):.1f} mm, dibe {min(L) - LB:.1f} mm kala duruyor")
-            if min(L) - LB < PAY or max(L) > LA:
+            if min(L) - LB < PAY or max(L) > LA - .5:
                 print("SORUN: amortisör sınırı aşılıyor")
                 hata = True
         if "tpu" in c:

@@ -23,7 +23,7 @@ button[aria-pressed=true]{background:#1d232b;color:#fff}
 <div id="sekme"></div><div id="pedler"></div>
 <div id="ozel"></div>
 <p class="not" id="grafnot">Grafik: yatay pedal yolu, dikey basma kuvveti. <b>Temsilidir</b>; amortisör ve TPU sertliği daha ölçülmedi, her pedal kendi ölçeğinde.</p>
-<p class="not" id="amnot">Amortisörün açık ve basılı boyu, yay çapı, delikleri ve uç kalınlıkları kumpas ölçüsüdür. İki delik merkezinin arası fotoğraftan çıkarıldı (yaklaşık ±0,6 mm).</p>
+<p class="not" id="amnot">Amortisörün açık ve basılı boyu, yay çapı, delikleri ve uç kalınlıkları kumpas ölçüsüdür. Deliklerin merkezleri arası açıkken 86-88 mm, çünkü pirinç uç 2 mm kadar oynuyor. Bağlantı yerleri en kötü duruma göre.</p>
 <label for="ayir">Parçaları ayır</label><input id="ayir" type="range" min="0" max="100" value="0">
 <button id="oynat" aria-pressed="false">Oynat</button><button id="etiket" aria-pressed="true">İsimler</button><button id="seffaf" aria-pressed="false">Kulakları saydam yap</button><button id="yakin">Sensöre yaklaş</button><button id="genel">Genel görünüm</button></div>
 <script>/*LISANS*/</script>
@@ -88,7 +88,7 @@ function guncelle(){
     const f=(q,s)=>yer(q,0,k.p[0]+k.y*s,k.p[1]+k.z*s,k.y,k.z),r=(q,d)=>yer(q,0,k.R[0]-k.y*d,k.R[1]-k.z*d,-k.y,-k.z);
     f(g.on,0);f(g.yay,K.YAY_ON);r(g.arka,0);g.pim.position.set(0,...k.R);g.yay.scale.z=(k.L-K.YAY_ON-K.YAY_ARKA)/c.yl0;
     if(c.tpu){const [ey,ez]=c.eksen,s=(K.TPU_L-k.ez)/K.TPU_L;yer(g.tpu,0,c.tpu_yer[0]+ey*k.ez,c.tpu_yer[1]+ez*k.ez,ey,ez);g.tpu.scale.set(1/Math.sqrt(s),1/Math.sqrt(s),s)}
-    if(a===sec)$('amt').textContent=`${AMT[a]}. Delikten deliğe ${k.L.toFixed(1).replace('.',',')} mm, dibe vurmasına ${(k.L-K.LB).toFixed(1).replace('.',',')} mm var.`;
+    if(a===sec)$('amt').textContent=`${AMT[a]}. Delikten deliğe ${k.L.toFixed(1).replace('.',',')} mm, dibe vurmasına en az ${(k.L-K.LB).toFixed(1).replace('.',',')} mm var.`;
     let y='';for(let i=0;i<=60;i++)y+=(i?'L':'M')+(4+292*i/60).toFixed(1)+' '+(58-52*kuvvet(a,aci(a,i/.6))/olcek(a)).toFixed(1);
     UI[a].c.setAttribute('d',y);UI[a].o.setAttribute('cx',4+2.92*bas[a]);UI[a].o.setAttribute('cy',58-52*kuvvet(a,e)/olcek(a));UI[a].s.value=bas[a];
     UI[a].t.textContent=bas[a]<1?'bırakılmış':HIS[a](k)}

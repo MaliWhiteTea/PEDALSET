@@ -15,20 +15,21 @@ Son planı eldeki 4 adet 87 mm RC amortisörle gösterir, **baskıya hazır değ
 
 | | Dönüş | Yatak | Amortisör | En sıkışık hâlde dibe kalan |
 |---|---|---|---|---|
-| Debriyaj | 22° | basılmış burç | 2 adet, kolların dışında yan yana; arka destekte 3 delik | alt 3,0 / orta 5,6 / üst 8,8 mm |
-| Fren | 13° | 688ZZ rulman | 1 adet solda; 7,5 dereceden sonra ortadaki TPU (23 mm çap, 22 mm boy) | 6,9 mm |
-| Gaz | 25° | basılmış burç | 1 adet, iki kolun arasında | 2,8 mm |
+| Debriyaj | 22° | basılmış burç | 2 adet, kolların dışında yan yana; arka destekte 3 delik | alt 2,8 / orta 4,8 / üst 7,1 mm |
+| Fren | 13° | 688ZZ rulman | 1 adet solda; 7,5 dereceden sonra ortadaki TPU (23 mm çap, 22 mm boy) | 5,3 mm |
+| Gaz | 23° | basılmış burç | 1 adet, iki kolun arasında | 2,6 mm |
 
 ## Amortisör ölçüleri
 
 - Kumpasla ölçülen: açık 96,8 ve basılı 74,0 mm (dıştan dışa), strok 22,8; yay dış çapı 16,6; siyah uç deliği 5,0 ve kalınlığı 3,8; pirinç uç deliği 3,0 ve burç boyu 5,7.
-- **Ölçülmeyen:** iki delik merkezinin arası. Fotoğraftan açıkken 88,2 mm alındı (yaklaşık ±0,6). Parça basılmadan önce ölçülmeli.
+- Tam açıkken deliklerin iç kenarları arası 82-84 mm ölçüldü (pirinç uç oynuyor). Delik yarıçapları eklenince merkezler arası 86-88 mm eder.
+- Hesap iki kötü duruma göredir: bırakılmışken 85 mm, yani en kısa boyda bile yay 1 mm sıkışık ve pedal boşluksuz; dibe kalan pay en uzun boya göre. Oynama dinlenme ve basma açısını değiştirmez, ikisini de pedalın kendi dayamaları belirler.
 - Siyah uç kola M5 ile, pirinç uç arka desteğe M3 ile bağlanır. Boşlukları basılmış ara parçaları doldurur.
 - Pedalı her zaman kendi dayaması durdurur, amortisör hiçbir delikte dibe vurmaz. Vidalı ön gerilim somunu kaldırıldı.
 
 ## Davranış
 
-- Debriyaj, üst delikte: kuvvet yolun %56'sında tepe yapıyor, sonda tepeye göre %25 kadar düşüyor. Orta delikte düşüş %6 kadar, alt delikte yok.
+- Debriyaj, üst delikte: kuvvet yolun %56'sında tepe yapıyor, sonda tepeye göre %26 kadar düşüyor. Orta delikte düşüş %10 kadar, alt delikte neredeyse yok (%2).
   Oranlar yayın içindeki ön sıkışmaya bağlı (hesapta 5 mm, tahmin). Sürtünme ve yağ direnci hesaba katılmadı.
 - Grafiklerdeki sertlikler tahmindir (`pedal_seti.py` içinde `K_YAY`, `ON_YUK` ve `tpu`).
 - Frende yük hücresi için 25 mm çap, 10 mm kalınlık boşluk var; şimdilik dolgu parçası duruyor.
