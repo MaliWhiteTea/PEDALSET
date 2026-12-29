@@ -1,8 +1,8 @@
-#include "as5600.h"
+#include "Direksiyon.h"
 
 #include <Wire.h>
 
-namespace AS5600 {
+namespace Direksiyon {
 namespace {
 
 constexpr uint8_t kI2cAddress = 0x36;
@@ -38,7 +38,7 @@ bool as5600_oku(long &outRaw4095) {
 
 }  // namespace
 
-void init() {
+void baslat() {
   long raw;
   if (as5600_oku(raw)) {
     onceki_aci = raw;
@@ -51,7 +51,7 @@ void init() {
   }
 }
 
-bool readSteeringAxis(int &outAxis1023) {
+bool eksenOku(int &outAxis1023) {
   long mevcut_aci;
   if (!as5600_oku(mevcut_aci)) {
     return false;
@@ -85,4 +85,4 @@ bool readSteeringAxis(int &outAxis1023) {
   return true;
 }
 
-}  // namespace AS5600
+}  // namespace Direksiyon

@@ -1,46 +1,43 @@
-#include <Wire.h>
+// Ana program: parçaları sırayla çağırır, hesap yapmaz.
+//   src/ayarlar   kalibrasyon ve bütün sayılar
+//   src/cekirdek  pedal hesabı (simülasyonla ortak)
+//   src/donanim   sensör, oyun kolu, direksiyon, seri port
 #include <Joystick.h>
+#include <Wire.h>
 
-#include "as5600.h"
-#include "pedals.h"
+#include "src/ayarlar/PedalAyarlari.h"
+#include "src/cekirdek/PedalKanali.h"
+#include "src/donanim/Direksiyon.h"
+#include "src/donanim/OyunKolu.h"
+#include "src/donanim/PedalSensoru.h"
+#include "src/donanim/SeriRapor.h"
 
-// X: direksiyon. Pedallar ayrı HID kullanımları: Accelerator (gaz), Brake (fren),
-// Throttle simgesi (debriyaj) — Windows'ta genelde 0'dan başlayan üç ayrı kaydırıcı.
-Joystick_ Joystick(JOYSTICK_DEFAULT_REPORT_ID, JOYSTICK_TYPE_GAMEPAD,
-  0, 0,
-  true,
-  false, false, false, false, false,
-  false,
-  true,
-  true,
-  true,
-  false);
+PedalKanali pedallar[PEDAL_SAYISI];
+unsigned long sonOkuma = 0;
 
 void setup() {
   Wire.begin();
-  AS5600::init();
-  Pedals::init();
-  Serial.begin(115200);
-
-  Joystick.begin();
-  Joystick.setXAxisRange(0, 1023);
-  Joystick.setThrottleRange(0, 1023);
-  Joystick.setAcceleratorRange(0, 1023);
-  Joystick.setBrakeRange(0, 1023);
+  Direksiyon::baslat();
+  PedalSensoru::baslat();
+  SeriRapor::baslat();
+  OyunKolu::baslat();
+  for (uint8_t i = 0; i < PEDAL_SAYISI; i++) pedallar[i].ayarla(PEDAL_AYARLARI[i]);
 }
 
 void loop() {
-  int steering;
-  if (AS5600::readSteeringAxis(steering)) {
-    Joystick.setXAxis(steering);
+  if (millis() - sonOkuma < OKUMA_ARALIGI_MS) return;
+  sonOkuma = millis();
+
+  int16_t ham[PEDAL_SAYISI], cikis[PEDAL_SAYISI];
+  for (uint8_t i = 0; i < PEDAL_SAYISI; i++) {
+    ham[i] = PedalSensoru::hamOku(static_cast<PedalNo>(i));
+    cikis[i] = pedallar[i].isle(ham[i]);
   }
+  OyunKolu::pedallariYaz(cikis[GAZ], cikis[FREN], cikis[DEBRIYAJ]);
 
-  Pedals::Values p;
-  Pedals::read(p);
-  Joystick.setThrottle(p.clutch);
-  Joystick.setAccelerator(p.gas);
-  Joystick.setBrake(p.brake);
-  Serial.println(p.brake);
+  int direksiyon;
+  if (Direksiyon::eksenOku(direksiyon)) OyunKolu::direksiyonYaz(direksiyon);
 
-  delay(10);
+  OyunKolu::gonder();
+  SeriRapor::yaz(ham, cikis);
 }
