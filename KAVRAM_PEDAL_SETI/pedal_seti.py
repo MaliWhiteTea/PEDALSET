@@ -24,6 +24,8 @@ MIL = (-61.5, 20.0)                # dönme mili (y, z)
 TABAN_K = 8.0
 KOL_IC, KOL_DIS = 8.5, 16.5
 KULAK_IC, KULAK_DIS = 17.0, 25.0
+# Baskı payı: vida geçiş yarıçapları (basılan delik daralır) ve geçme boşluğu
+V5, V4, V3, GEC = 2.75, 2.25, 1.7, 0.1
 MIK_R, MIK_D, MIK_H, SENSOR_BOSLUK = 28.0, 6.0, 3.0, 3.0
 TPU_L, TPU_R, HUCRE_L, ITICI_R = 22.0, 11.5, 10.0, 13.0   # frende TPU boyu, yarıçapı ve yük hücresine ayrılan boşluk
 
@@ -32,7 +34,8 @@ TPU_L, TPU_R, HUCRE_L, ITICI_R = 22.0, 11.5, 10.0, 13.0   # frende TPU boyu, yar
 # L: kademenin alt deliği, bloktaki (v, u - 58) yeri. Üst delik 19 mm yukarıda, kademe açısı kadar yatık.
 YATIS = [dict(aci=10, L=(2.5, -2.0)), dict(aci=20, L=(-4.0, -3.0)), dict(aci=30, L=(3.0, 5.0))]
 YAT0 = 1                           # varsayılan kademe
-YUZ_ARKA = -21.8                   # yüz levhasının arkası (bloktaki v)
+YUZ_ARKA, YUZ_KAL = -21.8, 9.0       # yüz levhasının düz arkası (bloktaki v) ve en kalın yeri
+YUZ_VIDA = (6.5, 28.0)               # levhayı bloğa bağlayan M4 vidaların yüksekliği
 
 # --- KART KUTUSU -----------------------------------------------------------
 KART_X, KART_Y, KART_K = 70.0, 50.0, 1.6    # delikli kart; boyu değişirse kutu buna göre büyür
@@ -156,6 +159,16 @@ def vida_x(r, x0, x1, y, z, bas_r, bas_h):
     return silx(r, x0, x1, y, z) + silx(bas_r, x1, x1 + bas_h, y, z) + somun
 
 
+def boru(yol, r=1.2):
+    """Kablonun gittiği yolu gösteren ince çizgi; kablonun gerçek kalınlığı bilinmiyor."""
+    s = None
+    for a, b in zip(yol, yol[1:]):
+        d = Vector(*b) - Vector(*a)
+        k = Plane(a, z_dir=d) * extrude(Circle(r), d.length) + Pos(*b) * Sphere(r)
+        s = k if s is None else s + k
+    return s
+
+
 def kol_sekli(c):
     v, u = c["P"]
     zarf = Sketch() + sar(daire(11, 0, 0), daire(9, 0, 76))
@@ -207,11 +220,16 @@ def parcalar(ped):
         t += Pos(0, s * 70.5, 0) * extrude(RectangleRounded(81, 14, 6.9), TABAN_K)
         for sx in (-1, 1):
             t -= silz(2.75, -1, 9, sx * 33.5, s * 70.5)
-            t -= kutu(sx * 21 - 4.15, sx * 21 + 4.15, y0 - 9.15, y0 + 25.15, -1, 9)
-            t -= kutu(sx * 21 - 4.15, sx * 21 + 4.15, y0 - 14.15, y0 + 30.15, -1, 4.15)
+            t -= kutu(sx * 21 - 4.2, sx * 21 + 4.2, y0 - 9.15, y0 + 25.15, -1, 9)
+            t -= kutu(sx * 21 - 4.2, sx * 21 + 4.2, y0 - 14.15, y0 + 30.15, -1, 4.15)
             for q in ay_vida:
                 t -= silz(1.65, -1, 9, sx * 21, q)
-    ekle("taban", "Taban", "#3b4048", "sabit", (0, 0, -18), t)
+    iz = [(33.5, -31), (33.5, 43), (45.5, 55), (45.5, 77.5)]
+    t += extrude(Sketch() + make_hull(dikd(28, 39, -31, 43).edges()) + trace(Polyline(*iz), 11), TABAN_K)
+    t -= Pos(0, 0, 2) * extrude(trace(Polyline((33.5, -33), *iz[1:3], (45.5, 79)), 7), 9)
+    for i, (x, y) in enumerate(((33.5, -20), (33.5, 2), (33.5, 24), (45.5, 62), (45.5, 73))):      # kabloyu tutan tırnaklar
+        t += kutu(x - 4, x + .5, y - 3, y + 3, 6, 8) if i % 2 else kutu(x - .5, x + 4, y - 3, y + 3, 6, 8)
+    ekle("taban", "Taban (kablo kanallı)", "#3b4048", "sabit", (0, 0, -18), t)
 
     # Kulaklar
     orta = rad((BIRAK + c["bas"]) / 2)
@@ -223,11 +241,13 @@ def parcalar(ped):
     for sx, k, ad in ((-1, "kulak_sol", "Sol kulak"), (1, "kulak_sag", "Sağ kulak (sensörlü)")):
         x0, x1 = (KULAK_IC, KULAK_DIS) if sx > 0 else (-KULAK_DIS, -KULAK_IC)
         s = yan_levha(ust + ayak, x0, x1) - silx(6, x0 - 1, x1 + 1, *MIL)
-        s -= silx(8, 20, 26, *MIL) if sx > 0 else silx(8, -26, -20, *MIL)
+        s -= silx(8 + GEC, 20, 26, *MIL) if sx > 0 else silx(8 + GEC, -26, -20, *MIL)
         for q in day:
-            s -= silx(2.55, x0 - 1, x1 + 1, *q)
+            s -= silx(V5, x0 - 1, x1 + 1, *q)
         if sx > 0:
             s -= kutu(16, 26, sy - 3.5, sy + 3.5, sz - 3.5, sz + 3.5)
+        if sx > 0:                 # sensör kablosunun bağlandığı köprü
+            s += kutu(24.5, 30, sy - 1.6, sy + 7.6, sz - 19, sz - 11.5) - kutu(25, 27.4, sy, sy + 6, sz - 20, sz - 11)
         ekle(k, ad, "#2f7fd1", "sabit", (sx * 42, 0, 0), s)
         bx = 20 if sx > 0 else -25
         rul = silx(8, bx, bx + 5, *MIL) - silx(4, bx - 1, bx + 6, *MIL)
@@ -239,7 +259,7 @@ def parcalar(ped):
         ekle("bilezik_" + k[6:], "Mil bileziği", "#8d949c", "sabit", (sx * 80, 0, 0),
              silx(6, 25.2, 31.2, *MIL) - silx(4, 25, 32, *MIL) if sx > 0 else silx(6, -31.2, -25.2, *MIL) - silx(4, -32, -25, *MIL))
     for q, k, ad, pat in ((day[0], "dayama_on", "Bırakma dayaması", (0, -45, 20)), (day[1], "dayama_arka", "Basma dayaması", (0, 34, 14))):
-        ekle(k, ad, "#4a5058", "sabit", pat, silx(4, -16.9, 16.9, *q) - silx(2.55, -17, 17, *q))
+        ekle(k, ad, "#4a5058", "sabit", pat, silx(4, -16.9, 16.9, *q) - silx(V5, -17, 17, *q))
         ekle("civata_" + k[7:], "Dayama cıvatası (M5)", "#9aa1a9", "sabit", (74, *pat[1:]), vida_x(2.5, -KULAK_DIS, KULAK_DIS, *q, 4.25, 3.5))
 
     ekle("mil", "8 mm düz mil", "#eef1f4", "kol", (0, -38, -14), silx(4, -32, 32))
@@ -249,16 +269,19 @@ def parcalar(ped):
     yari = rad(c["strok"] / 2)
     for sx, k, ad in ((-1, "kol_sol", "Sol kol"), (1, "kol_sag", "Sağ kol (mıknatıslı)")):
         x0, x1 = (KOL_IC, KOL_DIS) if sx > 0 else (-KOL_DIS, -KOL_IC)
-        s = yan_levha(kg, x0, x1) - silx(4, x0 - 1, x1 + 1) - silx(2.55, x0 - 1, x1 + 1, *c["P"])
+        s = yan_levha(kg, x0, x1) - silx(4 + GEC, x0 - 1, x1 + 1) - silx(V5, x0 - 1, x1 + 1, *c["P"])
         for u in (58, 77):
-            s -= silx(2.05, x0 - 1, x1 + 1, 0, u)
+            s -= silx(V4, x0 - 1, x1 + 1, 0, u)
         if fren:       # iticinin gömme vidası
-            s -= silx(2.05, x0 - 1, x1 + 1, 0, c["itU"])
+            s -= silx(V4, x0 - 1, x1 + 1, 0, c["itU"])
             s -= silx(3.6, 13.4, 17, 0, c["itU"]) if sx > 0 else silx(3.6, -17, -13.4, 0, c["itU"])
         s -= Plane((sx * 12.5, 0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * extrude(Circle(1.25), 14)
         if sx > 0:
-            for q in (-1, 1):
-                s -= silx(MIK_D / 2, x1 - MIK_H, x1 + 1, MIK_R * math.sin(q * yari), MIK_R * math.cos(q * yari))
+            yv = [(MIK_R * math.sin(q * yari), MIK_R * math.cos(q * yari)) for q in (-1, 1)]
+            for q in yv:
+                s -= silx(MIK_D / 2 + GEC, x1 - MIK_H, x1 + 1, *q)
+            if math.dist(*yv) < MIK_D + 1.6:      # araları çok ince kalacaksa iki mıknatıs tek yuvaya girer
+                s -= yan_levha(Sketch() + sar(*[daire(MIK_D / 2 + GEC, *q) for q in yv]), x1 - MIK_H, x1 + 1)
         ekle(k, ad, "#d8344f", "kol", (sx * 22, -30, 12), s)
     ekle("setskur", "Setskur (kolu mile kilitler)", "#6c737b", "kol", (0, -62, 12),
          [Plane((sx * 12.5, -4, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * extrude(Circle(1.25), 6) for sx in (-1, 1)])
@@ -268,24 +291,33 @@ def parcalar(ped):
 
     # Pedal yüzü
     g, h = c["yuz"]
-    R, um, on = h * h / 36, h / 2 - 12, YUZ_ARKA - 6      # blok ekseni: başlangıç koldaki (0, 58) deliği hizası
-    yuz = yan_levha(daire(R, on + R, um) - daire(R - 6, on + R, um), -g / 2, g / 2)
-    yuz = yuz & Plane((0, 0, um), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * extrude(RectangleRounded(g, h, 7), 60)
+    R, um, on = h * h / 36, h / 2 - 12, YUZ_ARKA - YUZ_KAL      # blok ekseni: başlangıç koldaki (0, 58) deliği hizası
+    levha = Plane((0, YUZ_ARKA, um), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * extrude(RectangleRounded(g, h, 7), YUZ_KAL)
+    levha = levha & yan_levha(daire(R, on + R, um), -g / 2, g / 2)
+    yv = lambda rr, a, b, z: Plane((0, a, z), x_dir=(1, 0, 0), z_dir=(0, 1, 0)) * extrude(Circle(rr), b - a)
+    vb = YUZ_ARKA - 4.2                                          # vida başının oturduğu yer
+    for q in YUZ_VIDA:
+        levha -= yv(V4, on - 1, 0, q) + yv(4.4, on - 1, vb, q)
+    ekle("yuz", "Pedal yüzü", "#23262b", "yuz", (0, -85, 28), levha)
+    ekle("yuz_vida", "Yüz vidaları (M4x16) ve somunları", "#9aa1a9", "yuz", (0, -112, 28),
+         [yv(2, vb, vb + 16, q) + yv(3.8, vb - 2.4, vb, q) + kutu(-3.5, 3.5, YUZ_ARKA + 7.5, YUZ_ARKA + 10.7, q - 3.5, q + 3.5) for q in YUZ_VIDA])
     dlk = []
     for q in YATIS:
         dv, du = don((0, 19), BIRAK - q["aci"])
         dlk += [q["L"], (q["L"][0] + dv, q["L"][1] + du)]
-    yuz = yuz + yan_levha(Sketch() + sar(*[daire(4.5, *q) for q in dlk], dikd(YUZ_ARKA - 1.5, YUZ_ARKA + 1, 2, 27)), -8.4, 8.4)
+    yuz = yan_levha(Sketch() + sar(*[daire(4.5, *q) for q in dlk], dikd(YUZ_ARKA, YUZ_ARKA + 12, 0, 33)), -8.4, 8.4)
+    for q in YUZ_VIDA:             # vida yolu ve yandan sokulan somunun yuvası
+        yuz -= yv(V4, YUZ_ARKA - 1, YUZ_ARKA + 13, q) + kutu(-3.7, 9, YUZ_ARKA + 7.4, YUZ_ARKA + 10.9, q - 3.6, q + 3.6)
     for q in dlk:
-        yuz -= silx(2.05, -10, 10, *q)
+        yuz -= silx(V4, -10, 10, *q)
     if fren:                       # her kademede amortisör cıvatasının geçtiği yer
         for q in YATIS:
             dv, du = don((c["P"][0], c["P"][1] - 58), BIRAK - q["aci"])
-            yuz -= silx(3.1, -10, 10, q["L"][0] + dv, q["L"][1] + du)
-            # iticiye 0,5 mm boşluk
-            iz = kutu(-10, 10, -5.5, c["itV"] - 3, c["itU"] - 6, c["itU"] + 5.2) + kutu(-14, 14, c["itV"] - 5.5, c["itV"] + .5, c["itU"], c["itU"] + ITICI_R + .5)
+            yuz -= silx(2.8, -10, 10, q["L"][0] + dv, q["L"][1] + du)
+            # iticiye 0,3 mm boşluk
+            iz = kutu(-10, 10, -5.3, c["itV"] - 3, c["itU"] - 6, c["itU"] + 5) + kutu(-14, 14, c["itV"] - 5.3, c["itV"] + .5, c["itU"], c["itU"] + ITICI_R + .3)
             yuz -= Pos(0, *q["L"]) * Rot(q["aci"] - BIRAK, 0, 0) * Pos(0, 0, -58) * iz
-    ekle("yuz", "Pedal yüzü (3 açı kademeli)", "#23262b", "yuz", (0, -75, 28), yuz)
+    ekle("aci_blok", "Açı bloğu (3 kademe)", "#1d9a8a", "yuz", (0, -62, 28), yuz)
     ekle("vida_yuz", "Pedal yüzü vidaları (M4)", "#9aa1a9", "kol", (72, -45, 24),
          [vida_x(2, -KOL_DIS, KOL_DIS, 0, u, 3.5, 3) for u in (58, 77)])
 
@@ -329,7 +361,7 @@ def parcalar(ped):
         a, b, ara = pim(r, yari, br, bh, dis)
         ekle("pim_" + k, ad, "#9aa1a9", grup, pat, vida_x(r, a, b, *yer, br, bh))
         ekle("ara_" + k, "Ara parçası (baskı)", "#1d9a8a", grup, (pat[0] * .45, pat[1], pat[2]),
-             [silx(kr, p, q, *yer) - silx(r + .05, p - 1, q + 1, *yer) for p, q in ara])
+             [silx(kr, p, q, *yer) - silx(r + (.25 if r > 2 else .2), p - 1, q + 1, *yer) for p, q in ara])
 
     # Arka destek
     D = c["delik"]
@@ -344,13 +376,16 @@ def parcalar(ped):
         c["tpu_yer"] = nokta(c["s0"])
         levha = make_face(Polyline(nokta(arka_s, -16.5), nokta(arka_s, 16.5), nokta(arka_s + 5, 16.5), nokta(arka_s + 5, -16.5), close=True))
         kule = Sketch() + sar(levha, dikd(ay0 + 2, ay1, TABAN_K, 13))
+        # TPU ve hücre üstten konur: üstü açık yatak, altı tabana kadar dolu (desteksiz basılır)
+        f = c["s0"] + TPU_L - 8
+        kule += make_face(Polyline(nokta(f, 9), nokta(f, -16.5), (ay0 + 2, TABAN_K + 1), (ay0 + 40, TABAN_K + 1), nokta(arka_s + 3, 9), close=True))
         ds += yan_levha(kule, -KOL_DIS, KOL_DIS)
-        ds += TP * (silz(16.4, TPU_L - 8, TPU_L + HUCRE_L + 1) - silz(14.2, 0, TPU_L + HUCRE_L))
+        ds -= TP * (silz(14.2, -1, TPU_L + HUCRE_L) + kutu(-14.2, 14.2, -40, 0, -1, TPU_L + HUCRE_L))
         ekle("hucre", "Yük hücresi yeri (şimdilik dolgu)", "#b9e34b", "sabit", (0, -14, 46), TP * silz(12.5, TPU_L, TPU_L + HUCRE_L))
         ekle("tpu", "TPU baskı parça", "#ff9500", "tpu", (0, -30, 62), silz(TPU_R, 0, TPU_L))
         it = Plane((0, c["itV"] - 5, c["itU"]), x_dir=(1, 0, 0), z_dir=(0, 1, 0)) * extrude(Circle(ITICI_R), 5)
         it += kutu(-8.4, 8.4, -5, c["itV"] - 4, c["itU"] - 5.5, c["itU"] + 4.7)
-        ekle("itici", "Fren iticisi (TPU'ya basar)", "#15756a", "kol", (0, 30, 4), it - silx(2.05, -10, 10, 0, c["itU"]))
+        ekle("itici", "Fren iticisi (TPU'ya basar)", "#15756a", "kol", (0, 30, 4), it - silx(V4, -10, 10, 0, c["itU"]))
         ekle("vida_itici", "İtici vidası (M4, gömme)", "#9aa1a9", "kol", (60, 0, 4), vida_x(2, -13.5, 13.5, 0, c["itU"], 3.4, 3))
     else:
         prof = Sketch() + sar(dikd(ay0 + 3, ay1 - 3, TABAN_K, 13), *[daire(6.5, *q) for q in D])
@@ -359,10 +394,10 @@ def parcalar(ped):
         if ped == "debriyaj":      # iki yanağı bağlayan perde
             ds += kutu(-8.5, 8.5, D[-1][0] - 5, D[-1][0] + 5, 11, D[-1][1])
     for q in D:
-        ds -= silx(1.55, -20, 20, *q)
+        ds -= silx(V3, -20, 20, *q)
     for sx in (-1, 1):
         for q in ay_vida:
-            ds -= silz(2.05, 5, 14, sx * 21, q)
+            ds -= silz(V4, 5, 14, sx * 21, q)
     ekle("arka_destek", "Arka destek" + (" (3 delikli)" if len(D) > 1 else ""), "#7a52b3", "sabit", (0, 60, 0), ds)
     ekle("vida_destek", "Destek vidaları (M4)", "#9aa1a9", "sabit", (0, 60, 32),
          [silz(1.65, 1, 12, sx * 21, q) + silz(3.5, 12, 15, sx * 21, q) for sx in (-1, 1) for q in ay_vida])
@@ -375,6 +410,8 @@ def parcalar(ped):
     ekle("sensor", "SS49E hall sensörü (sabit)", "#111111", "sabit", (52, 0, 30), kutu(x0, x0 + 1.5, sy - 2, sy + 2, sz - 1.5, sz + 1.5))
     ekle("bacak", "Sensör bacakları", "#d9b44a", "sabit", (56, 0, 30),
          [kutu(x0 + 1.5, 25, sy + q - .22, sy + q + .22, sz - .2, sz + .2) for q in (-1.27, 0, 1.27)])
+    ekle("kablo", "Sensör kablosu (temsili çizgi)", "#ff9f1a", "sabit", (62, 0, 30),
+         boru([(27.8, sy + 3, sz - 6), (31.4, sy + 3, sz - 10), (31.4, sy + 3, sz - 20), (33.5, -29, 5), (33.5, -29, 3.6), (33.5, 43, 3.6), (45.5, 55, 3.6), (45.5, 78, 3.6)]))
     ekle("kart", "Sensör kartı", "#2aa84a", "sabit", (62, 0, 30), kutu(25, 26.6, sy - 8, sy + 8, sz - 7, sz + 8))
     return P
 
@@ -386,13 +423,14 @@ def kutu_parcalari():
     def ekle(k, ad, renk, pat, s):
         P.append(dict(k=k, ad=ad, renk=renk, grup="kutu", pat=pat, s=s))
 
-    KX0 = -36.0
-    KX1, KY0 = KX0 + KART_X, 99.0
+    KX0 = 46 - (KART_X + 64) / 2 + 8                              # kutu, üç kablonun çıkışını ortalar
+    KX1, KY0 = KX0 + KART_X, 101.0
     KY1 = KY0 + KART_Y
-    BX0, IX0, IX1 = KX0 - 11.4, KX0 - 1.5, KX1 + 3 + EK_YER       # dış yüz, yüksek bölmenin iç kenarları
-    BX1, BY0, BY1 = IX1 + 10, 95.0, KY1 + ARKA_BOSLUK
-    Z0, ZT, ZK, ZR, ZU = -19.5, -17.0, -12.0, -6.4, 8.4           # alt, iç taban, kart altı, ağız, üst
-    D, ZKU = 2.4, ZK + KART_K
+    BX0, EX0 = KX0 - 9, KX1 + 9.6                                 # dış yüz, ek devre bölmesinin başı
+    BX1, BY0, BY1 = EX0 + EK_YER + 2.4, 95.0, KY1 + ARKA_BOSLUK
+    Z0, ZT, ZK, ZR, ZU = -19.5, -17.0, -12.0, -6.4, 6.0           # alt, iç taban, kart altı, ön kapak altı, üst kapak altı
+    D, ZKU, ZF = 2.4, ZK + KART_K, -6.0                           # duvar, kart üstü, kablo yolunun tabanı
+    yk = KY0 + 15.2                                               # alçak soket bölümünün sonu
 
     def delik(sutun, satir):
         """Karttaki deliğin yeri: 0. satır pedallara, 0. sütun sağa bakar."""
@@ -407,61 +445,78 @@ def kutu_parcalari():
         (x, y), b = delik(*q), (n - 1) * 2.54
         return x - b - 2.45 - pay, x + 2.45 + pay, y - 2.9 - pay, y + 2.9 + pay
 
-    # Gövde
-    vida = [(x, y) for x in (BX0 + 4.2, BX1 - 4.2) for y in (KY0 + 3, KY1 + 3)]
-    pvida = [BX0 + 6.4, KX1 + 1]                                  # panel vidalarının x yeri
-    ax0, ax1 = BX0 + 11.4, KX1 - 4                                # panel arkasındaki açıklık
-    g = kutu(BX0, BX1, BY0, BY1, Z0, ZR) - kutu(BX0 + D, BX1 - D, BY0 + D, BY1 - D, ZT, 0)
-    for x, y in vida:
-        x0, x1 = (BX0 + 1, x + 4) if x < 0 else (x - 4, BX1 - 1)
-        g += kutu(x0, x1, y - 4, y + 4, ZT - 1, ZR)
-    for x in pvida:
-        g += kutu(x - 3.5, x + 3.5, BY1 - 9, BY1, ZT - 1, ZR)
-    for x, sx in ((KX0, 1), (KX1, -1)):
-        for y, sy in ((KY0, 1), (KY1, -1)):                       # kart köşe ayakları
-            a, b = sorted((x - sx * 1.5, x + sx * 4)), sorted((y - sy * 1.4, y + sy * 2))
-            g += kutu(*a, *b, ZT - 1, ZKU + 1) - kutu(KX0 - .2, KX1 + .2, KY0 - .2, KY1 + .2, ZK, 0)
-    g += kutu(KX1 + 1.8, KX1 + 3, KY0 + 4, KY1 - 4, ZT - 1, ZT + 3)   # ek devre bölmesinin sınırı
-    g += kutu(-58, 58, 82, BY0 + 1, ZR - 6, ZR)                   # kablo rafı
-    for sx in (-1, 1):                                            # arka profile oturan kulaklar
-        t = [sx * 42, sx * 58]
-        g += kutu(min(t), max(t), 81.2, BY0, Z0, 5) + kutu(min(t), max(t), 61.5, BY0, .02, 5)
-        g -= silz(2.75, -1, 6, sx * 50, 70.5)
-    for _, q, n in giris:
-        x = delik(*q)[0] - 1.27 * (n - 1)
-        for sx in (-1, 1):
-            g -= kutu(x + sx * 4.5 - 1.1, x + sx * 4.5 + 1.1, 85.2, 90.8, ZR - 7, ZR + 1)
-    g -= kutu(ax0, ax1, BY1 - D - 1, BY1 + 1, ZT, 0)
-    for x, y in vida:
-        g -= silz(1.25, ZT + 1, 0, x, y)
     yv = lambda r, x, z, y0, y1: Plane((x, y0, z), x_dir=(1, 0, 0), z_dir=(0, 1, 0)) * extrude(Circle(r), y1 - y0)
-    for x in pvida:
-        g -= yv(1.25, x, -11.7, BY1 - 8, BY1 + 1)
-    ekle("kutu_govde", "Kart kutusu", "#2f7fd1", (0, 40, -10), g)
+    vida = [(BX0 + 5.7, BY1 - 12.5), (BX1 - 5.7, BY1 - 5.7), (BX1 - 5.7, BY0 + 5.7), (BX0 + 5.7, yk + 6)]      # üst kapak
+    ovida = [(BX0 + 5.7, KY0 + 9.7), (KX1 + 3.1, KY0 + 9.7)]      # ön kapak
+    pvida = [(x, z) for x in (BX0 + 5.7, KX1 + 2.3) for z in (-13, .5)]      # panel
+    kvida = [(x, y) for x in (KX0 - 1.9, KX1 + 1.9) for y in (KY0 + 2.5, KY1 - 2.5)]      # kart
+    ax0, ax1 = KX0 + 1, KX1 - 2                                   # panel arkasındaki açıklık
+    RX0, RX1, bagx = -57.0, 150.0, (-42.0, 134.0)                 # kablo yolunun uçları ve profile bağlayan M5 vidalar
 
-    # Kapak: soketlerin üstü alçak ve pencereli, gerisi yüksek
-    yk = KY0 + 14.5
-    k = kutu(BX0, BX1, BY0, BY1, ZR, ZR + D)
-    k += kutu(IX0 - D, IX1 + D, yk - D, BY1, ZR, ZU) + kutu(KX1 + 3 - D, IX1 + D, BY0, BY1, ZR, ZU)
-    k -= kutu(IX0, IX1, yk, BY1 - D, ZR - 1, ZU - D) + kutu(KX1 + 3, IX1, BY0 + D, BY1 - D, ZR - 1, ZU - D)
+    # Gövde: bütün duvarlar tabandan yükselir
+    g = kutu(BX0, BX1, BY0, BY1, Z0, ZU) - kutu(BX0 + D, BX1 - D, BY0 + D, BY1 - D, ZT, ZU + 1)
+    g -= kutu(BX0 - 1, EX0, BY0 - 1, yk, ZR, ZU + 1)              # soketlerin olduğu alçak bölüm
+    for x, y in vida:
+        x0, x1 = (BX0 + 1, x + 3.2) if x < 0 else (x - 3.5, BX1 - 1)
+        g += kutu(x0, x1, y - 3.5, y + 3.5, ZT - 1, ZU)
+    for x, y in ovida:
+        g += kutu(BX0 + 1 if x < 0 else x - 2.8, x + 3 if x < 0 else EX0, y - 3.5, y + 3.5, ZT - 1, ZR)
+    g += kutu(EX0 - 1.6, EX0, BY0 + 1, KY1 - 4, ZT - 1, ZT + 3) + kutu(EX0 - 1.6, EX0, BY0 + 1, yk, ZT - 1, ZR)
+    for x, _ in pvida[::2]:
+        g += kutu(x - 3.5 if x > 0 else BX0 + 1, x + 3.5, BY1 - 16 if x < 0 else BY1 - 9, BY1, ZT - 1, ZU)
+    for x, y in kvida:                                            # kart ayakları: M3 vidanın başı kartı kenarından tutar
+        g += kutu(x - 3.5 if x < 5 else KX1 - 3, KX0 + 3 if x < 5 else x + 3.5, y - 3.5, y + 3.5, ZT - 1, ZK)
+    # Kablo yolu: önünü profil, arkasını kutu ya da kendi duvarı kapatır
+    g += kutu(RX0, RX1, 81, BY0, Z0, ZF)
+    for a, b in ((RX0, BX0 + 1), (BX1 - 1, RX1)):
+        g += kutu(a, b, 91, BY0, Z0, 0)
+    for x in bagx:
+        g -= yv(V5, x, -10, 80, 96) + yv(4.8, x, -10, 91, 96)
+    for x in [delik(*q)[0] - 1.27 * (n - 1) for _, q, n in giris] + [-52, 46, 144]:      # kablo bağı köprüleri
+        g += kutu(x - 4, x + 4, 84, 90, ZF - 1, ZF + 4) - kutu(x - 5, x + 5, 85.2, 88.8, ZF, ZF + 2.4)
+    g -= kutu(ax0, ax1, BY1 - D - 1, BY1 + 1, ZT, ZU + 1)
+    for x, y in vida:
+        g -= silz(1.25, ZU - 11, ZU + 1, x, y)
+    for x, y in ovida:
+        g -= silz(1.25, ZR - 9, ZR + 1, x, y)
+    for x, y in kvida:
+        g -= silz(1.25, ZT - 1, ZK + 1, x, y)
+    for x, z in pvida:
+        g -= yv(1.25, x, z, BY1 - 7.5, BY1 + 1)
+    ekle("kutu_govde", "Kart kutusu ve kablo yolu", "#2f7fd1", (0, 40, -10), g)
+
+    # Ön kapak: düz levha ve üst kapağa çıkan iki duvar; yatık basılır
+    k = kutu(BX0, EX0 - .3, BY0, yk - .3, ZR, ZR + D) + kutu(BX0, EX0 - .3, yk - .3 - D, yk - .3, ZR, ZU) + kutu(EX0 - .3 - D, EX0 - .3, BY0, yk - .3, ZR, ZU)
     for _, q, n in giris:
         k -= kutu(*xh(q, n, .8), ZR - 1, ZR + 4)
-    for x in (KX0 + 2, KX1 - 2):                                  # kartı üstten tutan pimler
-        k += silz(1.4, ZKU, ZR + 1, x, KY0 + 1.5) + silz(1.4, ZKU, ZU - 1, x, KY1 - 1.5)
-    k -= kutu(ax0, ax1, BY1 - D - 1, BY1 + 1, ZR - 1, ZU - D)
+    for x, y in ovida:
+        k -= silz(V3, ZR - 1, ZR + 4, x, y) + silz(3.3, ZR + D, ZU + 1, x, y)
+    ekle("on_kapak", "Soket kapağı", "#5fa8e8", (0, 95, 70), k)
+    ekle("on_vida", "Soket kapağı vidaları (M3)", "#9aa1a9", (0, 95, 100),
+         [silz(1.2, ZR - 7, ZR + D, x, y) + silz(2.75, ZR + D, ZR + D + 2, x, y) for x, y in ovida])
+    # Üst kapak: düz levha
+    k = kutu(BX0, BX1, yk - D - .3, BY1, ZU, ZU + D) + kutu(EX0 - D - .3, BX1, BY0, BY1, ZU, ZU + D)
     for x, y in vida:
-        k -= silz(1.65, ZR - 1, ZR + 4, x, y)
+        k -= silz(V3, ZU - 1, ZU + 4, x, y)
     ekle("kutu_kapak", "Vidalı kapak", "#8fc1ee", (0, 150, 110), k)
     ekle("kutu_vida", "Kapak vidaları (M3)", "#9aa1a9", (0, 150, 145),
-         [silz(1.2, ZR - 7, ZR + D, x, y) + silz(2.75, ZR + D, ZR + D + 2, x, y) for x, y in vida])
-    p = kutu(BX0 + 1, KX1 + 5.5, BY1 + .02, BY1 + 3, Z0, ZU)
-    for x in pvida:
-        p -= yv(1.65, x, -11.7, BY1 - 1, BY1 + 4)
+         [silz(1.2, ZU - 8, ZU + D, x, y) + silz(2.75, ZU + D, ZU + D + 2, x, y) for x, y in vida])
+    p = kutu(BX0 + 1, KX1 + 5.8, BY1 + .02, BY1 + 3, Z0, ZU)
+    for x, z in pvida:
+        p -= yv(V3, x, z, BY1 - 1, BY1 + 4)
     ekle("kutu_panel", "Çıkış paneli (soket seçilince delinecek)", "#ffb347", (0, 215, 0), p)
     ekle("kutu_pvida", "Panel vidaları (M3)", "#9aa1a9", (0, 235, 0),
-         [yv(1.2, x, -11.7, BY1 - 6, BY1 + 3) + yv(2.75, x, -11.7, BY1 + 3, BY1 + 5) for x in pvida])
-    ekle("kutu_profil", "Kutuyu profile bağlayan M5 vidalar", "#9aa1a9", (0, 40, 40),
-         [silz(2.5, -4.9, 5, x, 70.5) + silz(4.5, 5, 9, x, 70.5) + kutu(x - 5, x + 5, 66.3, 74.7, -4.9, -2.1) for x in (-50, 50)])
+         [yv(1.2, x, z, BY1 - 6, BY1 + 3) + yv(2.75, x, z, BY1 + 3, BY1 + 5) for x, z in pvida])
+    ekle("kutu_profil", "Kutuyu profile bağlayan M5 vidalar", "#9aa1a9", (0, 75, 0),
+         [yv(2.5, x, -10, 75.6, 91) + yv(4.5, x, -10, 91, 95) + kutu(x - 5, x + 5, 75.6, 78.4, -14.2, -5.8) for x in bagx])
+    ekle("kart_vida", "Kartı tutan M3 vidalar", "#9aa1a9", (0, 40, 44),
+         [silz(1.2, ZT + 1, ZKU, x, y) + silz(2.75, ZKU, ZKU + 2, x, y) for x, y in kvida])
+    # Kablo çizgileri: gaz arkadan, fren önden gider, kesişmezler
+    uc = [delik(*q)[0] - 1.27 * (n - 1) for _, q, n in giris]
+    ys = delik(4, 2)[1]
+    for i, (bas, y) in enumerate(((145.5, 88), (45.5, 84.5), (-54.5, 86.5))):
+        yol = [(bas, 80.6, 3.6), (bas, 82, 3.6), (bas - 2 if bas > 0 else bas + 2, y, .2), (uc[i], y, .2), (uc[i], 93, .2), (uc[i], ys, 5), (uc[i], ys, -1.8)]
+        ekle(f"kablo{i + 1}", "Sensör kablosu (temsili çizgi)", "#ff9f1a", (0, 40, 52), boru(yol))
 
     # Kart ve parçaları (dizilimden)
     kart = kutu(KX0, KX1, KY0, KY1, ZK, ZKU)
@@ -538,7 +593,7 @@ def cakisma(M, hepsi, yalniz=None):
     kati = [(q, s, s.bounding_box()) for q, ss in M for s in ss]
     kotu, n = [], 0
     for (a, sa, ba), (b, sb, bb) in itertools.combinations(kati, 2):
-        if yalniz and yalniz not in (a["k"], b["k"]):
+        if yalniz and yalniz not in (a["grup"], b["grup"]):
             continue
         if (a["k"] == b["k"] == "yay") or (not hepsi and a["grup"] == b["grup"]):
             continue
@@ -639,7 +694,7 @@ if __name__ == "__main__":
     c = Compound(label="Pedal seti kavramı", children=ust)
     export_step(c, os.path.join(BURASI, "pedal_seti.step"))
     export_stl(c, os.path.join(BURASI, "pedal_seti.stl"), tolerance=.1, angular_tolerance=.3)
-    sabit = dict(BIRAK=BIRAK, MIL=MIL, TPU_L=TPU_L, TPU_R=TPU_R, ITICI_R=ITICI_R, LA=LA, LB=LB, K_YAY=K_YAY, ON_YUK=ON_YUK, YAY_ON=YAY_ON, YAY_ARKA=YAY_ARKA, YATIS=YATIS, YAT0=YAT0, EK=(KART_X - 36 + 3 + EK_YER / 2, 99 + KART_Y / 2, -17))
+    sabit = dict(BIRAK=BIRAK, MIL=MIL, TPU_L=TPU_L, TPU_R=TPU_R, ITICI_R=ITICI_R, LA=LA, LB=LB, K_YAY=K_YAY, ON_YUK=ON_YUK, YAY_ON=YAY_ON, YAY_ARKA=YAY_ARKA, YATIS=YATIS, YAT0=YAT0, EK=(46 + (KART_X + 64) / 2 - EK_YER / 2 - 4, 130, -17), YUZ_ON=YUZ_ARKA - YUZ_KAL)
     json.dump(dict(sabit=sabit, pedal=kayit, geo=geo, parca=veri), open(os.path.join(BURASI, "parcalar.json"), "w"),
               ensure_ascii=False, separators=(",", ":"))
     sys.exit(hata)

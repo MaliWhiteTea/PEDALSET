@@ -9,9 +9,30 @@ Son planı eldeki 4 adet 87 mm RC amortisörle gösterir, **baskıya hazır değ
 
 - Basılmazken yüz dikeyden 10°, **20° (önerilen)** ya da 30° geriye yatar. Her kademenin yüz bloğunda kendi delik çifti vardır: iki M4 vida sökülür, yüz kaydırılır. Kol ve amortisör yerleri değişmez.
 - Topuk yerde (düz taban çizgisi, ayak yuvarlağı topuktan 185 mm kabul edildi): eski 5° sürücüye eğik hâlde uygun topuk yeri bulunamadı; üç kademede de temas strok boyunca yüzün içinde kalıyor.
-- Kutu arka profile iki M5 ile bağlanır. Pedal soketleri kapak açılmadan takılır, önündeki rafta kablo bağı yuvaları var. Kart köşe ayaklarında durur, vida deliği gerekmez.
+- Kutu arka profilin arka yuvasına iki M5 ile bağlanır. Pedal soketleri kapak açılmadan takılır. Kartı köşe ayaklarındaki dört M3 vidanın başı kenarından tutar, kartta delik gerekmez.
 - Kart boyu `pedal_seti.py` içindeki `KART_X`, `KART_Y` ile, ek devre yeri `EK_YER` ile değişir. Dizilim `KICAD/FILTRE_KARTI/FILTRE_KARTI.perf` dosyasındandır (`pedal-semalari` dalı).
 - Çıkış paneli düz ve sökülebilir; soket seçilince delinecek. Yanda ileride eklenebilecek ATmega328P devresi için 49 mm genişlikte boş bölme var.
+
+## Kablo yolu
+
+- Sensör kablosu sağ kulaktaki köprüye bağlanır, tabandaki tırnaklı kanala (7 mm genişlik, tırnak altında 4 mm yükseklik) girer, arka profilin üstünden kutunun önündeki yola iner. Yolda soketlerin ve girişlerin önünde kablo bağı köprüleri vardır.
+- Turuncu çizgiler yalnız yolu gösterir. Kablonun kalınlığı ölçülmedi; kanal ona göre değişebilir.
+
+## 3D baskı
+
+Kural: basılacak her parça desteksiz basılabilmeli. `baski_denetimi.py` her parçayı baskı yönünde denetler: tablaya temas, 45 dereceden yatık çıkıntı, köprü açıklığı (en çok 10 mm), duvar (en az 1,2 mm), 220 x 220 mm tablaya sığma. Şu an hepsi geçiyor; en geniş köprü 7 mm.
+
+| Parça | Tablaya gelen yüz |
+|---|---|
+| Taban | üst yüzü (ters basılır) |
+| Yan kulaklar, kollar, açı bloğu | yan yüzü (sağ kulakta ve sağ kolda iç yüz) |
+| Pedal yüzü | düz arkası |
+| Fren iticisi | yuvarlak yüzü |
+| Arka destekler, kart kutusu, iki kapak | altı |
+| Çıkış paneli, burç, ara parçası, dayama borusu, TPU | düz ucu |
+
+- Vida delikleri 0,4-0,5 mm, geçmeler 0,2 mm (çapta) geniş çizildi. Yazıcıya göre deneme baskısıyla düzeltilmeli.
+- Dilimleyicide açılıp denenmedi, basılmadı; dayanım hesabı yok.
 
 | | Dönüş | Yatak | Amortisör | En sıkışık hâlde dibe kalan |
 |---|---|---|---|---|
@@ -39,6 +60,7 @@ Son planı eldeki 4 adet 87 mm RC amortisörle gösterir, **baskıya hazır değ
 Yeniden üretmek için:
 
     ~/.local/share/build123d/bin/python pedal_seti.py
+    ~/.local/share/build123d/bin/python baski_denetimi.py
     ~/.local/share/build123d/bin/python goruntuleyici_yap.py
 
 `pedal_seti.html` içinde three-cad-viewer / three.js (MIT) gömülüdür.

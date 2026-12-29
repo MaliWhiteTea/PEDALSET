@@ -72,7 +72,7 @@ const OL={};function olcek(a){const n=a+DL[a]+YT[a];if(OL[n])return OL[n];const 
 const DELIK=['Alt delik: hafifleme yok','Orta delik: hafif yumuşama','Üst delik: belirgin hafifleme'];
 const AMT={debriyaj:'2 amortisör yan yana',fren:'1 amortisör ve TPU',gaz:'1 amortisör, iki kolun arasında'};
 function ozelPanel(){const o=$('ozel');o.innerHTML='';
-  if(sec==='kutu'){o.innerHTML='<p class="not">Kart boyu şimdilik 5x7 cm kabul edildi, sonra değişebilir. Pedal soketleri kapak açılmadan takılır. Turuncu panel çıkış soketi seçilince delinecek.</p>';return}
+  if(sec==='kutu'){o.innerHTML='<p class="not">Kart boyu şimdilik 5x7 cm kabul edildi, sonra değişebilir. Pedal soketleri kapak açılmadan takılır, kablolar öndeki yola kablo bağıyla sabitlenir. Turuncu kablo çizgileri temsilidir. Turuncu panel çıkış soketi seçilince delinecek.</p>';return}
   {const l=document.createElement('label');l.textContent='Basılmazken pedal açısı';l.htmlFor='yatis';const q=document.createElement('select');q.id='yatis';K.YATIS.forEach((t,i)=>q.add(new Option(`${t.aci}° geriye yatık`+(i===K.YAT0?' (önerilen)':''),i)));
   const S=sec==='hepsi'?ADLAR:[sec];if(S.some(a=>YT[a]!==YT[S[0]])){q.add(new Option('Pedallar farklı',''));q.value=''}else q.value=YT[S[0]];q.onchange=()=>{if(q.value==='')return;for(const a of S)YT[a]=+q.value;guncelle()};o.append(l,q)}
   if(sec==='hepsi')return;
@@ -100,19 +100,19 @@ function gorunum(ilk){for(const a of ADLAR){const g=sec==='hepsi'||sec===a;KG[a]
   for(const b of $('sekme').children)b.setAttribute('aria-pressed',b.dataset.k===sec);
   if(!ilk||!H.has('r')){V=genelV()}
   ozelPanel();if(!ilk){saydam(ss=false);ayar=null}guncelle()}
-const genelV=()=>sec==='hepsi'?{h:[0,40,30],az:-32,el:27,r:860}:sec==='kutu'?{h:[18,118,-4],az:-28,el:42,r:430}:{h:[PED[sec].x,5,42],az:sec==='fren'?52:-52,el:22,r:540};
-const ET={kol_sag:'Çift kol',kulak_sag:'Yan kulak',yatak_sag:'',mil:'8 mm düz mil',yay:'Amortisör yayı',am_govde:'Amortisör (87 mm)',pim_on:'M5 cıvata',pim_arka:'M3 vida',ara_on:'Ara parçası',tpu:'TPU baskı parça',itici:'Fren iticisi',hucre:'Yük hücresi yeri (dolgu)',dayama_on:'Bırakma dayaması',dayama_arka:'Basma dayaması',yuz:'',arka_destek:'Arka destek',taban:'Taban',profil:'Alüminyum profil',sensor:'Hall sensörü (sabit)',miknatis_s:'Mıknatıslar (kolla döner)',soket1:'Gaz girişi',soket2:'Fren girişi',soket3:'Debriyaj girişi',soket4:'Besleme',soket5:'Sinyal çıkışı',kutu_kapak:'Vidalı kapak',kutu_panel:'Çıkış paneli',filtre:'Filtre kartı',kutu_govde:'Kablo bağı yerleri',ek:'ATmega328P için boş yer'};
+const genelV=()=>sec==='hepsi'?{h:[0,40,30],az:-32,el:27,r:860}:sec==='kutu'?{h:[46,118,-4],az:-28,el:42,r:480}:{h:[PED[sec].x,5,42],az:sec==='fren'?52:-52,el:22,r:540};
+const ET={kol_sag:'Çift kol',kulak_sag:'Yan kulak',yatak_sag:'',mil:'8 mm düz mil',yay:'Amortisör yayı',am_govde:'Amortisör (87 mm)',pim_on:'M5 cıvata',pim_arka:'M3 vida',ara_on:'Ara parçası',tpu:'TPU baskı parça',itici:'Fren iticisi',hucre:'Yük hücresi yeri (dolgu)',dayama_on:'Bırakma dayaması',dayama_arka:'Basma dayaması',yuz:'',arka_destek:'Arka destek',taban:'Taban',profil:'Alüminyum profil',sensor:'Hall sensörü (sabit)',miknatis_s:'Mıknatıslar (kolla döner)',soket1:'Gaz girişi',soket2:'Fren girişi',soket3:'Debriyaj girişi',soket4:'Besleme',soket5:'Sinyal çıkışı',kutu_kapak:'Vidalı kapak',kutu_panel:'Çıkış paneli',filtre:'Filtre kartı',kutu_govde:'Kablo bağı yerleri',on_kapak:'Soket kapağı',kablo:'Sensör kablosu (temsili)',aci_blok:'Açı bloğu',ek:'ATmega328P için boş yer'};
 // Etiketin tutunacağı yerel nokta (verilmezse parçanın ortası)
-const UC={yuz:[15,-26,50],kol_sag:[16.5,2,41],mil:[31,0,0],taban:[24,10,8],profil:[145,-70.5,0],kulak_sag:[25,-45,14],kulak_sol:[-25,-62,33],tpu:[11,0,11],kutu_govde:[-29.5,88,-6.4],kutu_kapak:[60,140,8.4],kutu_panel:[0,173,8.4],filtre:[-20,125,-10.4],ek:K.EK};
+const UC={yuz:[15,-29,50],kol_sag:[16.5,2,41],mil:[31,0,0],profil:[145,-70.5,0],kulak_sag:[25,-45,14],kulak_sol:[-25,-62,33],tpu:[11,0,11],kutu_govde:[-52,87,-2],kutu_kapak:[90,140,8.4],kutu_panel:[30,175,6],filtre:[0,125,-10.4],on_kapak:[-16,100,-4],kablo:[45.5,66,4.5],taban:[24,10,8],ek:K.EK};
 let ayar=H.has('goster')?H.get('goster').split(','):null, etAcik=H.get('etiket')!=='0';
-const KT=['soket1','soket2','soket3','kutu_govde','kutu_panel'],KTA=['soket4','soket5','kutu_kapak','filtre','ek'];
-const TEK=['yuz','kol_sag','kulak_sag','yatak_sag','mil','am_govde','pim_on','pim_arka','itici','tpu','hucre','arka_destek','taban','sensor'];
+const KT=['soket1','soket2','soket3','kutu_govde','kutu_panel','on_kapak'],KTA=['soket4','soket5','kutu_kapak','filtre','ek'];
+const TEK=['yuz','kol_sag','kulak_sag','yatak_sag','mil','am_govde','pim_on','pim_arka','itici','tpu','hucre','arka_destek','taban','sensor','kablo'];
 const sat={};
 for(const k of [...Object.keys(ET),...ADLAR.map(a=>'@'+a)]){const d=document.createElement('div');d.className='et';if(k[0]==='@'){d.textContent=PED[k.slice(1)].ad;d.style.fontWeight=600}else d.textContent=ET[k];$('etiketler').append(d);const l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('stroke','#3b4450');l.setAttribute('stroke-width','1.2');l.setAttribute('fill','none');$('cizgi').append(l);sat[k]=[d,l]}
 function etiketle(){
   const W=$('sahne').clientWidth,He=$('sahne').clientHeight,L=[];
   const hep=sec==='hepsi';const sol=sec==='fren'&&!ayir&&!ayar; // fren soldan görünür: isimler sol yandaki eş parçalara bağlanır
-  for(const k in ET){const [d,l]=sat[k],pd=hep?null:sec;const q0=q=>(q.k===k||k==='ek'&&q.k==='kutu_govde')&&(q.ped===sec);const goster=sec==='kutu'?etAcik&&(KT.includes(k)||KTA.includes(k)&&(ayir>25||ss||k==='kutu_kapak')):etAcik&&!(sol&&k==='sensor')&&(ayar||TEK).includes(k)&&!hep&&PR.some(q=>q.k===k&&q.ped===sec);if(goster&&(k==='yatak_sag'))d.textContent=sec==='fren'?'688ZZ rulman':'Basılmış burç';if(goster&&k==='yuz')d.textContent=PED[sec].ad+' pedalı';d.style.display=l.style.display=goster?'':'none';if(!goster)continue;
+  for(const k in ET){const [d,l]=sat[k],pd=hep?null:sec;const q0=q=>(q.k===k||k==='ek'&&q.k==='kutu_govde')&&(q.ped===sec);const goster=sec==='kutu'?etAcik&&(KT.includes(k)||KTA.includes(k)&&(ayir>25||ss||k==='kutu_kapak')):etAcik&&!(sol&&(k==='sensor'||k==='kablo'))&&(ayar||TEK).includes(k)&&!hep&&PR.some(q=>q.k===k&&q.ped===sec);if(goster&&(k==='yatak_sag'))d.textContent=sec==='fren'?'688ZZ rulman':'Basılmış burç';if(goster&&k==='yuz')d.textContent=PED[sec].ad+' pedalı';d.style.display=l.style.display=goster?'':'none';if(!goster)continue;
     const p=PR.find(q0),b=p.m.geometry.boundingBox,v=UC[k]?new Vector3(...UC[k]):b.getCenter(new Vector3()),yx=PED[sec]?.yer.at(-1);if(k==='am_govde')v.set(yx,0,30);if(k==='pim_on'||k==='pim_arka')v.x=yx||18;
     if(sol){if(k==='taban')v.set(-33,0,7);else if(['mil','kol_sag','kulak_sag','yatak_sag','tpu'].includes(k))v.x=-v.x}p.m.localToWorld(v);v.project(cam);
     L.push({d,l,x:(v.x+1)/2*W,y:(1-v.y)/2*He,w:d.offsetWidth})}
