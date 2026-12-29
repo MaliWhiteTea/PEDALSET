@@ -8,6 +8,7 @@ import { Panel, SIRA } from './panel.js';
 import { Sahne3B } from './sahne3b.js';
 import { PEDALLAR, Simulasyon } from './simulasyon.js';
 import { yazilimYukle } from './yazilim.js';
+import { XboxKolu } from './xbox-kolu.js';
 
 const RENKLER = { gaz: '#00a888', fren: '#e76624', debriyaj: '#338ced' };
 const EN_UZUN_KARE_MS = 100; // Sekme arkada kaldıysa geçen süreyi yakalamaya çalışma
@@ -27,6 +28,9 @@ const panel = new Panel(sim, ayak, RENKLER, {
   secildi: () => grafik.temizle(),
   yakinPlan: (ad) => sahne.gorunum(ad ?? 'genel'),
 });
+
+// Seçili pedal boştaysa kolla basılan pedala geç
+const xboxKolu = new XboxKolu(ayak, SIRA, { basildi: (ad) => { if (!sim.pedal[panel.secili].hedef) panel.sec(ad); } });
 
 const etiketler = Object.fromEntries(SIRA.map(([ad, baslik]) => {
   const e = document.createElement('div');
@@ -54,6 +58,7 @@ function adim(dt) {
 let sure = 0, birikmis = 0, onceki = performance.now();
 function kare(simdi) {
   ayak.guncelle(simdi);
+  xboxKolu.guncelle();
   birikmis += Math.min(EN_UZUN_KARE_MS, simdi - onceki);
   onceki = simdi;
   for (const dt = yazilim.okumaAraligiMs; birikmis >= dt; birikmis -= dt) adim(dt);

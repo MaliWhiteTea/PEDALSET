@@ -10,6 +10,7 @@ Pedal hesabı **Leonardo'daki C++ kodunun aynısıdır** (`../src/cekirdek`), We
 |---|---|
 | `kaynak/ana.js` | Parçaları birleştirir, her karede sırayla çalıştırır |
 | `kaynak/ayak.js` | Tuşlar, tıklama ve gösteri: pedala kim basıyor |
+| `kaynak/xbox-kolu.js` | Geçici: Xbox kolunun tetiklerini pedal yerine kullanır. Nasıl kaldırılacağı dosyanın başında |
 | `kaynak/sensorler.js` | Açıdan gerilime: hall sensör ve potansiyometre |
 | `kaynak/kablo.js` | Titreme, kopuk ve temassız kablo |
 | `kaynak/yazilim.js`, `kopru/kopru.cpp` | Leonardo kodunu tarayıcıya bağlar |

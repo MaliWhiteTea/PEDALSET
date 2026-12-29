@@ -26,7 +26,11 @@ export class Ayak {
 
   get gosteride() { return this.#gosteriBasi !== null; }
 
-  ayarla(ad, konum) { this.gosteriyiDurdur(); this.sim.pedal[ad].hedef = konum; }
+  // dogrudan: giriş zaten sürekliyse (kol tetiği) hareket ayrıca yumuşatılmaz
+  ayarla(ad, konum, dogrudan = false) {
+    this.gosteriyiDurdur();
+    Object.assign(this.sim.pedal[ad], { hedef: konum, dogrudan });
+  }
   bas(ad) { this.ayarla(ad, 1); }
   birak(ad) { if (!this.gosteride) this.sim.pedal[ad].hedef = 0; }
 

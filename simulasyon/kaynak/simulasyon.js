@@ -4,7 +4,9 @@ import { Kablo } from './kablo.js';
 import { SENSORLER } from './sensorler.js';
 
 export const PEDALLAR = ['gaz', 'fren', 'debriyaj']; // Sıra C++'taki PedalNo ile aynı
-const AYAK_SURESI_MS = 70; // Pedalın ayağı izleme yumuşaklığı (yalnızca görüntü için)
+// Pedalın ayağı izleme süresi. Tuş ve fare aç/kapa olduğu için yumuşatılır, sürekli giriş neredeyse aynen geçer.
+const AYAK_SURESI_MS = 70;
+const DOGRUDAN_SURE_MS = 8;
 
 export class Simulasyon {
   sensorAdi = 'hall';
@@ -16,7 +18,7 @@ export class Simulasyon {
     PEDALLAR.forEach((ad, no) => {
       this.pedal[ad] = {
         ad, no, strok: stroklar[ad],
-        hedef: 0, konum: 0, kablo: new Kablo(),
+        hedef: 0, konum: 0, dogrudan: false, kablo: new Kablo(),
         volt: 0, ham: 0, suzulmus: 0, oyun: 0, kabloDurumu: 0,
       };
     });
@@ -47,7 +49,7 @@ export class Simulasyon {
   adim() {
     const dt = this.yazilim.okumaAraligiMs;
     for (const p of Object.values(this.pedal)) {
-      p.konum += (p.hedef - p.konum) * (1 - Math.exp(-dt / AYAK_SURESI_MS));
+      p.konum += (p.hedef - p.konum) * (1 - Math.exp(-dt / (p.dogrudan ? DOGRUDAN_SURE_MS : AYAK_SURESI_MS)));
       Object.assign(p, p.kablo.oku(p.sensor, p.konum, dt));
       const s = this.yazilim.isle(p.no, p.ham);
       p.oyun = s.oyun;
