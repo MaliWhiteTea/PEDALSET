@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedal simülasyonu</title>
+<style>/*STIL*/</style>
+</head>
+<body>
+<main id="sahne">
+  <header><h1>Pedal simülasyonu</h1><p class="fare">Pedala basmak için üstüne basılı tut ya da A, S, D tuşlarını kullan. Boş yerden sürükleyince görünüm döner.</p><p class="dokun">Pedala basmak için üstüne basılı tut. Boş yerden sürükleyince görünüm döner.</p></header>
+  <div id="araba"><span id="hiz">0</span><small>km/h<br>örnek araba</small></div>
+  <div id="gorunumler"><button type="button" id="gosteri">Gösteriyi başlat</button><button type="button" id="yakin" aria-pressed="false">Sensöre yaklaş</button></div>
+</main>
+<aside id="panel">
+  <section>
+    <h2>Oyuna giden değer</h2>
+    <div id="pedallar"></div>
+    <div id="durum" role="status"><b></b><span></span></div>
+  </section>
+  <section>
+    <h2><span class="secili-ad"></span>: ayaktan oyuna</h2>
+    <ol id="zincir">
+      <li><span>Pedal</span><b id="z-aci"></b></li>
+      <li><span>Sensör</span><b id="z-volt"></b></li>
+      <li><span>Ham</span><b id="z-ham"></b></li>
+      <li><span>Süzülmüş</span><b id="z-suzulmus"></b></li>
+      <li class="son"><span>Oyun</span><b id="z-oyun"></b></li>
+    </ol>
+    <div id="grafikKutu"><canvas id="grafik" role="img" aria-label="Son 8 saniyede oyuna giden değer"></canvas><div id="ipucu" hidden></div></div>
+    <p id="aciklama"><span><i class="oyun"></i>Oyuna giden</span><span><i class="ham"></i>Yazılım olmasaydı</span></p>
+  </section>
+  <section>
+    <h2>Boz ve dene</h2>
+    <label for="kablo"><span><span class="secili-ad"></span> kablosu</span></label>
+    <div class="yan"><select id="kablo"></select><button type="button" id="onar">Hepsini onar</button></div>
+    <label for="titreme">Sensör titremesi <output id="titremeDeger"></output></label>
+    <input type="range" id="titreme" min="0" max="20">
+    <label class="ac"><input type="checkbox" id="filtre"> Titreme filtresi</label>
+    <label class="ac"><input type="checkbox" id="koruma"> Kopuk kablo koruması</label>
+    <label for="sensor">Sensör</label>
+    <select id="sensor"></select>
+  </section>
+  <details>
+    <summary>Hangi değerler varsayım?</summary>
+    <p>Pedal hesabı, Leonardo için yazılan kodun aynısıdır. Sensör ve kablo ise hesapla taklit edilir. Gerçek pedalda yeniden kalibrasyon gerekir.</p>
+    <ul id="varsayimlar"></ul>
+    <p>Potansiyometrenin iki uç değeri eski pedallarda ölçüldü, arası düz çizgi kabul edildi. Örnek araba yalnızca gösterim içindir.</p>
+  </details>
+</aside>
+<script type="module">/*KOD*/</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "pedalset-simulasyon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "derle": "node derle.mjs",
+    "test": "node derle.mjs --yalniz-cekirdek && node --test testler/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
