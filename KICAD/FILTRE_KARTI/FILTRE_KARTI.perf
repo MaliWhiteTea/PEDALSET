@@ -2,8 +2,8 @@
   "formatVersion": 1,
   "meta": {
     "name": "PEDALSET Filtre Kartı",
-    "created": "2026-12-28T10:15:49.320Z",
-    "modified": "2026-12-28T10:15:49.358Z"
+    "created": "2026-12-29T20:29:38.073Z",
+    "modified": "2026-12-29T20:29:38.115Z"
   },
   "board": {
     "type": "pad-per-hole",
@@ -46,12 +46,12 @@
     },
     {
       "id": "cmp-10",
-      "ref": "C2",
+      "ref": "C1",
       "value": "100nF",
       "footprintId": "c-disc-d5-p2-t2.5",
       "anchor": {
-        "col": 15,
-        "row": 11
+        "col": 11,
+        "row": 9
       },
       "rotation": 270,
       "mirrored": false,
@@ -59,14 +59,14 @@
     },
     {
       "id": "cmp-11",
-      "ref": "R6",
-      "value": "1k",
-      "footprintId": "r-axial-4",
+      "ref": "C2",
+      "value": "100nF",
+      "footprintId": "c-disc-d5-p2-t2.5",
       "anchor": {
-        "col": 17,
-        "row": 7
+        "col": 15,
+        "row": 9
       },
-      "rotation": 90,
+      "rotation": 270,
       "mirrored": false,
       "locked": false
     },
@@ -76,8 +76,8 @@
       "value": "100nF",
       "footprintId": "c-disc-d5-p2-t2.5",
       "anchor": {
-        "col": 19,
-        "row": 11
+        "col": 17,
+        "row": 9
       },
       "rotation": 270,
       "mirrored": false,
@@ -85,71 +85,32 @@
     },
     {
       "id": "cmp-13",
-      "ref": "J4",
-      "value": "JST-XH-2",
-      "footprintId": "jst-xh-2",
+      "ref": "C4",
+      "value": "10uF",
+      "footprintId": "c-elec-d5-p1-h11",
       "anchor": {
-        "col": 2,
-        "row": 15
+        "col": 3,
+        "row": 14
       },
-      "rotation": 0,
+      "rotation": 270,
       "mirrored": false,
       "locked": false
     },
     {
       "id": "cmp-14",
-      "ref": "J5",
-      "value": "JST-XH-3",
-      "footprintId": "jst-xh-3",
-      "anchor": {
-        "col": 12,
-        "row": 15
-      },
-      "rotation": 0,
-      "mirrored": false,
-      "locked": false
-    },
-    {
-      "id": "cmp-15",
       "ref": "C5",
       "value": "100nF",
       "footprintId": "c-disc-d5-p2-t2.5",
       "anchor": {
-        "col": 1,
-        "row": 9
+        "col": 6,
+        "row": 14
       },
-      "rotation": 0,
-      "mirrored": false,
-      "locked": false
-    },
-    {
-      "id": "cmp-16",
-      "ref": "C4",
-      "value": "10uF",
-      "footprintId": "c-elec-d5-p1-h11",
-      "anchor": {
-        "col": 2,
-        "row": 12
-      },
-      "rotation": 0,
+      "rotation": 270,
       "mirrored": false,
       "locked": false
     },
     {
       "id": "cmp-2",
-      "ref": "R1",
-      "value": "100k",
-      "footprintId": "r-axial-4",
-      "anchor": {
-        "col": 1,
-        "row": 0
-      },
-      "rotation": 90,
-      "mirrored": false,
-      "locked": false
-    },
-    {
-      "id": "cmp-3",
       "ref": "J2",
       "value": "JST-XH-3",
       "footprintId": "jst-xh-3",
@@ -162,20 +123,7 @@
       "locked": false
     },
     {
-      "id": "cmp-4",
-      "ref": "R3",
-      "value": "100k",
-      "footprintId": "r-axial-4",
-      "anchor": {
-        "col": 9,
-        "row": 0
-      },
-      "rotation": 90,
-      "mirrored": false,
-      "locked": false
-    },
-    {
-      "id": "cmp-5",
+      "id": "cmp-3",
       "ref": "J3",
       "value": "JST-XH-3",
       "footprintId": "jst-xh-3",
@@ -188,25 +136,12 @@
       "locked": false
     },
     {
-      "id": "cmp-6",
-      "ref": "R5",
-      "value": "100k",
-      "footprintId": "r-axial-4",
+      "id": "cmp-4",
+      "ref": "J4",
+      "value": "RJ45 soket kartı",
+      "footprintId": "hdr-1x5",
       "anchor": {
-        "col": 17,
-        "row": 0
-      },
-      "rotation": 90,
-      "mirrored": false,
-      "locked": false
-    },
-    {
-      "id": "cmp-7",
-      "ref": "R2",
-      "value": "1k",
-      "footprintId": "r-axial-4",
-      "anchor": {
-        "col": 5,
+        "col": 11,
         "row": 11
       },
       "rotation": 0,
@@ -214,26 +149,65 @@
       "locked": false
     },
     {
-      "id": "cmp-8",
-      "ref": "C1",
-      "value": "100nF",
-      "footprintId": "c-disc-d5-p2-t2.5",
+      "id": "cmp-5",
+      "ref": "J5",
+      "value": "Destek (GND)",
+      "footprintId": "hdr-1x1",
       "anchor": {
-        "col": 9,
-        "row": 13
+        "col": 18,
+        "row": 16
       },
-      "rotation": 180,
+      "rotation": 0,
+      "mirrored": false,
+      "locked": false
+    },
+    {
+      "id": "cmp-6",
+      "ref": "J6",
+      "value": "Destek (boş)",
+      "footprintId": "hdr-1x1",
+      "anchor": {
+        "col": 8,
+        "row": 16
+      },
+      "rotation": 0,
+      "mirrored": false,
+      "locked": false
+    },
+    {
+      "id": "cmp-7",
+      "ref": "R1",
+      "value": "1k",
+      "footprintId": "r-axial-4",
+      "anchor": {
+        "col": 5,
+        "row": 9
+      },
+      "rotation": 0,
+      "mirrored": false,
+      "locked": false
+    },
+    {
+      "id": "cmp-8",
+      "ref": "R2",
+      "value": "1k",
+      "footprintId": "r-axial-4",
+      "anchor": {
+        "col": 13,
+        "row": 5
+      },
+      "rotation": 90,
       "mirrored": false,
       "locked": false
     },
     {
       "id": "cmp-9",
-      "ref": "R4",
+      "ref": "R3",
       "value": "1k",
       "footprintId": "r-axial-4",
       "anchor": {
-        "col": 13,
-        "row": 7
+        "col": 21,
+        "row": 5
       },
       "rotation": 90,
       "mirrored": false,
@@ -246,16 +220,200 @@
       "kind": "solder-trace-wired",
       "path": [
         {
-          "col": 4,
-          "row": 2
+          "col": 20,
+          "row": 0
         },
         {
-          "col": 4,
-          "row": 1
+          "col": 19,
+          "row": 0
+        },
+        {
+          "col": 18,
+          "row": 0
+        },
+        {
+          "col": 17,
+          "row": 0
+        },
+        {
+          "col": 16,
+          "row": 0
+        },
+        {
+          "col": 15,
+          "row": 0
+        },
+        {
+          "col": 14,
+          "row": 0
+        },
+        {
+          "col": 13,
+          "row": 0
+        },
+        {
+          "col": 12,
+          "row": 0
+        },
+        {
+          "col": 11,
+          "row": 0
+        },
+        {
+          "col": 10,
+          "row": 0
+        },
+        {
+          "col": 9,
+          "row": 0
+        },
+        {
+          "col": 8,
+          "row": 0
+        },
+        {
+          "col": 7,
+          "row": 0
+        },
+        {
+          "col": 6,
+          "row": 0
+        },
+        {
+          "col": 5,
+          "row": 0
         },
         {
           "col": 4,
           "row": 0
+        },
+        {
+          "col": 3,
+          "row": 0
+        },
+        {
+          "col": 2,
+          "row": 0
+        },
+        {
+          "col": 1,
+          "row": 0
+        },
+        {
+          "col": 0,
+          "row": 0
+        },
+        {
+          "col": 0,
+          "row": 1
+        },
+        {
+          "col": 0,
+          "row": 2
+        },
+        {
+          "col": 0,
+          "row": 3
+        },
+        {
+          "col": 0,
+          "row": 4
+        },
+        {
+          "col": 0,
+          "row": 5
+        },
+        {
+          "col": 0,
+          "row": 6
+        },
+        {
+          "col": 0,
+          "row": 7
+        },
+        {
+          "col": 0,
+          "row": 8
+        },
+        {
+          "col": 0,
+          "row": 9
+        },
+        {
+          "col": 0,
+          "row": 10
+        },
+        {
+          "col": 0,
+          "row": 11
+        },
+        {
+          "col": 0,
+          "row": 12
+        },
+        {
+          "col": 0,
+          "row": 13
+        },
+        {
+          "col": 0,
+          "row": 14
+        },
+        {
+          "col": 1,
+          "row": 14
+        },
+        {
+          "col": 2,
+          "row": 14
+        },
+        {
+          "col": 3,
+          "row": 14
+        },
+        {
+          "col": 4,
+          "row": 14
+        },
+        {
+          "col": 5,
+          "row": 14
+        },
+        {
+          "col": 6,
+          "row": 14
+        },
+        {
+          "col": 7,
+          "row": 14
+        },
+        {
+          "col": 8,
+          "row": 14
+        },
+        {
+          "col": 9,
+          "row": 14
+        },
+        {
+          "col": 10,
+          "row": 14
+        },
+        {
+          "col": 11,
+          "row": 14
+        },
+        {
+          "col": 11,
+          "row": 13
+        },
+        {
+          "col": 11,
+          "row": 12
+        },
+        {
+          "col": 11,
+          "row": 11
         }
       ],
       "side": "bottom",
@@ -273,6 +431,14 @@
       "path": [
         {
           "col": 5,
+          "row": 2
+        },
+        {
+          "col": 5,
+          "row": 3
+        },
+        {
+          "col": 5,
           "row": 4
         },
         {
@@ -294,14 +460,6 @@
         {
           "col": 5,
           "row": 9
-        },
-        {
-          "col": 5,
-          "row": 10
-        },
-        {
-          "col": 5,
-          "row": 11
         }
       ],
       "side": "bottom",
@@ -318,306 +476,6 @@
       "kind": "solder-trace-wired",
       "path": [
         {
-          "col": 13,
-          "row": 4
-        },
-        {
-          "col": 13,
-          "row": 5
-        },
-        {
-          "col": 13,
-          "row": 6
-        },
-        {
-          "col": 13,
-          "row": 7
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-3",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-12",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 17,
-          "row": 4
-        },
-        {
-          "col": 17,
-          "row": 5
-        },
-        {
-          "col": 17,
-          "row": 6
-        },
-        {
-          "col": 17,
-          "row": 7
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-2",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-13",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 0,
-          "row": 0
-        },
-        {
-          "col": 1,
-          "row": 0
-        },
-        {
-          "col": 2,
-          "row": 0
-        },
-        {
-          "col": 3,
-          "row": 0
-        },
-        {
-          "col": 4,
-          "row": 0
-        },
-        {
-          "col": 5,
-          "row": 0
-        },
-        {
-          "col": 6,
-          "row": 0
-        },
-        {
-          "col": 7,
-          "row": 0
-        },
-        {
-          "col": 8,
-          "row": 0
-        },
-        {
-          "col": 9,
-          "row": 0
-        },
-        {
-          "col": 10,
-          "row": 0
-        },
-        {
-          "col": 11,
-          "row": 0
-        },
-        {
-          "col": 12,
-          "row": 0
-        },
-        {
-          "col": 13,
-          "row": 0
-        },
-        {
-          "col": 14,
-          "row": 0
-        },
-        {
-          "col": 15,
-          "row": 0
-        },
-        {
-          "col": 16,
-          "row": 0
-        },
-        {
-          "col": 17,
-          "row": 0
-        },
-        {
-          "col": 18,
-          "row": 0
-        },
-        {
-          "col": 19,
-          "row": 0
-        },
-        {
-          "col": 20,
-          "row": 0
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-1",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-14",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 0,
-          "row": 0
-        },
-        {
-          "col": 0,
-          "row": 1
-        },
-        {
-          "col": 0,
-          "row": 2
-        },
-        {
-          "col": 0,
-          "row": 3
-        },
-        {
-          "col": 0,
-          "row": 4
-        },
-        {
-          "col": 0,
-          "row": 5
-        },
-        {
-          "col": 0,
-          "row": 6
-        },
-        {
-          "col": 0,
-          "row": 7
-        },
-        {
-          "col": 0,
-          "row": 8
-        },
-        {
-          "col": 0,
-          "row": 9
-        },
-        {
-          "col": 0,
-          "row": 10
-        },
-        {
-          "col": 0,
-          "row": 11
-        },
-        {
-          "col": 0,
-          "row": 12
-        },
-        {
-          "col": 0,
-          "row": 13
-        },
-        {
-          "col": 0,
-          "row": 14
-        },
-        {
-          "col": 0,
-          "row": 15
-        },
-        {
-          "col": 1,
-          "row": 15
-        },
-        {
-          "col": 2,
-          "row": 15
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-1",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-15",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 0,
-          "row": 9
-        },
-        {
-          "col": 1,
-          "row": 9
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-1",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-16",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 0,
-          "row": 12
-        },
-        {
-          "col": 1,
-          "row": 12
-        },
-        {
-          "col": 2,
-          "row": 12
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-1",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-17",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 7,
-          "row": 9
-        },
-        {
-          "col": 8,
-          "row": 9
-        },
-        {
           "col": 9,
           "row": 9
         },
@@ -634,228 +492,12 @@
           "row": 9
         },
         {
-          "col": 13,
-          "row": 9
-        },
-        {
-          "col": 14,
-          "row": 9
-        },
-        {
-          "col": 15,
-          "row": 9
-        },
-        {
-          "col": 16,
-          "row": 9
-        },
-        {
-          "col": 17,
-          "row": 9
-        },
-        {
-          "col": 18,
-          "row": 9
-        },
-        {
-          "col": 19,
-          "row": 9
-        },
-        {
-          "col": 20,
-          "row": 9
-        },
-        {
-          "col": 21,
-          "row": 9
-        },
-        {
-          "col": 22,
-          "row": 9
-        },
-        {
-          "col": 23,
-          "row": 9
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-8",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-18",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 7,
-          "row": 9
-        },
-        {
-          "col": 7,
+          "col": 12,
           "row": 10
-        },
-        {
-          "col": 7,
-          "row": 11
-        },
-        {
-          "col": 7,
-          "row": 12
-        },
-        {
-          "col": 7,
-          "row": 13
-        },
-        {
-          "col": 6,
-          "row": 13
-        },
-        {
-          "col": 5,
-          "row": 13
-        },
-        {
-          "col": 4,
-          "row": 13
-        },
-        {
-          "col": 3,
-          "row": 13
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-8",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-19",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 3,
-          "row": 9
-        },
-        {
-          "col": 3,
-          "row": 10
-        },
-        {
-          "col": 3,
-          "row": 11
-        },
-        {
-          "col": 3,
-          "row": 12
-        },
-        {
-          "col": 3,
-          "row": 13
-        },
-        {
-          "col": 3,
-          "row": 14
-        },
-        {
-          "col": 3,
-          "row": 15
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-8",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-2",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 5,
-          "row": 2
-        },
-        {
-          "col": 5,
-          "row": 3
-        },
-        {
-          "col": 5,
-          "row": 4
-        },
-        {
-          "col": 4,
-          "row": 4
-        },
-        {
-          "col": 3,
-          "row": 4
-        },
-        {
-          "col": 2,
-          "row": 4
-        },
-        {
-          "col": 1,
-          "row": 4
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-4",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-20",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 9,
-          "row": 11
-        },
-        {
-          "col": 9,
-          "row": 12
-        },
-        {
-          "col": 9,
-          "row": 13
-        },
-        {
-          "col": 9,
-          "row": 14
-        },
-        {
-          "col": 9,
-          "row": 15
-        },
-        {
-          "col": 10,
-          "row": 15
-        },
-        {
-          "col": 11,
-          "row": 15
         },
         {
           "col": 12,
-          "row": 15
+          "row": 11
         }
       ],
       "side": "bottom",
@@ -868,28 +510,50 @@
       }
     },
     {
-      "id": "cond-21",
+      "id": "cond-12",
       "kind": "solder-trace-wired",
       "path": [
         {
           "col": 13,
+          "row": 2
+        },
+        {
+          "col": 13,
+          "row": 3
+        },
+        {
+          "col": 13,
+          "row": 4
+        },
+        {
+          "col": 13,
+          "row": 5
+        }
+      ],
+      "side": "bottom",
+      "netId": "net-3",
+      "layerZ": 0,
+      "buildup": "normal",
+      "spine": {
+        "material": "tinned-copper",
+        "gauge": 0.6
+      }
+    },
+    {
+      "id": "cond-13",
+      "kind": "solder-trace-wired",
+      "path": [
+        {
+          "col": 13,
+          "row": 9
+        },
+        {
+          "col": 13,
+          "row": 10
+        },
+        {
+          "col": 13,
           "row": 11
-        },
-        {
-          "col": 13,
-          "row": 12
-        },
-        {
-          "col": 13,
-          "row": 13
-        },
-        {
-          "col": 13,
-          "row": 14
-        },
-        {
-          "col": 13,
-          "row": 15
         }
       ],
       "side": "bottom",
@@ -902,20 +566,20 @@
       }
     },
     {
-      "id": "cond-22",
+      "id": "cond-14",
       "kind": "solder-trace-wired",
       "path": [
         {
           "col": 13,
-          "row": 11
+          "row": 9
         },
         {
           "col": 14,
-          "row": 11
+          "row": 9
         },
         {
           "col": 15,
-          "row": 11
+          "row": 9
         }
       ],
       "side": "bottom",
@@ -928,40 +592,46 @@
       }
     },
     {
-      "id": "cond-23",
+      "id": "cond-15",
+      "kind": "solder-trace-wired",
+      "path": [
+        {
+          "col": 21,
+          "row": 2
+        },
+        {
+          "col": 21,
+          "row": 3
+        },
+        {
+          "col": 21,
+          "row": 4
+        },
+        {
+          "col": 21,
+          "row": 5
+        }
+      ],
+      "side": "bottom",
+      "netId": "net-2",
+      "layerZ": 0,
+      "buildup": "normal",
+      "spine": {
+        "material": "tinned-copper",
+        "gauge": 0.6
+      }
+    },
+    {
+      "id": "cond-16",
       "kind": "solder-trace-wired",
       "path": [
         {
           "col": 17,
-          "row": 11
+          "row": 9
         },
         {
           "col": 17,
-          "row": 12
-        },
-        {
-          "col": 17,
-          "row": 13
-        },
-        {
-          "col": 17,
-          "row": 14
-        },
-        {
-          "col": 17,
-          "row": 15
-        },
-        {
-          "col": 16,
-          "row": 15
-        },
-        {
-          "col": 15,
-          "row": 15
-        },
-        {
-          "col": 14,
-          "row": 15
+          "row": 10
         }
       ],
       "side": "bottom",
@@ -974,24 +644,78 @@
       }
     },
     {
-      "id": "cond-24",
+      "id": "cond-17",
       "kind": "solder-trace-wired",
       "path": [
         {
-          "col": 17,
-          "row": 11
+          "col": 21,
+          "row": 9
         },
         {
-          "col": 18,
-          "row": 11
+          "col": 21,
+          "row": 10
+        },
+        {
+          "col": 20,
+          "row": 10
         },
         {
           "col": 19,
+          "row": 10
+        },
+        {
+          "col": 18,
+          "row": 10
+        },
+        {
+          "col": 17,
+          "row": 10
+        },
+        {
+          "col": 16,
+          "row": 10
+        },
+        {
+          "col": 15,
+          "row": 10
+        },
+        {
+          "col": 14,
+          "row": 10
+        },
+        {
+          "col": 14,
           "row": 11
         }
       ],
       "side": "bottom",
       "netId": "net-5",
+      "layerZ": 0,
+      "buildup": "normal",
+      "spine": {
+        "material": "tinned-copper",
+        "gauge": 0.6
+      }
+    },
+    {
+      "id": "cond-2",
+      "kind": "solder-trace-wired",
+      "path": [
+        {
+          "col": 4,
+          "row": 0
+        },
+        {
+          "col": 4,
+          "row": 1
+        },
+        {
+          "col": 4,
+          "row": 2
+        }
+      ],
+      "side": "bottom",
+      "netId": "net-1",
       "layerZ": 0,
       "buildup": "normal",
       "spine": {
@@ -1004,44 +728,20 @@
       "kind": "solder-trace-wired",
       "path": [
         {
-          "col": 6,
+          "col": 12,
+          "row": 0
+        },
+        {
+          "col": 12,
+          "row": 1
+        },
+        {
+          "col": 12,
           "row": 2
-        },
-        {
-          "col": 7,
-          "row": 2
-        },
-        {
-          "col": 7,
-          "row": 3
-        },
-        {
-          "col": 7,
-          "row": 4
-        },
-        {
-          "col": 7,
-          "row": 5
-        },
-        {
-          "col": 7,
-          "row": 6
-        },
-        {
-          "col": 7,
-          "row": 7
-        },
-        {
-          "col": 7,
-          "row": 8
-        },
-        {
-          "col": 7,
-          "row": 9
         }
       ],
       "side": "bottom",
-      "netId": "net-8",
+      "netId": "net-1",
       "layerZ": 0,
       "buildup": "normal",
       "spine": {
@@ -1054,16 +754,16 @@
       "kind": "solder-trace-wired",
       "path": [
         {
-          "col": 12,
-          "row": 2
+          "col": 20,
+          "row": 0
         },
         {
-          "col": 12,
+          "col": 20,
           "row": 1
         },
         {
-          "col": 12,
-          "row": 0
+          "col": 20,
+          "row": 2
         }
       ],
       "side": "bottom",
@@ -1080,36 +780,76 @@
       "kind": "solder-trace-wired",
       "path": [
         {
-          "col": 13,
+          "col": 6,
           "row": 2
         },
         {
-          "col": 13,
+          "col": 7,
+          "row": 2
+        },
+        {
+          "col": 7,
           "row": 3
         },
         {
-          "col": 13,
+          "col": 7,
           "row": 4
         },
         {
-          "col": 12,
-          "row": 4
+          "col": 7,
+          "row": 5
         },
         {
-          "col": 11,
-          "row": 4
+          "col": 7,
+          "row": 6
         },
         {
-          "col": 10,
-          "row": 4
+          "col": 7,
+          "row": 7
         },
         {
-          "col": 9,
-          "row": 4
+          "col": 7,
+          "row": 8
+        },
+        {
+          "col": 7,
+          "row": 9
+        },
+        {
+          "col": 7,
+          "row": 10
+        },
+        {
+          "col": 7,
+          "row": 11
+        },
+        {
+          "col": 7,
+          "row": 12
+        },
+        {
+          "col": 6,
+          "row": 12
+        },
+        {
+          "col": 5,
+          "row": 12
+        },
+        {
+          "col": 4,
+          "row": 12
+        },
+        {
+          "col": 3,
+          "row": 12
+        },
+        {
+          "col": 3,
+          "row": 13
         }
       ],
       "side": "bottom",
-      "netId": "net-3",
+      "netId": "net-8",
       "layerZ": 0,
       "buildup": "normal",
       "spine": {
@@ -1119,6 +859,88 @@
     },
     {
       "id": "cond-6",
+      "kind": "solder-trace-wired",
+      "path": [
+        {
+          "col": 7,
+          "row": 7
+        },
+        {
+          "col": 8,
+          "row": 7
+        },
+        {
+          "col": 9,
+          "row": 7
+        },
+        {
+          "col": 10,
+          "row": 7
+        },
+        {
+          "col": 11,
+          "row": 7
+        },
+        {
+          "col": 12,
+          "row": 7
+        },
+        {
+          "col": 13,
+          "row": 7
+        },
+        {
+          "col": 14,
+          "row": 7
+        },
+        {
+          "col": 15,
+          "row": 7
+        },
+        {
+          "col": 16,
+          "row": 7
+        },
+        {
+          "col": 17,
+          "row": 7
+        },
+        {
+          "col": 18,
+          "row": 7
+        },
+        {
+          "col": 19,
+          "row": 7
+        },
+        {
+          "col": 20,
+          "row": 7
+        },
+        {
+          "col": 21,
+          "row": 7
+        },
+        {
+          "col": 22,
+          "row": 7
+        },
+        {
+          "col": 23,
+          "row": 7
+        }
+      ],
+      "side": "bottom",
+      "netId": "net-8",
+      "layerZ": 0,
+      "buildup": "normal",
+      "spine": {
+        "material": "tinned-copper",
+        "gauge": 0.6
+      }
+    },
+    {
+      "id": "cond-7",
       "kind": "solder-trace-wired",
       "path": [
         {
@@ -1148,14 +970,6 @@
         {
           "col": 15,
           "row": 7
-        },
-        {
-          "col": 15,
-          "row": 8
-        },
-        {
-          "col": 15,
-          "row": 9
         }
       ],
       "side": "bottom",
@@ -1168,75 +982,7 @@
       }
     },
     {
-      "id": "cond-7",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 20,
-          "row": 2
-        },
-        {
-          "col": 20,
-          "row": 1
-        },
-        {
-          "col": 20,
-          "row": 0
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-1",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
       "id": "cond-8",
-      "kind": "solder-trace-wired",
-      "path": [
-        {
-          "col": 21,
-          "row": 2
-        },
-        {
-          "col": 21,
-          "row": 3
-        },
-        {
-          "col": 21,
-          "row": 4
-        },
-        {
-          "col": 20,
-          "row": 4
-        },
-        {
-          "col": 19,
-          "row": 4
-        },
-        {
-          "col": 18,
-          "row": 4
-        },
-        {
-          "col": 17,
-          "row": 4
-        }
-      ],
-      "side": "bottom",
-      "netId": "net-2",
-      "layerZ": 0,
-      "buildup": "normal",
-      "spine": {
-        "material": "tinned-copper",
-        "gauge": 0.6
-      }
-    },
-    {
-      "id": "cond-9",
       "kind": "solder-trace-wired",
       "path": [
         {
@@ -1274,6 +1020,88 @@
         {
           "col": 23,
           "row": 9
+        },
+        {
+          "col": 23,
+          "row": 10
+        },
+        {
+          "col": 23,
+          "row": 11
+        },
+        {
+          "col": 23,
+          "row": 12
+        },
+        {
+          "col": 22,
+          "row": 12
+        },
+        {
+          "col": 21,
+          "row": 12
+        },
+        {
+          "col": 20,
+          "row": 12
+        },
+        {
+          "col": 19,
+          "row": 12
+        },
+        {
+          "col": 18,
+          "row": 12
+        },
+        {
+          "col": 17,
+          "row": 12
+        },
+        {
+          "col": 16,
+          "row": 12
+        },
+        {
+          "col": 15,
+          "row": 12
+        },
+        {
+          "col": 15,
+          "row": 11
+        }
+      ],
+      "side": "bottom",
+      "netId": "net-8",
+      "layerZ": 0,
+      "buildup": "normal",
+      "spine": {
+        "material": "tinned-copper",
+        "gauge": 0.6
+      }
+    },
+    {
+      "id": "cond-9",
+      "kind": "solder-trace-wired",
+      "path": [
+        {
+          "col": 18,
+          "row": 12
+        },
+        {
+          "col": 18,
+          "row": 13
+        },
+        {
+          "col": 18,
+          "row": 14
+        },
+        {
+          "col": 18,
+          "row": 15
+        },
+        {
+          "col": 18,
+          "row": 16
         }
       ],
       "side": "bottom",
@@ -1362,103 +1190,78 @@
   "boardNotes": [
     {
       "id": "label-1",
-      "text": "5V  S  GND",
+      "text": "GAZ",
       "at": {
-        "col": 5,
-        "row": 4
-      },
-      "offsetYMm": 0.9,
-      "sizeMm": 1
-    },
-    {
-      "id": "label-10",
-      "text": "A0  A1  A2",
-      "at": {
-        "col": 18,
-        "row": 15
-      },
-      "offsetXMm": 1.27,
-      "sizeMm": 1.2
+        "col": 8,
+        "row": 3
+      }
     },
     {
       "id": "label-2",
-      "text": "GAZ",
+      "text": "FREN",
       "at": {
-        "col": 5,
-        "row": 5
+        "col": 16,
+        "row": 2
       },
-      "offsetYMm": 0.9,
-      "sizeMm": 2
+      "offsetXMm": 1
     },
     {
       "id": "label-3",
-      "text": "5V  S  GND",
+      "text": "DEBRİYAJ",
       "at": {
-        "col": 13,
+        "col": 18,
         "row": 4
       },
-      "offsetYMm": 0.9,
-      "sizeMm": 1
+      "sizeMm": 1.3
     },
     {
       "id": "label-4",
-      "text": "FREN",
+      "text": "5V S GND",
       "at": {
-        "col": 13,
-        "row": 5
+        "col": 5,
+        "row": 4
       },
-      "offsetYMm": 0.9,
-      "sizeMm": 2
+      "offsetYMm": -1,
+      "sizeMm": 1.1
     },
     {
       "id": "label-5",
-      "text": "5V  S  GND",
+      "text": "5V S GND",
       "at": {
-        "col": 21,
+        "col": 13,
         "row": 4
       },
-      "offsetYMm": 0.9,
-      "sizeMm": 1
+      "offsetXMm": -4,
+      "offsetYMm": -1,
+      "sizeMm": 1.1
     },
     {
       "id": "label-6",
-      "text": "DEBRİYAJ",
+      "text": "5V G F D GND",
       "at": {
-        "col": 21,
-        "row": 5
+        "col": 13,
+        "row": 12
       },
-      "offsetYMm": 0.9,
-      "sizeMm": 2
+      "sizeMm": 1.1
     },
     {
       "id": "label-7",
-      "text": "SHIELD 5V",
+      "text": "RJ45 SOKET KARTI",
       "at": {
-        "col": 6,
+        "col": 13,
         "row": 14
       },
-      "offsetXMm": 1.27,
-      "sizeMm": 1.2
+      "sizeMm": 1.3
     },
     {
       "id": "label-8",
-      "text": "1:5V 2:GND",
+      "text": "AĞ DEĞİL! PC/MODEM TAKMA",
       "at": {
-        "col": 6,
+        "col": 13,
         "row": 15
       },
-      "offsetXMm": 1.27,
-      "sizeMm": 1
-    },
-    {
-      "id": "label-9",
-      "text": "SHIELD SİNYAL",
-      "at": {
-        "col": 18,
-        "row": 14
-      },
-      "offsetXMm": 1.27,
-      "sizeMm": 1.3
+      "offsetYMm": 1,
+      "sizeMm": 1.2
     }
   ],
   "nets": [
@@ -1489,18 +1292,6 @@
         {
           "componentRef": "J4",
           "pin": "1"
-        },
-        {
-          "componentRef": "R1",
-          "pin": "1"
-        },
-        {
-          "componentRef": "R3",
-          "pin": "1"
-        },
-        {
-          "componentRef": "R5",
-          "pin": "1"
         }
       ],
       "class": "power"
@@ -1514,11 +1305,7 @@
           "pin": "2"
         },
         {
-          "componentRef": "R5",
-          "pin": "2"
-        },
-        {
-          "componentRef": "R6",
+          "componentRef": "R3",
           "pin": "1"
         }
       ],
@@ -1533,11 +1320,7 @@
           "pin": "2"
         },
         {
-          "componentRef": "R3",
-          "pin": "2"
-        },
-        {
-          "componentRef": "R4",
+          "componentRef": "R2",
           "pin": "1"
         }
       ],
@@ -1553,10 +1336,6 @@
         },
         {
           "componentRef": "R1",
-          "pin": "2"
-        },
-        {
-          "componentRef": "R2",
           "pin": "1"
         }
       ],
@@ -1571,11 +1350,11 @@
           "pin": "1"
         },
         {
-          "componentRef": "J5",
-          "pin": "3"
+          "componentRef": "J4",
+          "pin": "4"
         },
         {
-          "componentRef": "R6",
+          "componentRef": "R3",
           "pin": "2"
         }
       ],
@@ -1590,11 +1369,11 @@
           "pin": "1"
         },
         {
-          "componentRef": "J5",
-          "pin": "2"
+          "componentRef": "J4",
+          "pin": "3"
         },
         {
-          "componentRef": "R4",
+          "componentRef": "R2",
           "pin": "2"
         }
       ],
@@ -1609,11 +1388,11 @@
           "pin": "1"
         },
         {
-          "componentRef": "J5",
-          "pin": "1"
+          "componentRef": "J4",
+          "pin": "2"
         },
         {
-          "componentRef": "R2",
+          "componentRef": "R1",
           "pin": "2"
         }
       ],
@@ -1657,7 +1436,11 @@
         },
         {
           "componentRef": "J4",
-          "pin": "2"
+          "pin": "5"
+        },
+        {
+          "componentRef": "J5",
+          "pin": "1"
         }
       ],
       "class": "ground"
