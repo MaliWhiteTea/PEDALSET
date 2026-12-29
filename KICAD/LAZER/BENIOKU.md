@@ -1,6 +1,6 @@
 # Lazer dosyaları
 
-Bu SVG'ler KiCad'den **aynalanmış** alındı. kicad2falcon sitesi aynalama yapmaz, yalnızca renkleri ters çevirir. Falcon programında ayrıca aynalama yapma.
+KiCad'de yollar üst yüzde (F.Cu), parçalar arka yüzdedir. Bu yüzden hiçbir adımda **aynalama yapma**: ne KiCad'de, ne sitede, ne Falcon'da. Kart bitince ters çevrilip kullanılır.
 
 - Siteye SVG'yi yükle, "Negatife çevir" seçili kalsın, ölçüyü elle gir: SHIELD 51,0 x 53,3 mm, SOKET_KARTI 29,2 x 20,6 mm.
 - Siyah alan yakılır (boya kalkar, asit bakırı eritir). Beyaz alan yol ve adacık olarak kalır.
@@ -18,4 +18,4 @@ Bu SVG'ler KiCad'den **aynalanmış** alındı. kicad2falcon sitesi aynalama yap
 | RJ45 metal kılıf ayakları | 1,8 mm | 0,60 mm |
 | RJ45 plastik ayakları | 3,3 mm | bakır yok |
 
-KiCad'de değişiklik yapılırsa SVG yeniden alınmalı: B.Cu + Edge.Cuts, siyah-beyaz, Fit page to board, Mirrored plot AÇIK, Drill marks: Small.
+KiCad'de değişiklik yapılırsa SVG yeniden alınmalı: F.Cu + Edge.Cuts (B.Cu değil, orada yalnızca tel köprüler var), siyah-beyaz, Fit page to board, Mirrored plot KAPALI, Drill marks: Small.
