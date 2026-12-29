@@ -17,6 +17,7 @@ export class Sahne3B {
     this.model = model;
     this.gruplar = {};
     this.kablolar = {};
+    this.kapaklar = {}; // Kablo bunların arkasında kalır, kopukluğu kapak gösterir
     this.kinematik = {};
     this.#kur();
     this.#modeliYukle(renkler);
@@ -89,8 +90,9 @@ export class Sahne3B {
       m.castShadow = m.receiveShadow = true;
       m.userData.pedal = p.ped in pedal ? p.ped : null;
       if (p.k === 'profil') this.profil = m;
+      if (p.k === 'sensor_kapak') (this.kapaklar[p.ped] = m.material).userData.renk = p.renk;
       if (p.k === 'kablo') this.kablolar[p.ped] = m.material;
-      if (p.k === 'kulak_sag' || p.k === 'kart') this.ortenler.push(m.material);
+      if (p.k === 'kulak_sag' || p.k === 'sensor_kapak' || p.k === 'kart') this.ortenler.push(m.material);
       (this.gruplar[p.ped]?.[p.grup] ?? ortak).add(m);
     }
 
@@ -179,6 +181,9 @@ export class Sahne3B {
     const yan = kabloKopuk && performance.now() % 700 < 400;
     this.kablolar[ad].color.setHex(kabloKopuk ? KABLO_RENK.kopuk : KABLO_RENK.saglam);
     this.kablolar[ad].emissive.setHex(yan ? 0xff2020 : 0);
+    const kapak = this.kapaklar[ad];
+    kapak.color.set(kabloKopuk ? KABLO_RENK.kopuk : kapak.userData.renk);
+    kapak.emissive.setHex(yan ? 0xff2020 : 0);
   }
 
   // Pedalın üstündeki etiketin ekrandaki yeri
