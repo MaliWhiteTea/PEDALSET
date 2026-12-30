@@ -12,8 +12,8 @@ export const VARSAYIM = {
   titreme: V(3, 'birim', 'Başlangıçtaki titreme (±)', 'varsayım, gerçek devrede ölçülecek'),
 };
 
-// 3D modelin tasarım ölçüleri (KAVRAM_PEDAL_SETI/pedal_seti.py)
-export const TASARIM = { miknatisCap: 6, miknatisBoy: 3, miknatisYaricap: 28, sensorBoslugu: 3 };
+// 3D modelin tasarım ölçüleri (KAVRAM_ALTTAN_KUTU/pedal_seti.py)
+export const TASARIM = { miknatisCap: 6, miknatisBoy: 3, miknatisYaricap: 28, sensorBoslugu: 4 };
 
 // Filtre kartı (KICAD/FILTRE_KARTI)
 export const KART = { besleme: 5, yukariDirenc: 100e3, kondansator: 100e-9 };
