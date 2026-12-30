@@ -8,44 +8,42 @@
 </head>
 <body>
 <main id="sahne">
-  <header><a href="https://maliwhitetea.github.io/PEDALSET/">Ana sayfa</a><h1>Pedal simülasyonu</h1><p class="fare">Pedala basmak için üstüne basılı tut ya da A, S, D tuşlarını kullan. Boş yerden sürükleyince görünüm döner.</p><p class="dokun">Pedala basmak için üstüne basılı tut. Boş yerden sürükleyince görünüm döner.</p></header>
-  <div id="araba"><span id="hiz">0</span><small>km/h<br>örnek araba</small></div>
-  <div id="gorunumler"><button type="button" id="gosteri">Gösteriyi başlat</button><button type="button" id="yakin" aria-pressed="false">Sensöre yaklaş</button></div>
+  <a id="anaSayfa" href="https://maliwhitetea.github.io/PEDALSET/">Ana sayfa</a>
+  <div id="araba"><span id="hiz">0</span> km/h</div>
+  <div id="durum" role="status" hidden><span></span><button type="button" id="onar">Onar</button></div>
+  <div id="gorunumler"><button type="button" id="gosteri">Oynat</button><button type="button" id="yakin">Sensöre yaklaş</button></div>
 </main>
 <aside id="panel">
+  <h1>Pedal simülasyonu</h1>
+  <section id="pedallar"></section>
   <section>
-    <h2>Oyuna giden değer</h2>
-    <div id="pedallar"></div>
-    <div id="durum" role="status"><b></b><span></span></div>
+    <div id="grafikKutu"><canvas id="grafik" role="img" aria-label="Seçili pedalın son 8 saniyesi"></canvas><div id="ipucu" hidden></div></div>
+    <p id="aciklama"><span><i class="oyun"></i>Oyuna giden</span><span><i class="ham"></i>Yazılımsız</span></p>
   </section>
   <section>
-    <h2><span class="secili-ad"></span>: ayaktan oyuna</h2>
-    <ol id="zincir">
-      <li><span>Pedal</span><b id="z-aci"></b></li>
-      <li><span>Sensör</span><b id="z-volt"></b></li>
-      <li><span>Ham</span><b id="z-ham"></b></li>
-      <li><span>Süzülmüş</span><b id="z-suzulmus"></b></li>
-      <li class="son"><span>Oyun</span><b id="z-oyun"></b></li>
-    </ol>
-    <div id="grafikKutu"><canvas id="grafik" role="img" aria-label="Son 8 saniyede oyuna giden değer"></canvas><div id="ipucu" hidden></div></div>
-    <p id="aciklama"><span><i class="oyun"></i>Oyuna giden</span><span><i class="ham"></i>Yazılım olmasaydı</span></p>
-  </section>
-  <section>
-    <h2>Boz ve dene</h2>
     <label for="kablo"><span><span class="secili-ad"></span> kablosu</span></label>
-    <div class="yan"><select id="kablo"></select><button type="button" id="onar">Hepsini onar</button></div>
-    <label for="titreme">Sensör titremesi <output id="titremeDeger"></output></label>
+    <select id="kablo"></select>
+    <label for="titreme">Titreme</label>
     <input type="range" id="titreme" min="0" max="20">
-    <label class="ac"><input type="checkbox" id="filtre"> Titreme filtresi</label>
-    <label class="ac"><input type="checkbox" id="koruma"> Kopuk kablo koruması</label>
+  </section>
+  <details id="ayarlar">
+    <summary>Ayarlar</summary>
     <label for="sensor">Sensör</label>
     <select id="sensor"></select>
-  </section>
+    <label class="ac"><input type="checkbox" id="filtre"> Titreme filtresi</label>
+    <label class="ac"><input type="checkbox" id="koruma"> Kopuk kablo koruması</label>
+  </details>
   <details>
-    <summary>Hangi değerler varsayım?</summary>
-    <p>Pedal hesabı, Leonardo için yazılan kodun aynısıdır. Sensör ve kablo ise hesapla taklit edilir. Gerçek pedalda yeniden kalibrasyon gerekir.</p>
-    <ul id="varsayimlar"></ul>
-    <p>Potansiyometrenin iki uç değeri eski pedallarda ölçüldü, arası düz çizgi kabul edildi. Örnek araba yalnızca gösterim içindir.</p>
+    <summary>Sayılar</summary>
+    <dl id="zincir">
+      <dt>Pedal açısı</dt><dd id="z-aci"></dd>
+      <dt>Sensör gerilimi</dt><dd id="z-volt"></dd>
+      <dt>Ham değer</dt><dd id="z-ham"></dd>
+      <dt>Filtreden sonra</dt><dd id="z-suzulmus"></dd>
+      <dt>Oyuna giden</dt><dd id="z-oyun"></dd>
+    </dl>
+    <h2>Henüz ölçülmeyenler</h2>
+    <dl id="varsayimlar"></dl>
   </details>
 </aside>
 <script type="module">/*KOD*/</script>

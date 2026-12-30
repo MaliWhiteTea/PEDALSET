@@ -90,12 +90,12 @@ export class XboxKolu {
   }
 
   #panel(pedallar) {
-    const b = (this.bolum = document.createElement('section'));
-    b.innerHTML = `<h2>Xbox kolu</h2><p class="kol-durum"></p><div class="kol-atama" hidden></div>
-      <style>.kol-durum{font-size:13px;color:var(--soluk)}.kol-atama{margin-top:8px}
+    const b = document.createElement('div');
+    b.innerHTML = `<h2>Xbox kolu</h2><p class="kol-durum">Bağla ve bir tuşuna bas.</p><div class="kol-atama" hidden></div>
+      <style>.kol-durum{color:var(--soluk)}
       .kol-atama div{display:flex;align-items:center;gap:10px;margin-top:6px}
       .kol-atama span{width:72px}.kol-atama b{flex:1;font-weight:500}</style>`;
-    document.querySelector('#panel details').before(b);
+    document.querySelector('#ayarlar').append(b);
     this.durum = b.querySelector('.kol-durum');
     this.liste = b.querySelector('.kol-atama');
     this.satir = {};
@@ -167,12 +167,10 @@ export class XboxKolu {
   #goster(kol) {
     const yaz = (e, m) => { if (e.textContent !== m) e.textContent = m; };
     this.liste.hidden = !kol;
-    yaz(this.durum, kol
-      ? 'Kol bağlı. Tetiğe ne kadar basarsan pedal o kadar iner. Sağ çubuk kamerayı döndürür.'
-      : 'Kolu bilgisayara bağla, sonra herhangi bir tuşuna bas. Sayfa kolu ancak o zaman görür.');
+    this.durum.hidden = !!kol;
     if (!kol) return;
     for (const [ad, e] of Object.entries(this.satir)) {
-      yaz(e, this.#ogrenilen?.ad === ad ? 'Şimdi tetiği ya da çubuğu oynat' : kaynakAdi(kol, this.#atama[ad]));
+      yaz(e, this.#ogrenilen?.ad === ad ? 'Tetiği ya da çubuğu oynat' : kaynakAdi(kol, this.#atama[ad]));
     }
   }
 }

@@ -2,7 +2,6 @@
 import { KABLO_HALLERI } from './kablo.js';
 import { SENSORLER } from './sensorler.js';
 import { VARSAYIM } from './varsayimlar.js';
-import { KABLO_ARIZALI } from './yazilim.js';
 
 const $ = (secici) => document.querySelector(secici);
 const sayi = (x, hane = 0) => x.toFixed(hane).replace('.', ',');
@@ -28,17 +27,16 @@ export class Panel {
 
   #pedallar() {
     this.satir = {};
-    for (const [ad, baslik, tus] of SIRA) {
+    for (const [ad, baslik] of SIRA) {
       const d = document.createElement('div');
       d.className = 'pedal';
       d.style.setProperty('--renk', this.renkler[ad]);
-      d.innerHTML = `<button class="ad" type="button"><i></i>${baslik} <kbd>${tus}</kbd></button>
+      d.innerHTML = `<button class="ad" type="button"><i></i>${baslik}</button>
         <output></output>
-        <div class="cubuk" aria-hidden="true"><b></b></div>
         <input type="range" min="0" max="100" value="0" aria-label="${baslik} pedalına bas">`;
       const s = (this.satir[ad] = {
         kutu: d, dugme: d.querySelector('button'), deger: d.querySelector('output'),
-        dolu: d.querySelector('b'), ayak: d.querySelector('input'),
+        ayak: d.querySelector('input'),
       });
       s.dugme.onclick = () => this.sec(ad);
       s.ayak.oninput = () => { this.sec(ad); this.ayak.ayarla(ad, s.ayak.value / 100); };
@@ -55,10 +53,7 @@ export class Panel {
     for (const [k, ad] of Object.entries(KABLO_HALLERI)) $('#kablo').add(new Option(ad, k));
     $('#kablo').onchange = (e) => { sim.pedal[this.secili].kablo.hal = e.target.value; };
 
-    const titreme = () => {
-      sim.titremeAyarla(+$('#titreme').value);
-      $('#titremeDeger').textContent = `±${$('#titreme').value}`;
-    };
+    const titreme = () => sim.titremeAyarla(+$('#titreme').value);
     $('#titreme').value = VARSAYIM.titreme.deger;
     $('#titreme').oninput = titreme;
     titreme();
@@ -74,8 +69,7 @@ export class Panel {
     $('#gosteri').onclick = () => (this.ayak.gosteride ? this.ayak.gosteriyiDurdur() : this.ayak.gosteriyiBaslat());
     $('#yakin').onclick = () => {
       this.yakin = !this.yakin;
-      $('#yakin').setAttribute('aria-pressed', this.yakin);
-      document.body.classList.toggle('yakin', this.yakin);
+      $('#yakin').textContent = this.yakin ? 'Uzaklaş' : 'Sensöre yaklaş';
       yakinPlan(this.yakin ? this.secili : null);
     };
     this.yakinPlan = yakinPlan;
@@ -87,9 +81,10 @@ export class Panel {
 
   #varsayimlar() {
     for (const v of Object.values(VARSAYIM)) {
-      const li = document.createElement('li');
-      li.textContent = `${v.ad}: ${String(v.deger).replace('.', ',')} ${v.birim} (${v.not})`;
-      $('#varsayimlar').append(li);
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = v.ad;
+      dd.textContent = `${String(v.deger).replace('.', ',')} ${v.birim}`;
+      $('#varsayimlar').append(dt, dd);
     }
   }
 
@@ -110,7 +105,6 @@ export class Panel {
     for (const [ad, s] of Object.entries(this.satir)) {
       const p = this.sim.pedal[ad];
       s.deger.textContent = `%${yuzde(p.oyun)}`;
-      s.dolu.style.width = `${p.oyun / 10.23}%`;
       s.ayak.value = p.hedef * 100;
       s.kutu.classList.toggle('arizali', p.kablo.hal !== 'saglam');
     }
@@ -121,29 +115,22 @@ export class Panel {
     $('#z-suzulmus').textContent = p.suzulmus;
     $('#z-oyun').textContent = p.oyun;
     $('#hiz').textContent = Math.round(hiz);
-    $('#gosteri').setAttribute('aria-pressed', this.ayak.gosteride);
-    $('#gosteri').textContent = this.ayak.gosteride ? 'Gösteriyi durdur' : 'Gösteriyi başlat';
+    $('#gosteri').textContent = this.ayak.gosteride ? 'Durdur' : 'Oynat';
     this.#durum();
   }
 
+  // Yalnızca sorun varken görünür
   #durum() {
-    let tur = 'iyi', metin = 'Kablolar sağlam, yazılım bir sorun görmüyor.';
+    let metin = '', tehlikeli = false;
     for (const [ad, baslik] of SIRA) {
-      const p = this.sim.pedal[ad];
-      if (p.kablo.hal === 'saglam' && p.kabloDurumu !== KABLO_ARIZALI) continue;
-      const tehlikeli = p.kablo.hal === 'besleme' && !this.sim.koruma;
-      tur = tehlikeli ? 'kotu' : 'uyari';
-      metin = tehlikeli
-        ? `${baslik} pedalına basılmıyor olsa bile oyun onu tam basılı sanıyor. "Kopuk kablo koruması"nı açıp farkı gör.`
-        : p.kablo.hal === 'temassiz' ? `${baslik} kablosu temassız, bastığın pedal bir var bir yok oluyor.`
-          : `${baslik} kablosu kopuk. Pedal basılmamış sayılıyor, yani güvenli taraf.`;
-      if (tehlikeli) break;
+      const { hal } = this.sim.pedal[ad].kablo;
+      if (hal === 'saglam' || tehlikeli) continue;
+      tehlikeli = hal === 'besleme' && !this.sim.koruma;
+      metin = `${baslik} kablosu ${hal === 'temassiz' ? 'temassız' : 'kopuk'}${tehlikeli ? ', oyun tam basılı sanıyor' : ''}`;
     }
-    const d = $('#durum');
-    if (d.dataset.metin === metin) return;
-    d.dataset.metin = metin;
-    d.className = tur;
-    d.querySelector('b').textContent = { iyi: '✓', uyari: '!', kotu: '⚠' }[tur];
-    d.querySelector('span').textContent = metin;
+    const d = $('#durum'), yazi = d.querySelector('span');
+    d.hidden = !metin;
+    d.classList.toggle('kotu', tehlikeli);
+    if (yazi.textContent !== metin) yazi.textContent = metin;
   }
 }

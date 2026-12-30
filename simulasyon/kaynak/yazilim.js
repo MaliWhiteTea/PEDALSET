@@ -1,6 +1,4 @@
 // Leonardo'daki pedal yazılımının WebAssembly hâli. Hesap C++ tarafındadır (src/cekirdek).
-export const KABLO_SAGLAM = 0, KABLO_ARIZALI = 2;
-
 export async function yazilimYukle(baytlar) {
   const { instance } = await WebAssembly.instantiate(baytlar);
   const c = instance.exports;

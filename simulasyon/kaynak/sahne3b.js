@@ -89,19 +89,15 @@ export class Sahne3B {
       }));
       m.castShadow = m.receiveShadow = true;
       m.userData.pedal = p.ped in pedal ? p.ped : null;
-      if (p.k === 'profil') this.profil = m;
       if (p.k === 'sensor_kapak') (this.kapaklar[p.ped] = m.material).userData.renk = p.renk;
       if (p.k === 'kablo') this.kablolar[p.ped] = m.material;
       if (p.k === 'kulak_sag' || p.k === 'sensor_kapak' || p.k === 'kart') this.ortenler.push(m.material);
       (this.gruplar[p.ped]?.[p.grup] ?? ortak).add(m);
     }
 
-    // Model yere profillerin üstünde basar
-    this.kok.updateMatrixWorld(true);
-    const alt = new T.Box3().setFromObject(this.profil).min.y;
     const zemin = new T.Mesh(new T.CircleGeometry(2500, 64), new T.MeshStandardMaterial({ color: 0x28313c, roughness: 0.95, envMapIntensity: 0.4 }));
     zemin.rotation.x = -Math.PI / 2;
-    zemin.position.y = alt - 0.5;
+    zemin.position.y = sabit.ZEMIN;
     zemin.receiveShadow = true;
     this.sahne.add(zemin);
   }

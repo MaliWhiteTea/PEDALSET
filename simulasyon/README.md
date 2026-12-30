@@ -18,7 +18,7 @@ Pedal hesabı **Leonardo'daki C++ kodunun aynısıdır** (`../src/cekirdek`), We
 | `kaynak/varsayimlar.js` | **Ölçülmemiş bütün değerler** |
 | `kaynak/sahne3b.js`, `kinematik.js` | 3D görünüm ve hareket |
 | `kaynak/panel.js`, `grafik.js`, `araba.js` | Sağ panel, grafik, örnek araba |
-| `model/parcalar.json` | `fren-kavrami` dalındaki `KAVRAM_PEDAL_SETI/pedal_seti.py` çıktısının kopyası. Model değişince yeniden kopyalanmalı |
+| `model/parcalar.json` | `KAVRAM_ALTTAN_KUTU/pedal_seti.py` çıktısının kopyası. Model değişince yeniden kopyalanmalı |
 
 Kod ya da ayar değişince sayfayı yenilemek için (Node.js, clang ve Rust gerekir):
 

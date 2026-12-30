@@ -35,11 +35,11 @@ const xboxKolu = new XboxKolu(ayak, SIRA, {
   kameraDondur: (yatay, dikey) => sahne.dondur(yatay, dikey),
 });
 
-const etiketler = Object.fromEntries(SIRA.map(([ad, baslik]) => {
+const etiketler = Object.fromEntries(SIRA.map(([ad, baslik, tus]) => {
   const e = document.createElement('div');
   e.className = 'etiket';
   e.style.setProperty('--renk', RENKLER[ad]);
-  e.textContent = baslik;
+  e.innerHTML = `${baslik}<kbd>${tus}</kbd>`;
   document.querySelector('#sahne').append(e);
   return [ad, e];
 }));
