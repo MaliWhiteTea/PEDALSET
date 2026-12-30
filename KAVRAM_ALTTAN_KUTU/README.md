@@ -37,6 +37,8 @@ Değerler vida, somun ve temas kenarlarından 1,5 mm uzakta okunmuştur. Tam ken
 
 ## Dosyalar
 
+- `baski_sayfa.html`: baskı sayfasının kalıbı. Parça değişince `baski_paketi.py` sonrası `kucuk_resim.cjs` ile resimler yenilenir.
+- `tabla/`: baskı tablası sayfası, `../BASKI_TABLASI` modülünden kopyalanır, elle değiştirme.
 - `baski_inceleme.html`: baskı sayfasındaki "3D incele" penceresi; `baski_paketi.py` bunu `baski/index.html` içine koyar. STL'yi ağdan okuduğu için dosyaya çift tıklayınca değil, yayımlanan sayfada çalışır.
 
 ```bash

@@ -1,63 +1,27 @@
+<style>
+#inc{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#e9eef3;color:#1d232b}#itv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#inc header{position:absolute;left:14px;top:12px;right:120px;pointer-events:none}#inc header b{display:block;font-size:18px}#inc header span{font-size:13px;color:#46515d}#ikap{position:absolute;right:12px;top:12px}#idur{position:absolute;left:0;right:0;top:45%;text-align:center;pointer-events:none;padding:0 20px}
+#inc footer{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#ffffffd9}#inc footer small{width:100%;text-align:center;color:#46515d}
+#inc button{font:inherit;font-size:14px;padding:7px 11px;border:1px solid #b9c2cc;border-radius:6px;background:#fff;color:#1d232b;cursor:pointer}#inc button[aria-pressed=true]{background:#1d232b;color:#fff}.dokun{display:none}@media(pointer:coarse){.dokun{display:inline}.fare{display:none}}
+</style>
 <dialog id="inc" aria-labelledby="iad"><canvas id="itv"></canvas>
 <header><b id="iad"></b><span id="ibil"></span></header><button id="ikap" aria-label="Kapat">Kapat ✕</button><p id="idur" role="status"></p>
 <footer><button id="ionc">‹ Önceki</button><button id="ison">Sonraki ›</button><button data-g="-35,28">Genel</button><button data-g="-90,89.9">Üst</button><button data-g="-90,-89.9">Alt</button><button data-g="-90,0">Yan</button><button id="iken" aria-pressed="true">Kenar çizgileri</button><button id="itab" aria-pressed="true">Tabla</button><small><span class="fare">Sürükle: döndür. Tekerlek: yakınlaş. Sağ tuş: kaydır.</span><span class="dokun">Tek parmak: döndür. İki parmak: yakınlaş ve kaydır.</span> Izgara karesi 10 mm.</small></footer></dialog>
+<script src="../tabla/gorucu.js"></script>
 <script>
-(()=>{const $=i=>document.getElementById(i),LISTE=/*LISTE*/,dl=$('inc'),cv=$('itv');
-let gl,PR,parca=null,no=-1,sira=0,icten=false,bekle=0;const kenar={v:true},tabla={v:true},V={az:-35,el:28,r:200,h:[0,0,0]};
-const cik=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],vek=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nok=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],bir=a=>{const l=Math.hypot(...a)||1;return a.map(q=>q/l)};
-function kur(){gl=cv.getContext('webgl',{antialias:true});if(!gl)return false;
- const p=gl.createProgram();for(const [t,k] of [[gl.VERTEX_SHADER,'attribute vec3 p,n;uniform mat4 m;varying vec3 N;void main(){N=n;gl_Position=m*vec4(p,1.);}'],
- [gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 N;uniform vec3 c,g,s;uniform float d;void main(){if(d>.5){gl_FragColor=vec4(c,1.);return;}vec3 n=normalize(N);float i=.36+.12*n.z+.52*max(dot(n,g),0.)+.1*max(dot(n,s),0.);gl_FragColor=vec4(c*i,1.);}']]){const q=gl.createShader(t);gl.shaderSource(q,k);gl.compileShader(q);gl.attachShader(p,q)}
- gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'n');gl.linkProgram(p);gl.useProgram(p);PR={};for(const a of 'mcgsd')PR[a]=gl.getUniformLocation(p,a);
- gl.enable(gl.DEPTH_TEST);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.enableVertexAttribArray(0);
- const z=[];for(let i=-110;i<=110;i+=10)z.push(i,-110,0,i,110,0,-110,i,0,110,i,0);kur.tab=tampon(new Float32Array(z));return true}
-const tampon=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return{b,n:a.length/3}};
-function coz(buf){const d=new DataView(buf),n=d.getUint32(80,true);if(buf.byteLength!==84+50*n)throw Error('STL');
- const P=new Float32Array(9*n),N=new Float32Array(9*n),F=[],A=[],K=new Map,id=new Int32Array(3*n),kom=[],mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
- for(let i=0;i<n;i++){const k=[];for(let j=0;j<3;j++){const v=[0,1,2].map(a=>d.getFloat32(96+50*i+12*j+4*a,true));k.push(v);P.set(v,9*i+3*j);
-   for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],v[a]);mx[a]=Math.max(mx[a],v[a])}
-   const s=v.map(q=>Math.round(q*1e3)).join();let t=K.get(s);if(t===undefined){t=K.size;K.set(s,t);kom.push([])}id[3*i+j]=t;kom[t].push(i)}
-  const c=vek(cik(k[1],k[0]),cik(k[2],k[0]));A.push(c);F.push(bir(c))}
- const KE=new Map,C=[];
- for(let i=0;i<n;i++)for(let j=0;j<3;j++){const t=[0,0,0];for(const q of kom[id[3*i+j]])if(nok(F[q],F[i])>.88)for(let a=0;a<3;a++)t[a]+=A[q][a];N.set(bir(t),9*i+3*j);
-  const a=id[3*i+j],b=id[3*i+(j+1)%3],s=a<b?a+'_'+b:b+'_'+a,o=KE.get(s);
-  if(o===undefined)KE.set(s,i);else if(nok(F[o],F[i])<.88)for(const w of [j,(j+1)%3])C.push(P[9*i+3*w],P[9*i+3*w+1],P[9*i+3*w+2])}
- return{P,N,C:new Float32Array(C),mn,mx}}
-function goz(){const a=V.az*Math.PI/180,e=V.el*Math.PI/180,y=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)],s=[-Math.sin(a),Math.cos(a),0];return{y,s,u:vek(y,s)}}
-function ciz(){if(!bekle)bekle=requestAnimationFrame(()=>{bekle=0;if(!parca||!dl.open)return;
- const o=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*o)||cv.height!==Math.round(h*o)){cv.width=Math.round(w*o);cv.height=Math.round(h*o)}
- gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.914,.933,.953,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- const {y,s,u}=goz(),E=V.h.map((q,i)=>q+y[i]*V.r),f=1/Math.tan(Math.PI/12),x=f*h/w,n=Math.max(V.r*.1,V.r-400),k=V.r+400,A=(k+n)/(n-k),B=2*k*n/(n-k),ds=-nok(s,E),du=-nok(u,E),dy=-nok(y,E),M=[];
- for(let i=0;i<3;i++)M.push(s[i]*x,u[i]*f,y[i]*A,-y[i]);M.push(ds*x,du*f,dy*A+B,-dy);
- gl.uniformMatrix4fv(PR.m,false,M);gl.uniform3fv(PR.g,bir([0,1,2].map(i=>y[i]+.5*u[i]-.5*s[i])));gl.uniform3fv(PR.s,bir([0,1,2].map(i=>.5*y[i]+.4*u[i]+s[i])));
- const bag=(b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b.b);gl.vertexAttribPointer(i,3,gl.FLOAT,false,0,0)};
- gl.enableVertexAttribArray(1);bag(parca.p,0);bag(parca.n,1);gl.uniform1f(PR.d,0);gl.uniform3f(PR.c,.28,.58,.9);gl.drawArrays(gl.TRIANGLES,0,parca.p.n);
- gl.disableVertexAttribArray(1);gl.uniform1f(PR.d,1);
- if(kenar.v&&parca.c.n){bag(parca.c,0);gl.uniform3f(PR.c,.07,.16,.27);gl.drawArrays(gl.LINES,0,parca.c.n)}
- if(tabla.v){bag(kur.tab,0);gl.uniform3f(PR.c,.72,.77,.82);gl.drawArrays(gl.LINES,0,kur.tab.n)}})}
-function sigdir(){const {mn,mx}=parca,b=Math.hypot(...cik(mx,mn))/2,w=cv.clientWidth,h=cv.clientHeight;V.h=mn.map((q,i)=>(q+mx[i])/2);V.r=b/Math.sin(Math.PI/12)*1.12/Math.min(1,w/h);ciz()}
-async function ac(i){no=i;const r=LISTE[i],t=++sira;$('iad').textContent=r.ad;$('ibil').textContent=r.bilgi;$('idur').textContent='Yükleniyor';
- if(!dl.open)dl.showModal();if(!gl&&!kur()){$('idur').textContent='Bu tarayıcı 3D çizimi açamadı (WebGL kapalı).';return}
- if(parca){for(const a of 'pnc')gl.deleteBuffer(parca[a].b);parca=null;gl.clearColor(.914,.933,.953,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
- try{const y=await fetch(r.dosya);if(!y.ok)throw Error(y.status);const q=coz(await y.arrayBuffer());if(t!==sira)return;
-  parca={p:tampon(q.P),n:tampon(q.N),c:tampon(q.C),mn:q.mn,mx:q.mx};V.az=-35;V.el=28;$('idur').textContent='';sigdir()}
+(()=>{const $=i=>document.getElementById(i),LISTE=/*LISTE*/,dl=$('inc');let g=null,geo=null,no=-1,sira=0,icten=false;const bak=(az,el)=>{g.V.az=az;g.V.el=el;g.sigdir(geo.mn,geo.mx)};
+async function ac(i){no=i;const r=LISTE[i],t=++sira;$('iad').textContent=r.ad;$('ibil').textContent=r.bilgi;$('idur').textContent='Yükleniyor';if(!dl.open)dl.showModal();
+ if(!g)try{g=new Gorucu($('itv'))}catch(e){$('idur').textContent='Bu tarayıcı 3D çizimi açamadı (WebGL kapalı).';return}
+ g.nesneler=[];g.ciz();try{const q=await g.yukle(r.dosya);if(t!==sira)return;geo=q;g.nesneler=[{geo,renk:r.renk.map(c=>.1+.95*c)}];$('idur').textContent='';bak(-35,28)}
  catch(e){if(t===sira)$('idur').textContent=location.protocol==='file:'?'Canlı inceleme yalnız internetteki sayfada çalışır.':'Parça yüklenemedi. Bağlantını kontrol edip yeniden dene.'}}
-function bak(){const m=location.hash.match(/^#incele=(.+)$/),i=m?LISTE.findIndex(r=>[r.ped+'/'+r.dosya,r.dosya].includes(m[1]+'.stl')):-1;if(i>=0)ac(i);else{sira++;if(dl.open)dl.close()}}
+function yol(){const m=location.hash.match(/^#incele=(.+)$/),i=m?LISTE.findIndex(r=>[r.ped+'/'+r.dosya,r.dosya].includes(m[1]+'.stl')):-1;if(i>=0)ac(i);else{sira++;if(dl.open)dl.close()}}
 const git=k=>{const p=LISTE[no].ped,b=LISTE.findIndex(r=>r.ped===p),n=LISTE.filter(r=>r.ped===p).length,i=b+(no-b+k+n)%n;history.replaceState(null,'','#incele='+p+'/'+LISTE[i].dosya.slice(0,-4));ac(i)};   // aynı bölümde kalır
-const kapat=()=>{if(icten){icten=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);bak()}};
-document.querySelectorAll('a.inc').forEach(a=>a.addEventListener('click',()=>{icten=true}));
-addEventListener('hashchange',bak);addEventListener('resize',ciz);dl.addEventListener('cancel',e=>{e.preventDefault();kapat()});
+const kapat=()=>{if(icten){icten=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);yol()}};
+document.querySelectorAll('a.inc,a.res').forEach(a=>a.addEventListener('click',()=>{icten=true}));
+addEventListener('hashchange',yol);dl.addEventListener('cancel',e=>{e.preventDefault();kapat()});
 $('ikap').onclick=kapat;$('ionc').onclick=()=>git(-1);$('ison').onclick=()=>git(1);
-for(const [b,d] of [['iken',kenar],['itab',tabla]])$(b).onclick=()=>{d.v=!d.v;$(b).setAttribute('aria-pressed',d.v);ciz()};
-dl.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(!parca)return;[V.az,V.el]=b.dataset.g.split(',').map(Number);sigdir()});
+for(const [b,k] of [['iken','kenar'],['itab','izgara']])$(b).onclick=()=>{if(!g)return;g[k]=!g[k];$(b).setAttribute('aria-pressed',g[k]);g.ciz()};
+dl.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(g?.nesneler.length)bak(...b.dataset.g.split(',').map(Number))});
 dl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')git(-1);if(e.key==='ArrowRight')git(1)});
-const T=new Map;let ara=0,ort=null;const yak=k=>{V.r=Math.min(3000,Math.max(8,V.r*k))};
-const kay=(dx,dy)=>{const {s,u}=goz(),k=2*V.r*Math.tan(Math.PI/12)/cv.clientHeight;V.h=V.h.map((q,i)=>q-s[i]*dx*k+u[i]*dy*k)};
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);T.set(e.pointerId,[e.clientX,e.clientY]);ara=0};
-cv.onpointerup=cv.onpointercancel=e=>{T.delete(e.pointerId);ara=0};cv.oncontextmenu=e=>e.preventDefault();
-cv.onpointermove=e=>{const o=T.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];T.set(e.pointerId,[e.clientX,e.clientY]);
- if(T.size===2){const [a,b]=[...T.values()],m=Math.hypot(a[0]-b[0],a[1]-b[1]),q=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(ara){yak(ara/Math.max(m,1));kay(q[0]-ort[0],q[1]-ort[1])}ara=m;ort=q}
- else if(T.size===1){if(e.buttons&2||e.shiftKey)kay(dx,dy);else{V.az-=dx*.4;V.el=Math.min(89.9,Math.max(-89.9,V.el+dy*.4))}}ciz()};
-cv.addEventListener('wheel',e=>{e.preventDefault();yak(Math.exp(e.deltaY*.001));ciz()},{passive:false});
-bak()})();
+yol()})();
 </script>

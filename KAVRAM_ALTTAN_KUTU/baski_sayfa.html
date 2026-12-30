@@ -1,0 +1,40 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baskı parçaları</title>
+<style>
+:root{--yazi:#1d232b;--soluk:#55606c;--cizgi:#d5dce3;--mavi:#1d5fa8;--zemin:#e9eef3;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:var(--yazi);font:15px/1.45 system-ui,sans-serif}a{color:var(--mavi)}
+.ic{max-width:1160px;margin:0 auto;padding:0 20px}
+.bas{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;padding-top:28px}h1{font-size:28px;line-height:1.2;margin:0}
+.git{display:flex;align-items:baseline;gap:16px}.tb{padding:8px 14px;border-radius:6px;background:var(--mavi);color:#fff;text-decoration:none;font-weight:600}
+.giris{margin:8px 0 18px;color:var(--soluk);max-width:70ch}
+nav{position:sticky;top:0;z-index:2;background:#f5f7f9;border-bottom:1px solid var(--cizgi)}nav .ic{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:13px 14px 11px;color:var(--soluk);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}nav a span{font-weight:400;margin-left:5px}nav a:hover{color:var(--yazi)}nav a[aria-current]{color:var(--yazi);border-color:#d63649}
+section{padding:6px 0 40px}.js section:not(.acik){display:none}.js section h2{display:none}section>p{margin:14px 0 0}
+.grup{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:24px 0 12px}h3{font-size:19px;margin:0}.grup span{color:var(--soluk)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.kart{background:#fff;border:1px solid var(--cizgi);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.res{display:block;background:var(--zemin)}.res img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.yan{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.ad{display:flex;justify-content:space-between;gap:10px;align-items:baseline}h4{font-size:16px;line-height:1.3;margin:0}.adet{flex:none;font-weight:600}.kart small{color:var(--soluk);font-size:13px}
+.olc{margin:8px 0 0;padding:6px 9px;border-radius:6px;background:#fdf1d8;color:#6b4700;font-size:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 14px;font-size:14px}dt{color:var(--soluk)}dd{margin:0;text-align:right}
+.dug{margin-top:auto;display:flex;gap:8px}.dug a{flex:1;text-align:center;padding:8px 6px;border-radius:6px;border:1px solid var(--mavi);text-decoration:none;font-weight:600;font-size:14px}.dug .inc{background:var(--mavi);color:#fff}.dug a:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid #7fb2ec;outline-offset:2px}
+.not{border-top:1px solid var(--cizgi);padding:16px 0 36px;color:var(--soluk);font-size:14px}.not p{margin:0 0 6px;max-width:80ch}
+@media(max-width:560px){.ic{padding:0 14px}.bas{padding-top:20px}h1{font-size:24px}nav .ic{gap:0;padding:0 6px}nav a{padding:12px 9px 10px;font-size:14px}ul{grid-template-columns:1fr;gap:12px}
+.kart{flex-direction:row}.res{flex:0 0 36%;display:flex;align-items:center}.yan{min-width:0;padding:11px 12px 12px}dl{margin:8px 0 11px}}
+</style>
+<header class="ic"><div class="bas"><h1>Baskı parçaları</h1><span class="git"><a href="../">3D modele dön</a><a class="tb" href="../tabla/">Baskı tablasını aç</a></span></div>
+<p class="giris">Bütün parçalar 0,4 mm uç ve 0,2 mm katmanla, dosyadaki yönünde ve destek açmadan basılır. Birkaç parçayı birlikte görmek için baskı tablasını kullan.</p></header>
+<nav aria-label="Pedallar"><div class="ic"><!--SEKME--></div></nav>
+<main class="ic"><!--BOLUM--></main>
+<footer class="ic"><div class="not"><p>Birkaç pedalda ortak olan parça her birinin listesinde görünür. Dosya adının sonundaki sayı (örneğin x6) bütün sete gereken adettir.</p>
+<p>Süre ve ağırlık bir tanesi içindir, Creality Ender-3 V3 KE ayarıyla hesaplandı. Başka yazıcıda değişir.</p></div></footer>
+<script>
+document.documentElement.classList.add('js');
+(()=>{const sec=()=>{const m=location.hash.match(/^#(?:incele=)?(gaz|fren|debriyaj|kutu)(?:\/|$)/),k=m?m[1]:document.querySelector('section.acik')?.id.slice(2)||'gaz';
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('acik',s.id==='b-'+k));
+document.querySelectorAll('nav a').forEach(a=>{const b=a.hash==='#'+k;if(b)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);sec();const y=document.querySelector('nav').offsetTop;if(scrollY>y)scrollTo(0,document.querySelector('main').offsetTop-document.querySelector('nav').offsetHeight)}));
+addEventListener('hashchange',sec);sec()})();
+</script>
+<!--INCELEME--></html>

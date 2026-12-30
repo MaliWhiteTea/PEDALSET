@@ -43,8 +43,10 @@ def yatir(s, yon):
 
 if __name__ == "__main__":
     K = os.path.join(p.BURASI, "baski")
-    shutil.rmtree(K, ignore_errors=True)
-    os.makedirs(K)
+    os.makedirs(K, exist_ok=True)
+    for f in os.listdir(K):                      # resim/ kalır, onu kucuk_resim.cjs yeniler
+        if os.path.isfile(os.path.join(K, f)):
+            os.remove(os.path.join(K, f))
     L = []
     for ped in (*p.PEDAL, "kutu"):
         for q in (p.parcalar(ped) if ped != "kutu" else p.kutu_parcalari()):
@@ -63,7 +65,7 @@ if __name__ == "__main__":
                 es["ped"] |= {ped}
                 es["say"][ped] = es["say"].get(ped, 0) + len(ss)
             else:
-                L.append(dict(k=k, ad=q["ad"], ped={ped}, say={ped: len(ss)}, adet=len(ss), s=ss[0], boy=[round(c) for c in (b.X, b.Y, b.Z)], cm3=v / 1000))
+                L.append(dict(k=k, ad=q["ad"], renk=q["renk"], ped={ped}, say={ped: len(ss)}, adet=len(ss), s=ss[0], boy=[round(c) for c in (b.X, b.Y, b.Z)], cm3=v / 1000))
     for r in L:
         if r["k"].startswith("on_kulak"):          # sağ ve sol ayna eşi, aynı adla karışmasın
             r["ad"] += " (sağ)" if r["k"].endswith("sag") else " (sol)"
@@ -86,37 +88,44 @@ if __name__ == "__main__":
     sn = lambda t: sum(int(a) * dict(d=86400, h=3600, m=60, s=1)[b] for a, b in re.findall(r"(\d+)([dhms])", t))
     grup = {a: sorted((r for r in L if a in r["ped"]), key=lambda r: bool(r["olc"])) for a in PAD}
 
+    def sure(t):
+        dk = round(sn(t) / 60)
+        return f"{dk // 60} sa {dk % 60} dk" if dk >= 60 else f"{dk} dk"
+
     def ozet(a, S):
         g = sum(D.get(r["dosya"], {}).get("gram", 0) * r["say"][a] for r in S)
         t = sum(sn(D.get(r["dosya"], {}).get("sure", "")) * r["say"][a] for r in S)
-        return f'{sum(r["say"][a] for r in S)} parça, yaklaşık {g} g ve {t / 3600:.0f} saat'
+        return f'{sum(r["say"][a] for r in S)} parça, yaklaşık {g} g, {t / 3600:.0f} saat'
+
+    def kart(a, r):
+        """Bir parçanın kartı; ortak dosyada yalnız bu pedala gereken adet yazılır."""
+        d, n = D.get(r["dosya"]) or {}, r["dosya"][:-4]
+        satir = {"Malzeme": r["malzeme"], "Duvar": r["duvar"], "Doluluk": r["doluluk"], "Boy": "×".join(map(str, r["boy"])) + " mm", "Baskı": f'{sure(d["sure"])}, {d["gram"]} g' if d else "-"}
+        return (f'<li class="kart"><a class="res" href="#incele={a}/{n}" tabindex="-1" aria-hidden="true"><img src="resim/{n}.jpg" alt="" width="640" height="480" loading="lazy"></a><div class="yan">'
+                f'<div class="ad"><h4>{r["ad"]}</h4><span class="adet">{r["say"][a]} adet</span></div>' + (f'<small>Bütün sette {r["adet"]} adet</small>' if len(r["ped"]) > 1 else "")
+                + (f'<p class="olc">Önce ölç: {r["olc"]}</p>' if r["olc"] else "") + "<dl>" + "".join(f"<dt>{q}<dd>{w}" for q, w in satir.items())
+                + f'</dl><div class="dug"><a class="inc" href="#incele={a}/{n}" aria-label="{r["ad"]}, 3D incele">3D incele</a><a href="{r["dosya"]}" download aria-label="{r["ad"]}, STL indir">STL indir</a></div></div></li>')
 
     def bolum(a):
-        """Bir pedalın bütün parçaları; ortak dosyada yalnız bu pedala gereken adet yazılır."""
-        h = f'<h2 id="{a}">{PAD[a]}</h2><p>{NOT[a]}</p><div><table><tr><th>Parça<th>Adet<th>Malzeme<th>Duvar<th>Doluluk<th>Boy (mm)<th>Süre ve ağırlık (tanesi)<th>Önce ölç'
-        for ad, S in (("Şimdiden basılabilir", [r for r in grup[a] if not r["olc"]]), ("Önce ölç, sonra bas", [r for r in grup[a] if r["olc"]])):
-            h += f'<tr class="ara"><td colspan="8"><b>{ad}</b>: {ozet(a, S)}'
-            for r in S:
-                d = D.get(r["dosya"]) or {}
-                ortak = f'<br><small>bütün sette {r["adet"]}</small>' if len(r["ped"]) > 1 else ""
-                h += (f'<tr><td><a href="{r["dosya"]}" download>{r["ad"]}</a><br><a class="inc" href="#incele={a}/{r["dosya"][:-4]}" aria-label="{r["ad"]}, 3D incele">3D incele</a><td><b>{r["say"][a]}</b>{ortak}<td>{r["malzeme"]}<td>{r["duvar"]}'
-                      f'<td>{r["doluluk"]}<td>{"x".join(map(str, r["boy"]))}<td>{d.get("sure", "-")}, {d.get("gram", "-")} g<td>{r["olc"] or "gerekmez"}')
-        return h + "</table></div>"
+        h = f'<section id="b-{a}"><h2>{PAD[a]}</h2>' + (f"<p>{NOT[a]}</p>" if NOT[a] else "")
+        for ad, S in (("Şimdiden basılabilir", [r for r in grup[a] if not r["olc"]]), ("Ölçü bekliyor", [r for r in grup[a] if r["olc"]])):
+            h += f'<div class="grup"><h3>{ad}</h3><span>{ozet(a, S)}</span></div><ul>{"".join(kart(a, r) for r in S)}</ul>'
+        return h + "</section>"
     # Sayfa içinde canlı inceleme: STL yalnız düğmeye basılınca yüklenir
-    B = [dict(ped=a, dosya=r["dosya"], ad=r["ad"], bilgi=f'{PAD[a]} · {r["say"][a]} adet · {"x".join(map(str, r["boy"]))} mm · {r["malzeme"]}') for a in PAD for r in grup[a]]
+    B = [dict(ped=a, dosya=r["dosya"], ad=r["ad"], renk=[int(r["renk"][i:i + 2], 16) / 255 for i in (1, 3, 5)], bilgi=f'{PAD[a]} · {r["say"][a]} adet · {"x".join(map(str, r["boy"]))} mm · {r["malzeme"]}') for a in PAD for r in grup[a]]
     inceleme = open(os.path.join(p.BURASI, "baski_inceleme.html"), encoding="utf-8").read().replace("/*LISTE*/", json.dumps(B, ensure_ascii=False))
-    open(os.path.join(K, "index.html"), "w", encoding="utf-8").write(f"""<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baskı parçaları</title><style>body{{font:15px/1.5 system-ui,sans-serif;margin:24px auto;max-width:1100px;padding:0 16px;color:#1d232b}}div{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{text-align:left;padding:5px 8px;border-bottom:1px solid #dde3e9;vertical-align:top}}a{{color:#1d5fa8}}
-nav{{display:flex;flex-wrap:wrap;gap:8px}}nav a{{padding:8px 14px;border:1px solid #1d5fa8;border-radius:6px;text-decoration:none}}h2{{margin-top:36px}}.ara td{{background:#eef3f8;padding:8px}}small{{color:#46515d}}
-a.inc{{display:inline-block;margin:4px 0 2px;padding:5px 11px;border-radius:6px;background:#1d5fa8;color:#fff;text-decoration:none;white-space:nowrap}}
-#inc{{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#e9eef3;color:#1d232b}}#itv{{width:100%;height:100%;display:block;touch-action:none;cursor:grab}}
-#inc header{{position:absolute;left:14px;top:12px;right:120px;pointer-events:none}}#inc header b{{display:block;font-size:18px}}#inc header span{{font-size:13px;color:#46515d}}#ikap{{position:absolute;right:12px;top:12px}}#idur{{position:absolute;left:0;right:0;top:45%;text-align:center;pointer-events:none;padding:0 20px}}
-#inc footer{{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#ffffffd9}}#inc footer small{{width:100%;text-align:center;color:#46515d}}
-#inc button{{font:inherit;font-size:14px;padding:7px 11px;border:1px solid #b9c2cc;border-radius:6px;background:#fff;color:#1d232b;cursor:pointer}}#inc button[aria-pressed=true]{{background:#1d232b;color:#fff}}.dokun{{display:none}}@media(pointer:coarse){{.dokun{{display:inline}}.fare{{display:none}}}}</style>
-<h1>Baskı parçaları</h1><p><a href="../">3D modele dön</a></p>
-<p>Parçayı indirmeden görmek için yanındaki <b>3D incele</b> düğmesine bas. Dosyayı indirmek için adına bas.</p>
-<p>Her dosya baskı yönünde duruyor, çevirmeden ve destek açmadan basılır. Hepsi 22x22 cm tablaya sığar. Katman 0,2 mm, uç 0,4 mm. Süreler Creality Ender-3 V3 KE ayarıyla hesaplandı, senin yazıcında değişir.</p>
-<p>Bir parça birkaç pedalda aynıysa her birinin bölümünde de görünür. Kalın sayı yalnız o pedala gereken adettir, dosya adının sonundaki sayı ise bütün sete gerekendir. "Önce ölç" yazanlar daha ölçülmemiş bir parçaya bağlı, ölçü gelince dosya güncellenecek.</p>
-<nav>{"".join(f'<a href="#{a}">{PAD[a]}</a>' for a in PAD)}</nav>{"".join(map(bolum, PAD))}{inceleme}</html>""")
+    # Baskı tablası sayfası: ortak modül ../BASKI_TABLASI, verisi baski/tabla.json
+    json.dump(dict(tabla=220, gruplar=[dict(k=a, ad=PAD[a]) for a in PAD],
+                   parcalar=[dict(dosya=r["dosya"], ad=r["ad"], resim=f"resim/{r['dosya'][:-4]}.jpg", adet=r["say"], malzeme=r["malzeme"], boy=r["boy"], olc=r["olc"], gram=D.get(r["dosya"], {}).get("gram", 0),
+                                  dk=round(sn(D.get(r["dosya"], {}).get("sure", "")) / 60), renk=[round(int(r["renk"][i:i + 2], 16) / 255, 3) for i in (1, 3, 5)]) for r in sorted(L, key=lambda r: bool(r["olc"]))]),
+              open(os.path.join(K, "tabla.json"), "w"), ensure_ascii=False, indent=1)
+    MODUL, T = os.path.join(p.BURASI, "..", "BASKI_TABLASI"), os.path.join(p.BURASI, "tabla")
+    os.makedirs(T, exist_ok=True)
+    shutil.copy(os.path.join(MODUL, "gorucu.js"), T)
+    open(os.path.join(T, "index.html"), "w", encoding="utf-8").write(open(os.path.join(MODUL, "tabla.html"), encoding="utf-8").read().replace("/*LISTE*/", "../baski/tabla.json"))
+    sayfa = open(os.path.join(p.BURASI, "baski_sayfa.html"), encoding="utf-8").read()
+    for a, b in (("SEKME", "".join(f'<a href="#{a}">{PAD[a]}<span>{sum(r["say"][a] for r in grup[a])}</span></a>' for a in PAD)), ("BOLUM", "".join(map(bolum, PAD))), ("INCELEME", inceleme)):
+        sayfa = sayfa.replace(f"<!--{a}-->", b)
+    open(os.path.join(K, "index.html"), "w", encoding="utf-8").write(sayfa)
     for r in L:
         print(f"{r['dosya']:34} {r['adet']} {r['boy']} {r['cm3']:.1f} cm3 {r['malzeme']} {r['doluluk']} | {r['olc'] or 'basılabilir'}")
