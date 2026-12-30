@@ -1,0 +1,27 @@
+<style>
+#inc{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#e9eef3;color:#1d232b}#itv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#inc header{position:absolute;left:14px;top:12px;right:120px;pointer-events:none}#inc header b{display:block;font-size:18px}#inc header span{font-size:13px;color:#46515d}#ikap{position:absolute;right:12px;top:12px}#idur{position:absolute;left:0;right:0;top:45%;text-align:center;pointer-events:none;padding:0 20px}
+#inc footer{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#ffffffd9}#inc footer small{width:100%;text-align:center;color:#46515d}
+#inc button{font:inherit;font-size:14px;padding:7px 11px;border:1px solid #b9c2cc;border-radius:6px;background:#fff;color:#1d232b;cursor:pointer}#inc button[aria-pressed=true]{background:#1d232b;color:#fff}.dokun{display:none}@media(pointer:coarse){.dokun{display:inline}.fare{display:none}}
+</style>
+<dialog id="inc" aria-labelledby="iad"><canvas id="itv"></canvas>
+<header><b id="iad"></b><span id="ibil"></span></header><button id="ikap" aria-label="Kapat">Kapat ✕</button><p id="idur" role="status"></p>
+<footer><button id="ionc">‹ Önceki</button><button id="ison">Sonraki ›</button><button data-g="-35,28">Genel</button><button data-g="-90,89.9">Üst</button><button data-g="-90,-89.9">Alt</button><button data-g="-90,0">Yan</button><button id="iken" aria-pressed="true">Kenar çizgileri</button><button id="itab" aria-pressed="true">Tabla</button><small><span class="fare">Sürükle: döndür. Tekerlek: yakınlaş. Sağ tuş: kaydır.</span><span class="dokun">Tek parmak: döndür. İki parmak: yakınlaş ve kaydır.</span> Izgara karesi 10 mm.</small></footer></dialog>
+<script src="../tabla/gorucu.js"></script>
+<script>
+(()=>{const $=i=>document.getElementById(i),LISTE=/*LISTE*/,dl=$('inc');let g=null,geo=null,no=-1,sira=0,icten=false;const bak=(az,el)=>{g.V.az=az;g.V.el=el;g.sigdir(geo.mn,geo.mx)};
+async function ac(i){no=i;const r=LISTE[i],t=++sira;$('iad').textContent=r.ad;$('ibil').textContent=r.bilgi;$('idur').textContent='Yükleniyor';if(!dl.open)dl.showModal();
+ if(!g)try{g=new Gorucu($('itv'))}catch(e){$('idur').textContent='Bu tarayıcı 3D çizimi açamadı (WebGL kapalı).';return}
+ g.nesneler=[];g.ciz();try{const q=await g.yukle(r.dosya);if(t!==sira)return;geo=q;g.nesneler=[{geo,renk:r.renk.map(c=>.1+.95*c)}];$('idur').textContent='';bak(-35,28)}
+ catch(e){if(t===sira)$('idur').textContent=location.protocol==='file:'?'Canlı inceleme yalnız internetteki sayfada çalışır.':'Parça yüklenemedi. Bağlantını kontrol edip yeniden dene.'}}
+function yol(){const m=location.hash.match(/^#incele=(.+)$/),i=m?LISTE.findIndex(r=>[r.ped+'/'+r.dosya,r.dosya].includes(m[1]+'.stl')):-1;if(i>=0)ac(i);else{sira++;if(dl.open)dl.close()}}
+const git=k=>{const p=LISTE[no].ped,b=LISTE.findIndex(r=>r.ped===p),n=LISTE.filter(r=>r.ped===p).length,i=b+(no-b+k+n)%n;history.replaceState(null,'','#incele='+p+'/'+LISTE[i].dosya.slice(0,-4));ac(i)};   // aynı bölümde kalır
+const kapat=()=>{if(icten){icten=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);yol()}};
+document.querySelectorAll('a.inc,a.res').forEach(a=>a.addEventListener('click',()=>{icten=true}));
+addEventListener('hashchange',yol);dl.addEventListener('cancel',e=>{e.preventDefault();kapat()});
+$('ikap').onclick=kapat;$('ionc').onclick=()=>git(-1);$('ison').onclick=()=>git(1);
+for(const [b,k] of [['iken','kenar'],['itab','izgara']])$(b).onclick=()=>{if(!g)return;g[k]=!g[k];$(b).setAttribute('aria-pressed',g[k]);g.ciz()};
+dl.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(g?.nesneler.length)bak(...b.dataset.g.split(',').map(Number))});
+dl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')git(-1);if(e.key==='ArrowRight')git(1)});
+yol()})();
+</script>
