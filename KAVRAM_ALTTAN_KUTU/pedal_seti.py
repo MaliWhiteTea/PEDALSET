@@ -27,6 +27,7 @@ KULAK_IC, KULAK_DIS, KAPAK_DIS = 17.0, 25.0, 30.6
 # Baskı payı: vida geçiş yarıçapları (basılan delik daralır) ve geçme boşluğu
 V5, V4, V3, GEC = 2.75, 2.25, 1.7, 0.1
 KULAK_DIL, KULAK_VIDA = (-68.5, -40.2), (-75.3, -34.5)     # kulağın tabana giren dili ve vidaları (y)
+KULAK_TOPUK = -20.5                # basınca yükün bindiği arka uç (y); uzun olması vidaları rahatlatır
 KABLO_Y = 16.5                     # kablonun tabana indiği yer, milin arkasında
 GAZ_VIDA = (33.5, 43.5)            # gaz yay kulağını kollara bağlayan M4 vidalar
 YAY_VIDA = (9.0, 32.0)             # frenin küçük arka yay ayağının vidaları
@@ -229,14 +230,16 @@ def parcalar(ped):
     # Taban
     fren = ped == "fren"
     t = Sketch() + RectangleRounded(80, 155, 6) + [Pos(0, s * 70.5) * RectangleRounded(81, 14, 6.9) for s in (-1, 1)]
-    t += Pos(0, -75.25) * RectangleRounded(56, 10.5, 2)          # ön kulak vidasının çevresinde et kalsın
+    t += Pos(0, -75.25) * RectangleRounded(86, 10.5, 2)          # ön kulak vidasının çevresinde et kalsın
     t = extrude(t, TABAN_K)
     # Yan kirişler: tam frende tabanın kulak ile destek arasında bükülmesini önler
     kz = 26 if fren else 18
-    yan = yan_levha(make_face(Polyline((-78, 0), (78, 0), (78, 14), (62, 14), (76 - kz, kz), (kz - 76, kz), (-62, 14), (-78, 14), close=True)), 34.8, 43)
+    yan = yan_levha(make_face(Polyline((-80.5, 0), (78, 0), (78, 14), (62, 14), (76 - kz, kz), (kz - 76, kz), (-62, 14), (-80.5, 14), close=True)), 34.8, 43)
     for q in (-1, 1):
-        yan += kutu(26.6, 36, min(q * 62, q * 78), max(q * 62, q * 78), 0, 14)
+        yan += kutu(26.6, 36, *((62, 78) if q > 0 else (-80.5, -62)), 0, 14)
     t += [yan, mirror(yan, Plane.YZ)]
+    if fren:                       # ön destek vidalarının çekişini iki kirişe dağıtan enine kiriş
+        t += yan_levha(make_face(Polyline((-20, 0), (-9.4, 0), (-9.4, 8.6), (-15.5, 16), (-20, 16), close=True)), -36, 36)
     for s in (-1, 1):
         for sx in (-1, 1):
             t -= silz(2.75, -1, 9, sx * 33.5, s * 70.5) + silz(5.2, TABAN_K, 30, sx * 33.5, s * 70.5)
@@ -245,7 +248,10 @@ def parcalar(ped):
             for q in KULAK_VIDA:
                 t -= silz(V4, -1, 9, sx * 21, q) + Pos(sx * 21, q, 1.2) * Cone(4.3, V4, 2.4)
             for q in ay_vida:
-                t -= silz(1.65, -1, 9, sx * 21, q)
+                if fren and q == 0:  # alttan gömme başlı, boydan boya geçen vida
+                    t -= silz(V4, -1, 9, sx * 21, q) + Pos(sx * 21, q, 1.2) * Cone(4.3, V4, 2.4)
+                else:
+                    t -= silz(1.65, -1, 9, sx * 21, q)
     for q in YAY_VIDA if fren else ():
         t -= silz(1.65, -1, 9, -21, q)
     # Kablo kanalı tabanın altında: sağ kulağın içinden gelir, ortadan arka kenara gider
@@ -265,7 +271,8 @@ def parcalar(ped):
     kq = (8.1 + km - V5) / 2 / km
     orta_ = tuple(a + (b - a) * kq for a, b in zip(MIL, day[1]))
     kyol = [(sy + 1, sz - 2), (sy + 1, sz - 11), orta_, (y0 + KABLO_Y, 9), (y0 + KABLO_Y, -1)]
-    ayak = Sketch() + (sar(dikd(-80.5, -29.5, TABAN_K, 23), daire(13, *MIL)) & dikd(-90, 0, TABAN_K, 90)) + dikd(*KULAK_DIL, .3, 9)
+    ayak = Sketch() + (sar(dikd(-80.5, -29.5, TABAN_K, 23), dikd(-80.5, KULAK_TOPUK, TABAN_K, 15), daire(13, *MIL)) & dikd(-90, 0, TABAN_K, 90)) + dikd(*KULAK_DIL, .3, 9)
+    ayak += sar(daire(7.5, *day[1]), dikd(-46, -31, 17, 22))      # basma dayamasının altında keskin iç köşe kalmasın
     for sx, k, ad in ((-1, "kulak_sol", "Sol kulak"), (1, "kulak_sag", "Sağ kulak (sensörlü)")):
         x0, x1 = (KULAK_IC, KULAK_DIS) if sx > 0 else (-KULAK_DIS, -KULAK_IC)
         dis = ust + ayak + trace(Polyline(*kyol[:4]), KANAL_G + 5) if sx > 0 else ust + ayak      # kanalın iki yanında dolgu kalsın
@@ -433,7 +440,7 @@ def parcalar(ped):
         f = c["s0"] + TPU_L - 8
         kule += make_face(Polyline(nokta(f, 9), nokta(f, -16.5), (ay0 + 2, TABAN_K + 1), (ay0 + 40, TABAN_K + 1), nokta(arka_s + 3, 9), close=True))
         ds += yan_levha(kule, -KOL_DIS, KOL_DIS)
-        ds += kutu(-26, 26, ay0, 4.2, 11, 17)                      # tam frende yukarı çekilen ön vidaların altı kalın
+        ds += kutu(-26, 26, ay0, 4.2, 11, 24)                      # tam frende yukarı çekilen ön vidaların altı kalın
         ds -= TP * (silz(14.2, -1, TPU_L + HUCRE_L) + kutu(-14.2, 14.2, -40, 0, -1, TPU_L + HUCRE_L))
         ekle("hucre", "Yük hücresi yeri (şimdilik dolgu)", "#b9e34b", "sabit", (0, -14, 46), TP * silz(12.5, TPU_L, TPU_L + HUCRE_L))
         ekle("tpu", "TPU baskı parça", "#ff9500", "tpu", (0, -30, 62), silz(TPU_R, 0, TPU_L))
@@ -451,7 +458,7 @@ def parcalar(ped):
         ds -= silx(V3, -20, 20, *q)
     for sx in (-1, 1):
         for q in ay_vida:
-            ds -= silz(V4, 5, 18, sx * 21, q)
+            ds -= silz(V4, 5, 25, sx * 21, q)
     if fren:
         for q in YAY_VIDA:
             ds -= silz(V4, 5, 14, -21, q)
@@ -468,7 +475,8 @@ def parcalar(ped):
     else:
         ekle("arka_destek", "Arka yay ayağı" + (" (3 delikli)" if len(D) > 1 else ""), YAY_RENK, "sabit", (0, 60, 0), ds)
     ekle("vida_destek", "Destek vidaları (M4)", "#9aa1a9", "sabit", (0, 60, 32),
-         [silz(1.65, 1, h, sx * 21, q) + silz(3.5, h, h + 3, sx * 21, q) for sx in (-1, 1) for q in ay_vida for h in [17 if fren and q == 0 else 12]])
+         [silz(2, .1, 30, sx * 21, q) + Pos(sx * 21, q, 1.25) * Cone(4, 2, 2.3) + Pos(sx * 21, q, 24) * extrude(RegularPolygon(3.5, 6, major_radius=False), 3.2)
+          if fren and q == 0 else silz(1.65, 1, 12, sx * 21, q) + silz(3.5, 12, 15, sx * 21, q) for sx in (-1, 1) for q in ay_vida])
     ekle("vida_profil", "Profil vidaları (M5) ve T somun", "#9aa1a9", "sabit", (0, 0, 40),
          [silz(2.5, -4.9, TABAN_K, a * 33.5, b * 70.5) + silz(4.5, TABAN_K, TABAN_K + 4, a * 33.5, b * 70.5)
           + kutu(a * 33.5 - 5, a * 33.5 + 5, b * 70.5 - 4.2, b * 70.5 + 4.2, -4.9, -2.1) for a in (-1, 1) for b in (-1, 1)])

@@ -15,22 +15,25 @@ Kart kutusunun pedalların altında, iki profilin arasında durduğu deneme sür
 ## Asıl modelden farkları
 
 1. **Yan kulakların bağlantısı.** Asıl modelde kulağın dibi tabandaki yuvadan geçmiyor, yani kulak yerine takılamıyor. Burada kulak üstten girer, alttan iki gömme M4x20 vida ve kulağın içindeki somunla sıkılır.
-2. **Taban.** Düz 8 mm taban 600 N frende yaklaşık 4 mm bükülüyordu. İki yanına kiriş eklendi (frende 26 mm, öbürlerinde 18 mm yüksek).
-3. **Fren desteği.** Yukarı çekilen ön vidaların altı 4 mm yerine 9 mm.
+2. **Taban.** Düz 8 mm taban 600 N frende yaklaşık 4 mm bükülüyordu. İki yanına kiriş (frende 26 mm, öbürlerinde 18 mm yüksek), frende kulaklarla destek arasına bir de enine kiriş eklendi.
+3. **Kulağın topuğu** 9 mm arkaya uzadı; basma dayamasının altındaki keskin iç köşe dolduruldu.
+4. **Fren desteği.** Yukarı çekilen iki ön vida artık alttan gömme M4x30, tabanı ve desteği boydan boya geçip üstte somunla sıkılıyor. Somunların altına pul konmalı.
 
 ## Dayanım kontrolü
 
-Doğrusal sonlu eleman hesabı, dolu PLA kabulü (E 3000 MPa, akma 45 MPa). Yükler kabuldür: frende 600 N, debriyajda 300 N. İlk kontroldür, sertifika değildir; darbe, yorulma ve katman ayrılması hesapta yok.
+Doğrusal sonlu eleman hesabı, dolu PLA kabulü (E 3000 MPa, akma 45 MPa). Yükler kabuldür: frende 600 N, debriyajda 300 N. Vidalar ayrı çelik parçadır; kulaklar ve destek tabana yalnız vidalardan ve basan uçlarından bağlıdır. Ağ 2,2 mm.
 
-| Parça | Yük | En yüksek gerilme | Pay |
-|---|---|---|---|
-| Kol (fren) | 600 N | 23 MPa | 2,0 |
-| Sağ kulak (fren) | 600 N, basma dayamasında | 27 MPa | 1,7 |
-| Fren tabanı ve desteği | 600 N, hepsi TPU'dan | 35 MPa, vida köşesinde nokta tepe 58 MPa | 1,3; vida köşesi hariç |
-| Debriyaj tabanı | 300 N | 38 MPa (kulak omzunun köşesi) | 1,2 |
-| Pedal yüzü (fren) | 600 N | 16 MPa, blok köşesinde nokta tepe 51 MPa | köşe hariç 2,8 |
+| Parça | En yüksek gerilme | Pay |
+|---|---|---|
+| Fren kolu | 23 MPa | 2,0 |
+| Yan kulaklar | 19 MPa | 2,3 |
+| Tabanlar | 17 MPa | 2,6 |
+| Fren desteği | 16 MPa | 2,8; katmanlara dik zorlanırsa (25 MPa kabulü) 1,5 |
+| Pedal yüzü | 16 MPa | 2,8 |
 
-Taban çekmeceye doğru en çok 0,4 mm esner, boşluk 2,5 mm'dir. Gaz tabanı ayrıca çözülmedi; debriyajınkiyle aynı şekildedir ve daha az yük alır.
+Değerler vida, somun ve temas kenarlarından 1,5 mm uzakta okunmuştur. Tam kenarda hesap sıfır yarıçaplı köşe yüzünden sınırsız büyür ve anlamlı değildir; 1 mm uzakta taban ve kulakta 30 MPa'ya kadar çıkar. Somun altındaki ezilme elle hesapla en çok 17 MPa.
+
+İlk kontroldür, sertifika değildir. Darbe, yorulma, sünme ve baskı hataları hesapta yok. Taban çekmeceye doğru en çok 0,4 mm esner, boşluk 2,5 mm'dir. Gaz tabanı ayrıca çözülmedi; debriyajınkiyle aynı şekildedir ve daha az yük alır.
 
 ## Dosyalar
 
