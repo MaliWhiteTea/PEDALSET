@@ -19,10 +19,10 @@ main{position:relative;min-width:0;min-height:0}#cv{position:absolute;inset:0;wi
 #ipucu{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--soluk);font-size:13px;pointer-events:none;padding:0 12px}#on{position:absolute;transform:translate(-50%,0);color:var(--soluk);font-size:13px;pointer-events:none}
 #hayalet{position:fixed;z-index:9;width:96px;height:72px;object-fit:cover;border-radius:8px;pointer-events:none;transform:translate(-50%,-50%);opacity:.85;box-shadow:0 4px 16px #1d232b44}
 :focus-visible{outline:3px solid #7fb2ec;outline-offset:1px}.dokun{display:none}@media(pointer:coarse){.dokun{display:inline}.fare{display:none}}
-@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:minmax(0,54fr) minmax(0,46fr)}aside{order:2;border-right:0;border-top:1px solid var(--cizgi)}.bas{padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.bas p{display:none}h1{font-size:17px;margin:0}.bas a{margin:0}#malz{margin:4px 0 0;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}#malz button{flex:none}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:minmax(0,54fr) minmax(0,46fr)}aside{order:2;border-right:0;border-top:1px solid var(--cizgi)}.bas{padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.bas p{display:none}h1{font-size:17px;margin:0}.bas a{margin:0 0 0 12px}#malz{margin:4px 0 0;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}#malz button{flex:none}
 .ust{left:8px;right:8px;top:8px;gap:6px}#durum{padding:6px 10px;max-width:none;width:100%}#durum span{font-size:13px}.alet button{padding:7px 10px;font-size:13px}#sec{bottom:8px;padding:6px}#sec b{font-size:13px}#ipucu{display:none}}
 </style>
-<aside><div class="bas"><h1>Baskı tablası</h1><a id="geri" href="./">Parça listesi</a><p><span class="fare">Parçayı tablaya sürükle ya da + düğmesine bas.</span><span class="dokun">+ düğmesine bas ya da resminden tutup sürükle.</span></p><div id="malz" role="group" aria-label="Malzemeye göre süz"></div></div><div id="liste"></div></aside>
+<aside><div class="bas"><h1>Baskı tablası</h1><span id="baglar"></span><p><span class="fare">Parçayı tablaya sürükle ya da + düğmesine bas.</span><span class="dokun">+ düğmesine bas ya da resminden tutup sürükle.</span></p><div id="malz" role="group" aria-label="Malzemeye göre süz"></div></div><div id="liste"></div></aside>
 <main><canvas id="cv" aria-label="Baskı tablası"></canvas><span id="on">Ön</span>
 <div class="ust"><div id="durum" role="status"><b>Yükleniyor</b></div><div class="alet"><button id="diz">Otomatik diz</button><button id="bos">Tablayı boşalt</button><button data-g="-90,89.9">Üstten</button><button data-g="-65,42">Genel</button></div></div>
 <div id="sec" hidden><b id="secad"></b><button class="alet-b" id="don">Döndür</button><button class="alet-b" id="sil">Kaldır</button></div>
@@ -32,7 +32,7 @@ main{position:relative;min-width:0;min-height:0}#cv{position:absolute;inset:0;wi
 <script>
 (async()=>{const $=i=>document.getElementById(i),LISTE='/*LISTE*/',KOK=LISTE.slice(0,LISTE.lastIndexOf('/')+1),durum=(h,b,...s)=>{const d=$('durum');d.dataset.h=h;d.replaceChildren(Object.assign(document.createElement('b'),{textContent:b}),...s.filter(Boolean).map(t=>Object.assign(document.createElement('span'),t.uy?{textContent:t.uy,className:'uy'}:{textContent:t})))};
 let D,g;try{const y=await fetch(LISTE);if(!y.ok)throw 0;D=await y.json()}catch(e){durum('k','Parça listesi açılamadı',location.protocol==='file:'?'Bu sayfa yalnız internette çalışır.':'Bağlantını kontrol edip sayfayı yenile.');return}
-const TAB=D.tabla,PARCA=new Map(D.parcalar.map(p=>[p.dosya,p])),Y=Yerlesim,yakin=1;$('geri').href=KOK;
+const TAB=D.tabla,PARCA=new Map(D.parcalar.map(p=>[p.dosya,p])),Y=Yerlesim,yakin=1;for(const b of D.baglar||[])$('baglar').append(Object.assign(document.createElement('a'),{href:b.yol,textContent:b.ad}));
 try{g=new Gorucu($('cv'),{tabla:TAB,V:{az:-65,el:42},tut})}catch(e){durum('k','Bu tarayıcı 3D çizimi açamadı','WebGL kapalı.');return}
 const N=g.nesneler;let sec=null,uyari='';const ANAHTAR='tabla:'+new URL(LISTE,location).pathname;
 const el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c);return e};

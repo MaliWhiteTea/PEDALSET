@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pedal seti, alttan çekmeceli deneme</title>
+<title>Pedal seti 3D model</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:15px/1.4 system-ui,sans-serif;color:#1d232b;background:#e9edf1}
 #etiketler{position:fixed;inset:0;overflow:hidden;pointer-events:none}#sahne{position:fixed;inset:0;overflow:hidden;touch-action:none}#sahne canvas{display:block}
@@ -19,7 +19,7 @@ button[aria-pressed=true]{background:#1d232b;color:#fff}
 @media(max-width:800px){#panel{left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:46vh;padding:10px 12px}.et{font-size:11px;padding:1px 5px}.graf{max-height:44px}#sekme button{padding:9px 2px}}
 </style></head><body>
 <div id="sahne"></div><svg id="cizgi"></svg><div id="etiketler"></div>
-<div id="panel"><h1>Pedal seti: alttan çekmeceli deneme</h1><p>Kart kutusu pedalların altında. <a href="baski/">Baskı parçaları</a>. <span class="fare">Sürükle: döndür, tekerlek: yakınlaş, sağ tuş: kaydır.</span><span class="dokun">Tek parmak: döndür, iki parmak: yakınlaş.</span></p>
+<div id="panel"><p><a href="https://maliwhitetea.github.io/PEDALSET/">Ana sayfa</a> · <a href="https://maliwhitetea.github.io/PEDALSET/alttan-kutu/baski/">Parça listesi</a> · <a href="https://maliwhitetea.github.io/PEDALSET/alttan-kutu/tabla/">Baskı tablası</a></p><h1>Pedal seti</h1><p>Kart kutusu pedalların altında, çekmece gibi açılıyor. <span class="fare">Sürükle: döndür, tekerlek: yakınlaş, sağ tuş: kaydır.</span><span class="dokun">Tek parmak: döndür, iki parmak: yakınlaş.</span></p>
 <div id="sekme"></div><div id="cekk"><label for="cek">Çekmece <small id="cekt" style="font-weight:400;color:#56616e"></small></label><input id="cek" type="range" min="0" max="100" value="0"><button id="cekac">Çekmeceyi aç</button><button id="pedgos" aria-pressed="false">Pedalları göster</button></div><div id="pedler"></div>
 <div id="ozel"></div>
 <p class="not" id="grafnot">Grafik: yatay pedal yolu, dikey basma kuvveti. <b>Temsilidir</b>; amortisör ve TPU sertliği daha ölçülmedi, her pedal kendi ölçeğinde.</p>

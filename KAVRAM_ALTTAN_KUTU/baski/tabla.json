@@ -1,5 +1,19 @@
 {
  "tabla": 220,
+ "baglar": [
+  {
+   "ad": "Ana sayfa",
+   "yol": "../../"
+  },
+  {
+   "ad": "Parça listesi",
+   "yol": "../baski/"
+  },
+  {
+   "ad": "3D model",
+   "yol": "../"
+  }
+ ],
  "gruplar": [
   {
    "k": "gaz",

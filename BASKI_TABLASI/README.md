@@ -12,6 +12,7 @@ STL parçalarını tarayıcıda tek tek ya da 22x22 cm tabla üzerinde birlikte 
 
 ```json
 {"tabla": 220,
+ "baglar": [{"ad": "Ana sayfa", "yol": "../"}],
  "gruplar": [{"k": "gaz", "ad": "Gaz"}],
  "parcalar": [{"dosya": "x.stl", "ad": "Ad", "resim": "resim/x.jpg", "adet": {"gaz": 2}, "malzeme": "PLA",
                "boy": [10, 10, 5], "gram": 3, "dk": 12, "olc": "", "renk": [0.2, 0.5, 0.8]}]}

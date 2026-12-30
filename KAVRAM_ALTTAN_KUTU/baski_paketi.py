@@ -115,7 +115,7 @@ if __name__ == "__main__":
     B = [dict(ped=a, dosya=r["dosya"], ad=r["ad"], renk=[int(r["renk"][i:i + 2], 16) / 255 for i in (1, 3, 5)], bilgi=f'{PAD[a]} · {r["say"][a]} adet · {"x".join(map(str, r["boy"]))} mm · {r["malzeme"]}') for a in PAD for r in grup[a]]
     inceleme = open(os.path.join(p.BURASI, "baski_inceleme.html"), encoding="utf-8").read().replace("/*LISTE*/", json.dumps(B, ensure_ascii=False))
     # Baskı tablası sayfası: ortak modül ../BASKI_TABLASI, verisi baski/tabla.json
-    json.dump(dict(tabla=220, gruplar=[dict(k=a, ad=PAD[a]) for a in PAD],
+    json.dump(dict(tabla=220, baglar=[dict(ad="Ana sayfa", yol="../../"), dict(ad="Parça listesi", yol="../baski/"), dict(ad="3D model", yol="../")], gruplar=[dict(k=a, ad=PAD[a]) for a in PAD],
                    parcalar=[dict(dosya=r["dosya"], ad=r["ad"], resim=f"resim/{r['dosya'][:-4]}.jpg", adet=r["say"], malzeme=r["malzeme"], boy=r["boy"], olc=r["olc"], gram=D.get(r["dosya"], {}).get("gram", 0),
                                   dk=round(sn(D.get(r["dosya"], {}).get("sure", "")) / 60), renk=[round(int(r["renk"][i:i + 2], 16) / 255, 3) for i in (1, 3, 5)]) for r in sorted(L, key=lambda r: bool(r["olc"]))]),
               open(os.path.join(K, "tabla.json"), "w"), ensure_ascii=False, indent=1)
