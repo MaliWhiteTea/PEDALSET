@@ -80,8 +80,27 @@ def denetle(s, yon):
     return np.ptp(v, axis=0), temas, sorted(cik, reverse=True), ince
 
 
+def tel_denetle(ped):
+    """Üçgen dizilmiş üç teli sağ kulaktan tabanın altındaki kanala, oradan çıkışa geçirir; değdiği hacmi (mm3) verir."""
+    from build123d import Align, Cylinder, Pos, Rot
+    d, yk, z = p.TEL_DIS, p.MIL[0] + p.KABLO_Y, p.KANAL_D - .05 - p.TEL_DIS / 2
+    al, v = (Align.CENTER, Align.CENTER, Align.MIN), 0
+    kati = [s for q in p.parcalar(ped) if q["k"] in ("taban", "kulak_sag") for s in p.liste(q["s"])]
+    for u, zt in ((-d / 2 - .02, z), (d / 2 + .02, z), (0, z - .867 * d)):
+        for tel in (Pos(-u, yk + u, zt) * Rot(0, 90, 0) * Cylinder(d / 2, 24.9 + u, align=al),
+                    Pos(-u, yk + u, zt) * Rot(-90, 0, 0) * Cylinder(d / 2, p.CIKIS[ped] - yk - u, align=al)):
+            for s in kati:
+                o = tel & s
+                v += sum(q.volume for q in o.solids()) if o else 0
+    return v
+
+
 if __name__ == "__main__":
     hata = False
+    for ped in p.PEDAL:
+        v = tel_denetle(ped)
+        hata |= v > .01
+        print(f"{ped:9}kablo yolu    3 x {p.TEL_DIS} mm tel, değme {v:.2f} mm3 {'SORUN' if v > .01 else 'uygun'}")
     P = [(ped, q) for ped in p.PEDAL for q in p.parcalar(ped)] + [("kutu", q) for q in p.kutu_parcalari()]
     for ped, q in P:
         if q["k"] not in YON or (q["k"].startswith("yatak") and ped == "fren"):

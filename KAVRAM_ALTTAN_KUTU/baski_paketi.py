@@ -17,7 +17,7 @@ from baski_denetimi import YON
 
 # Önce ölçülmesi gereken şey; burada olmayan parça şimdiden basılabilir
 OLC = dict(kulak_sag="mil yatağı (burç ya da 688ZZ) ve sensör", kulak_sol="mil yatağı (burç ya da 688ZZ)", yatak_sag="8 mm mil", yatak_sol="8 mm mil",
-           kol_sag="8 mm mil ve mıknatıs", kol_sol="8 mm mil", taban="sensör kablosunun kalınlığı", sensor_kapak="sensör kartı ve kablo",
+           kol_sag="8 mm mil ve mıknatıs", kol_sol="8 mm mil", sensor_kapak="sensör kartı",
            kanal="sensör kablosunun kalınlığı", kutu_govde="profilin yan yuvası ve kart boyu", kutu_kapak="kart boyu (çekmeceyle birlikte)",
            kutu_panel="Ethernet soketi", durdurucu="profilin yan yuvası")
 YUK = {"taban", "kulak_sag", "kulak_sol", "kol_sag", "kol_sol", "tpu_destek", "arka_destek", "itici", "aci_blok", "yuz", "on_kulak_sag", "on_kulak_sol", "yatak_sag", "yatak_sol"}

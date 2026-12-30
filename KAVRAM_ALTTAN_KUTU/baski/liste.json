@@ -18,7 +18,7 @@
    18
   ],
   "cm3": 123.989755186789,
-  "olc": "sensör kablosunun kalınlığı"
+  "olc": ""
  },
  {
   "dosya": "debriyaj_kulak_sol_x1.stl",
@@ -301,7 +301,7 @@
    6
   ],
   "cm3": 3.308471182265006,
-  "olc": "sensör kartı ve kablo"
+  "olc": "sensör kartı"
  },
  {
   "dosya": "fren_taban_x1.stl",
@@ -322,7 +322,7 @@
    26
   ],
   "cm3": 142.14541525149494,
-  "olc": "sensör kablosunun kalınlığı"
+  "olc": ""
  },
  {
   "dosya": "fren_kulak_sol_x1.stl",
@@ -574,7 +574,7 @@
    6
   ],
   "cm3": 3.3610053675232896,
-  "olc": "sensör kartı ve kablo"
+  "olc": "sensör kartı"
  },
  {
   "dosya": "gaz_taban_x1.stl",
@@ -595,7 +595,7 @@
    18
   ],
   "cm3": 124.12660296277932,
-  "olc": "sensör kablosunun kalınlığı"
+  "olc": ""
  },
  {
   "dosya": "gaz_kulak_sol_x1.stl",
@@ -805,7 +805,7 @@
    6
   ],
   "cm3": 3.302496136259216,
-  "olc": "sensör kartı ve kablo"
+  "olc": "sensör kartı"
  },
  {
   "dosya": "kutu_kutu_govde_x1.stl",

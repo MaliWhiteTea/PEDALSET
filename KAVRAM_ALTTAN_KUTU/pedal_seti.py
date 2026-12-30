@@ -48,8 +48,8 @@ KART_SUTUN, KART_SATIR = 24, 18             # delik sayısı (2,54 aralık)
 # Çıkış soketi (Motorobit KOM.KNN.13.000044): gövde ölçüsü üreticinin çizimi, YERİ HESAP; gerçek parça ölçülmedi
 RJ_G, RJ_Y, RJ_D = 16.26, 13.1, 15.75
 RJ_X, RJ_TASMA, RJ_UST = -3.81, .8, 17.0    # kart ortasına göre x, kart kenarından taşma, kart üstünden tepe yüksekliği
-# Kablo kanalı (kablonun kalınlığı ölçülmedi)
-KANAL_G, KANAL_D = 6.0, 5.0
+# Kablo kanalı: sensör başına üç ayrı 24 AWG tel, dış çapı en çok TEL_DIS (ince izoleli, örneğin UL1007)
+KANAL_G, KANAL_D, TEL_DIS = 6.0, 5.0, 1.9
 
 # --- AMORTİSÖR (Mali'nin 87 mm'lik RC amortisörü, 4 adet) ------------------
 # Kumpasla ölçülen: açık 96,8 ve basılı 74,0 (dıştan dışa), yay dış çapı 16,6,
