@@ -81,26 +81,28 @@ def denetle(s, yon):
 
 
 def tel_denetle(ped):
-    """Üçgen dizilmiş üç teli sağ kulaktan tabanın altındaki kanala, oradan çıkışa geçirir; değdiği hacmi (mm3) verir."""
-    from build123d import Align, Cylinder, Pos, Rot
-    d, yk, z = p.TEL_DIS, p.MIL[0] + p.KABLO_Y, p.KANAL_D - .05 - p.TEL_DIS / 2
-    al, v = (Align.CENTER, Align.CENTER, Align.MIN), 0
-    kati = [s for q in p.parcalar(ped) if q["k"] in ("taban", "kulak_sag") for s in p.liste(q["s"])]
-    for u, zt in ((-d / 2 - .02, z), (d / 2 + .02, z), (0, z - .867 * d)):
-        for tel in (Pos(-u, yk + u, zt) * Rot(0, 90, 0) * Cylinder(d / 2, 24.9 + u, align=al),
-                    Pos(-u, yk + u, zt) * Rot(-90, 0, 0) * Cylinder(d / 2, p.CIKIS[ped] - yk - u, align=al)):
-            for s in kati:
-                o = tel & s
-                v += sum(q.volume for q in o.solids()) if o else 0
-    return v
+    """Sarılı üç teli (paylı) sensörden taban çıkışına geçirir: değdiği parçalar ve tırnakların yanındaki en dar giriş (mm)."""
+    r, p.DEMET_R = p.DEMET_R, p.DEMET_R + p.DEMET_PAY
+    P = [(q, p.liste(q["s"])) for q in p.parcalar(ped) if q["grup"] == "sabit"]
+    p.DEMET_R = r
+    kotu = [q for q in p.cakisma(P, True)[1] if "kablo" in q[:2] and q[0] != q[1]]
+    t = next(s[0] for q, s in P if q["k"] == "taban")
+    ag = 9.0
+    for y in range(-41, 60):                 # kanalın ağzında (z 0,6) duvardan duvara boşluk
+        k = t & p.kutu(-3, 3, y, y + .1, .55, .65)
+        for s in (k.solids() if k else ()):
+            b = s.bounding_box()
+            ag = min(ag, max(b.min.X + 3, 3 - b.max.X))
+    return kotu, ag
 
 
 if __name__ == "__main__":
     hata = False
     for ped in p.PEDAL:
-        v = tel_denetle(ped)
-        hata |= v > .01
-        print(f"{ped:9}kablo yolu    3 x {p.TEL_DIS} mm tel, değme {v:.2f} mm3 {'SORUN' if v > .01 else 'uygun'}")
+        kotu, ag = tel_denetle(ped)
+        v = bool(kotu) or ag < 2 * p.DEMET_R + .3
+        hata |= v
+        print(f"{ped:9}kablo yolu    sarılı 3 tel {2 * p.DEMET_R:.1f} mm (denenen {2 * (p.DEMET_R + p.DEMET_PAY):.1f}), tırnak yanı {ag:.1f} mm, {'SORUN ' + str(kotu) if v else 'uygun'}")
     P = [(ped, q) for ped in p.PEDAL for q in p.parcalar(ped)] + [("kutu", q) for q in p.kutu_parcalari()]
     for ped, q in P:
         if q["k"] not in YON or (q["k"].startswith("yatak") and ped == "fren"):

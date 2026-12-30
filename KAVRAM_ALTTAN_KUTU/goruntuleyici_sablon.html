@@ -66,13 +66,13 @@ let ayir=+(H.get('ayir')||0), cek=+(H.get('cek')||0), pg=H.get('ped')==='1';
 const cekT=()=>Math.max(0,cek-10)/90*K.CEK_YOL, manA=()=>Math.min(1,cek/10)*70*Math.PI/180;
 function kabloYolu(ad,t){const h=K.HALKA[ad],x=PED[ad].x,y0=K.CIKIS[ad],Z=K.ZKABLO,xa=h.xa+t/2,xm=h.xm+t,yol=[[x,y0,-.5]];
   if(ad!=='gaz')yol.push([x,h.yf,Z],[h.xf,h.yf,Z]);else yol.push([x-3,y0,Z]);
-  for(let i=0;i<9;i++){const a=Math.PI*i/8;yol.push([xa+h.yon*h.R*Math.sin(a),(h.yf+h.ym)/2+h.R*Math.cos(a),Z-7.3*i/8])}
-  const sy={gaz:-16.51,fren:3.81,debriyaj:24.13}[ad],zt=Z-7.3;yol.push([xm,h.ym,zt]);
+  for(let i=0;i<9;i++){const a=Math.PI*i/8;yol.push([xa+h.yon*h.R*Math.sin(a),(h.yf+h.ym)/2+h.R*Math.cos(a),Z-K.KABLO_IN*i/8])}
+  const sy={gaz:-16.51,fren:3.81,debriyaj:24.13}[ad],zt=Z-K.KABLO_IN;yol.push([xm,h.ym,zt]);
   if(ad!=='gaz'){const [ya,xg]=ad==='debriyaj'?[16,xm-1.5]:[12,xm-5];yol.push([xg,h.ym,zt],[xg,ya,zt],[93+t,ya,zt])}
-  yol.push([97.8+t,sy,zt+7],[107.9+t,sy,-7],[107.9+t,sy,-11.6]);
+  yol.push([97.8+t,sy,-17.3],[107.9+t,sy,-7],[107.9+t,sy,-11.6]);
   return yol.filter((q,i)=>!i||Math.hypot(...q.map((v,j)=>v-yol[i-1][j]))>.05)}
 const KAB={};for(const a of ADLAR){KAB[a]=new Mesh(new BufferGeometry(),new MeshStandardMaterial({color:'#ff9f1a',roughness:.6,side:DoubleSide}));KU.add(KAB[a])}
-function kabloCiz(a){const y=kabloYolu(a,cekT()),v=[],f=[],N=8,r=1.2,B=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],bir=p=>{const l=Math.hypot(...p)||1;return p.map(c=>c/l)};
+function kabloCiz(a){const y=kabloYolu(a,cekT()),v=[],f=[],N=8,r=K.DEMET_R,B=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],bir=p=>{const l=Math.hypot(...p)||1;return p.map(c=>c/l)};
   for(let i=1;i<y.length;i++){const p=y[i-1],q=y[i],d=bir(q.map((c,j)=>c-p[j])),e=bir(B(d,Math.abs(d[2])<.9?[0,0,1]:[1,0,0])),g=B(d,e),b=v.length/3;
     for(const [o,s] of [[p,-.4],[q,.4]])for(let k=0;k<N;k++){const w=2*Math.PI*k/N;for(let j=0;j<3;j++)v.push(o[j]+d[j]*s+r*(Math.cos(w)*e[j]+Math.sin(w)*g[j]))}
     for(let k=0;k<N;k++){const n=(k+1)%N;f.push(b+k,b+n,b+N+k,b+n,b+N+n,b+N+k)}}

@@ -19,6 +19,11 @@ Kart kutusunun pedalların altında, iki profilin arasında durduğu deneme sür
 3. **Kulağın topuğu** 9 mm arkaya uzadı; basma dayamasının altındaki keskin iç köşe dolduruldu.
 4. **Fren desteği.** Yukarı çekilen iki ön vida artık alttan gömme M4x30, tabanı ve desteği boydan boya geçip üstte somunla sıkılıyor. Somunların altına pul konmalı.
 
+## Kablo ve vida notları
+
+- Her sensörün üç teli birbirine sarılı geçebilir: tel 1,3 mm, demet 2,8 mm. Bütün yol 3,2 mm'lik demetle denetlendi.
+- Gaz yay kulağının ve fren iticisinin vidaları M4x30 bombe başlı (ISO 7380). Silindir başlı M4 yuvaya sığmaz, yan kulağa değer. Somun sol koldaki altıgen yuvaya girer.
+
 ## Dayanım kontrolü
 
 Doğrusal sonlu eleman hesabı, dolu PLA kabulü (E 3000 MPa, akma 45 MPa). Yükler kabuldür: frende 600 N, debriyajda 300 N. Vidalar ayrı çelik parçadır; kulaklar ve destek tabana yalnız vidalardan ve basan uçlarından bağlıdır. Ağ 2,2 mm.
