@@ -42,8 +42,8 @@ async function ac(i){no=i;const r=LISTE[i],t=++sira;$('iad').textContent=r.ad;$(
  try{const y=await fetch(r.dosya);if(!y.ok)throw Error(y.status);const q=coz(await y.arrayBuffer());if(t!==sira)return;
   parca={p:tampon(q.P),n:tampon(q.N),c:tampon(q.C),mn:q.mn,mx:q.mx};V.az=-35;V.el=28;$('idur').textContent='';sigdir()}
  catch(e){if(t===sira)$('idur').textContent=location.protocol==='file:'?'Canlı inceleme yalnız internetteki sayfada çalışır.':'Parça yüklenemedi. Bağlantını kontrol edip yeniden dene.'}}
-function bak(){const m=location.hash.match(/^#incele=(.+)$/),i=m?LISTE.findIndex(r=>r.dosya===m[1]+'.stl'):-1;if(i>=0)ac(i);else{sira++;if(dl.open)dl.close()}}
-const git=k=>{const i=(no+k+LISTE.length)%LISTE.length;history.replaceState(null,'','#incele='+LISTE[i].dosya.slice(0,-4));ac(i)};
+function bak(){const m=location.hash.match(/^#incele=(.+)$/),i=m?LISTE.findIndex(r=>[r.ped+'/'+r.dosya,r.dosya].includes(m[1]+'.stl')):-1;if(i>=0)ac(i);else{sira++;if(dl.open)dl.close()}}
+const git=k=>{const p=LISTE[no].ped,b=LISTE.findIndex(r=>r.ped===p),n=LISTE.filter(r=>r.ped===p).length,i=b+(no-b+k+n)%n;history.replaceState(null,'','#incele='+p+'/'+LISTE[i].dosya.slice(0,-4));ac(i)};   // aynı bölümde kalır
 const kapat=()=>{if(icten){icten=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);bak()}};
 document.querySelectorAll('a.inc').forEach(a=>a.addEventListener('click',()=>{icten=true}));
 addEventListener('hashchange',bak);addEventListener('resize',ciz);dl.addEventListener('cancel',e=>{e.preventDefault();kapat()});
