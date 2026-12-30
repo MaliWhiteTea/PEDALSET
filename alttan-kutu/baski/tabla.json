@@ -522,6 +522,28 @@
    ]
   },
   {
+   "dosya": "kutu_kanal_x1.stl",
+   "ad": "Kablo kanalı",
+   "resim": "resim/kutu_kanal_x1.jpg",
+   "adet": {
+    "kutu": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    18,
+    136,
+    14
+   ],
+   "olc": "",
+   "gram": 14,
+   "dk": 29,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
    "dosya": "kutu_ayak_x6.stl",
    "ad": "TPU ayak (yükseltir, kaydırmaz)",
    "resim": "resim/kutu_ayak_x6.jpg",
@@ -982,28 +1004,6 @@
     0.114,
     0.604,
     0.541
-   ]
-  },
-  {
-   "dosya": "kutu_kanal_x1.stl",
-   "ad": "Kablo kanalı",
-   "resim": "resim/kutu_kanal_x1.jpg",
-   "adet": {
-    "kutu": 1
-   },
-   "malzeme": "PLA",
-   "boy": [
-    18,
-    136,
-    14
-   ],
-   "olc": "sensör kablosunun kalınlığı",
-   "gram": 14,
-   "dk": 29,
-   "renk": [
-    0.231,
-    0.251,
-    0.282
    ]
   },
   {
