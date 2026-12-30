@@ -10,6 +10,7 @@ h2{font-size:14px;font-weight:600;margin-bottom:10px}
 #sahne{position:relative;overflow:hidden;height:100vh;height:100dvh}
 #sahne canvas{display:block;touch-action:none}
 header{position:absolute;left:24px;top:20px;max-width:380px;pointer-events:none;z-index:1}
+header a{pointer-events:auto;color:#9cc8ff;font-size:13px}
 header p{color:var(--soluk);font-size:13px;margin-top:4px}
 .dokun{display:none}
 .yakin header{display:none}
