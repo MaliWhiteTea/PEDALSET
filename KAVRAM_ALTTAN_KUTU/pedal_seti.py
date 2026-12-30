@@ -31,7 +31,8 @@ KULAK_TOPUK = -20.5                # basınca yükün bindiği arka uç (y); uzu
 KABLO_Y = 16.5                     # kablonun tabana indiği yer, milin arkasında
 GAZ_VIDA = (33.5, 43.5)            # gaz yay kulağını kollara bağlayan M4 vidalar
 YAY_VIDA = (9.0, 32.0)             # frenin küçük arka yay ayağının vidaları
-MIK_R, MIK_D, MIK_H, SENSOR_BOSLUK = 28.0, 6.0, 3.0, 3.0
+MIK_R, MIK_D, MIK_H = 28.0, 6.0, 3.0
+SENSOR_BOSLUK = 4.0                # mıknatıs yüzü ile sensör arası; 3 mm hesapta (N35 kabulü) sensörü yolun iki ucunda doyuruyor, ölçülmedi
 TPU_L, TPU_R, HUCRE_L, ITICI_R = 22.0, 11.5, 10.0, 13.0   # frende TPU boyu, yarıçapı ve yük hücresine ayrılan boşluk
 
 # --- PEDAL YÜZÜ AÇISI: basılmazken yüz dikeyden kaç derece uzağa yatar -------
