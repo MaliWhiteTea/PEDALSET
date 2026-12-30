@@ -1,0 +1,1018 @@
+{
+ "tabla": 220,
+ "gruplar": [
+  {
+   "k": "gaz",
+   "ad": "Gaz"
+  },
+  {
+   "k": "fren",
+   "ad": "Fren"
+  },
+  {
+   "k": "debriyaj",
+   "ad": "Debriyaj"
+  },
+  {
+   "k": "kutu",
+   "ad": "Çekmece ve gövde"
+  }
+ ],
+ "parcalar": [
+  {
+   "dosya": "ortak_dayama_on_x6.stl",
+   "ad": "Bırakma dayaması",
+   "resim": "resim/ortak_dayama_on_x6.jpg",
+   "adet": {
+    "debriyaj": 2,
+    "fren": 2,
+    "gaz": 2
+   },
+   "malzeme": "PLA",
+   "boy": [
+    8,
+    8,
+    34
+   ],
+   "olc": "",
+   "gram": 1,
+   "dk": 15,
+   "renk": [
+    0.29,
+    0.314,
+    0.345
+   ]
+  },
+  {
+   "dosya": "ortak_yuz_x2.stl",
+   "ad": "Pedal yüzü",
+   "resim": "resim/ortak_yuz_x2.jpg",
+   "adet": {
+    "debriyaj": 1,
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    78,
+    52,
+    9
+   ],
+   "olc": "",
+   "gram": 23,
+   "dk": 40,
+   "renk": [
+    0.137,
+    0.149,
+    0.169
+   ]
+  },
+  {
+   "dosya": "ortak_aci_blok_x2.stl",
+   "ad": "Açı bloğu (3 kademe)",
+   "resim": "resim/ortak_aci_blok_x2.jpg",
+   "adet": {
+    "debriyaj": 1,
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    40,
+    29,
+    17
+   ],
+   "olc": "",
+   "gram": 15,
+   "dk": 48,
+   "renk": [
+    0.114,
+    0.604,
+    0.541
+   ]
+  },
+  {
+   "dosya": "debriyaj_on_kulak_sol_x1.stl",
+   "ad": "Yay kulağı (sol)",
+   "resim": "resim/debriyaj_on_kulak_sol_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    44,
+    46,
+    7
+   ],
+   "olc": "",
+   "gram": 7,
+   "dk": 15,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "debriyaj_on_kulak_sag_x1.stl",
+   "ad": "Yay kulağı (sağ)",
+   "resim": "resim/debriyaj_on_kulak_sag_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    44,
+    46,
+    7
+   ],
+   "olc": "",
+   "gram": 7,
+   "dk": 15,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "debriyaj_ara_arka_x2.stl",
+   "ad": "Ara parçası (baskı)",
+   "resim": "resim/debriyaj_ara_arka_x2.jpg",
+   "adet": {
+    "debriyaj": 2
+   },
+   "malzeme": "PLA",
+   "boy": [
+    7,
+    7,
+    6
+   ],
+   "olc": "",
+   "gram": 1,
+   "dk": 3,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "debriyaj_arka_destek_x1.stl",
+   "ad": "Arka yay ayağı (3 delikli)",
+   "resim": "resim/debriyaj_arka_destek_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    52,
+    46,
+    70
+   ],
+   "olc": "",
+   "gram": 43,
+   "dk": 97,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "fren_aci_blok_x1.stl",
+   "ad": "Açı bloğu (3 kademe)",
+   "resim": "resim/fren_aci_blok_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    40,
+    29,
+    17
+   ],
+   "olc": "",
+   "gram": 15,
+   "dk": 48,
+   "renk": [
+    0.114,
+    0.604,
+    0.541
+   ]
+  },
+  {
+   "dosya": "fren_on_kulak_sol_x1.stl",
+   "ad": "Yay kulağı (sol)",
+   "resim": "resim/fren_on_kulak_sol_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    32,
+    26,
+    7
+   ],
+   "olc": "",
+   "gram": 4,
+   "dk": 10,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "fren_hucre_x1.stl",
+   "ad": "Yük hücresi yeri (şimdilik dolgu)",
+   "resim": "resim/fren_hucre_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    25,
+    25,
+    10
+   ],
+   "olc": "",
+   "gram": 4,
+   "dk": 9,
+   "renk": [
+    0.725,
+    0.89,
+    0.294
+   ]
+  },
+  {
+   "dosya": "fren_tpu_x1.stl",
+   "ad": "TPU baskı parça",
+   "resim": "resim/fren_tpu_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "TPU",
+   "boy": [
+    23,
+    23,
+    22
+   ],
+   "olc": "",
+   "gram": 5,
+   "dk": 34,
+   "renk": [
+    1.0,
+    0.584,
+    0.0
+   ]
+  },
+  {
+   "dosya": "fren_itici_x1.stl",
+   "ad": "Fren iticisi (TPU'ya basar)",
+   "resim": "resim/fren_itici_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    26,
+    26,
+    21
+   ],
+   "olc": "",
+   "gram": 6,
+   "dk": 15,
+   "renk": [
+    0.082,
+    0.459,
+    0.416
+   ]
+  },
+  {
+   "dosya": "fren_tpu_destek_x1.stl",
+   "ad": "TPU desteği",
+   "resim": "resim/fren_tpu_destek_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    52,
+    101,
+    68
+   ],
+   "olc": "",
+   "gram": 149,
+   "dk": 212,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "fren_arka_destek_x1.stl",
+   "ad": "Arka yay ayağı",
+   "resim": "resim/fren_arka_destek_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    9,
+    32,
+    34
+   ],
+   "olc": "",
+   "gram": 4,
+   "dk": 19,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "gaz_yuz_x1.stl",
+   "ad": "Pedal yüzü",
+   "resim": "resim/gaz_yuz_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    90,
+    45,
+    9
+   ],
+   "olc": "",
+   "gram": 23,
+   "dk": 41,
+   "renk": [
+    0.137,
+    0.149,
+    0.169
+   ]
+  },
+  {
+   "dosya": "gaz_on_kulak_sol_x1.stl",
+   "ad": "Yay kulağı (sol)",
+   "resim": "resim/gaz_on_kulak_sol_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    20,
+    22,
+    8
+   ],
+   "olc": "",
+   "gram": 3,
+   "dk": 8,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "gaz_on_kulak_sag_x1.stl",
+   "ad": "Yay kulağı (sağ)",
+   "resim": "resim/gaz_on_kulak_sag_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    20,
+    22,
+    8
+   ],
+   "olc": "",
+   "gram": 3,
+   "dk": 8,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "gaz_ara_arka_x2.stl",
+   "ad": "Ara parçası (baskı)",
+   "resim": "resim/gaz_ara_arka_x2.jpg",
+   "adet": {
+    "gaz": 2
+   },
+   "malzeme": "PLA",
+   "boy": [
+    7,
+    7,
+    6
+   ],
+   "olc": "",
+   "gram": 1,
+   "dk": 3,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "gaz_arka_destek_x1.stl",
+   "ad": "Arka yay ayağı",
+   "resim": "resim/gaz_arka_destek_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    52,
+    24,
+    18
+   ],
+   "olc": "",
+   "gram": 10,
+   "dk": 25,
+   "renk": [
+    0.478,
+    0.322,
+    0.702
+   ]
+  },
+  {
+   "dosya": "kutu_ayak_x6.stl",
+   "ad": "TPU ayak (yükseltir, kaydırmaz)",
+   "resim": "resim/kutu_ayak_x6.jpg",
+   "adet": {
+    "kutu": 6
+   },
+   "malzeme": "TPU",
+   "boy": [
+    36,
+    20,
+    10
+   ],
+   "olc": "",
+   "gram": 6,
+   "dk": 24,
+   "renk": [
+    0.137,
+    0.149,
+    0.169
+   ]
+  },
+  {
+   "dosya": "kutu_mandal_x1.stl",
+   "ad": "Mandal (çekmeceyi kilitler)",
+   "resim": "resim/kutu_mandal_x1.jpg",
+   "adet": {
+    "kutu": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    16,
+    33,
+    13
+   ],
+   "olc": "",
+   "gram": 2,
+   "dk": 7,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
+   "dosya": "debriyaj_taban_x1.stl",
+   "ad": "Taban (kablo kanalı altında)",
+   "resim": "resim/debriyaj_taban_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    86,
+    158,
+    18
+   ],
+   "olc": "sensör kablosunun kalınlığı",
+   "gram": 148,
+   "dk": 232,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
+   "dosya": "debriyaj_kulak_sol_x1.stl",
+   "ad": "Sol kulak",
+   "resim": "resim/debriyaj_kulak_sol_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "mil yatağı (burç ya da 688ZZ)",
+   "gram": 21,
+   "dk": 43,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "ortak_yatak_sol_x4.stl",
+   "ad": "Basılmış burç (8x16x5)",
+   "resim": "resim/ortak_yatak_sol_x4.jpg",
+   "adet": {
+    "debriyaj": 2,
+    "gaz": 2
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    16,
+    16,
+    5
+   ],
+   "olc": "8 mm mil",
+   "gram": 1,
+   "dk": 3,
+   "renk": [
+    0.941,
+    0.886,
+    0.769
+   ]
+  },
+  {
+   "dosya": "debriyaj_kulak_sag_x1.stl",
+   "ad": "Sağ kulak (sensörlü)",
+   "resim": "resim/debriyaj_kulak_sag_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "mil yatağı (burç ya da 688ZZ) ve sensör",
+   "gram": 19,
+   "dk": 45,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "debriyaj_kol_sol_x1.stl",
+   "ad": "Sol kol",
+   "resim": "resim/debriyaj_kol_sol_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "8 mm mil",
+   "gram": 17,
+   "dk": 31,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
+   "dosya": "debriyaj_kol_sag_x1.stl",
+   "ad": "Sağ kol (mıknatıslı)",
+   "resim": "resim/debriyaj_kol_sag_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "8 mm mil ve mıknatıs",
+   "gram": 17,
+   "dk": 32,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
+   "dosya": "debriyaj_sensor_kapak_x1.stl",
+   "ad": "Sensör ve kablo kapağı",
+   "resim": "resim/debriyaj_sensor_kapak_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    50,
+    33,
+    6
+   ],
+   "olc": "sensör kartı ve kablo",
+   "gram": 3,
+   "dk": 8,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "fren_taban_x1.stl",
+   "ad": "Taban (kablo kanalı altında)",
+   "resim": "resim/fren_taban_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    86,
+    158,
+    26
+   ],
+   "olc": "sensör kablosunun kalınlığı",
+   "gram": 170,
+   "dk": 280,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
+   "dosya": "fren_kulak_sol_x1.stl",
+   "ad": "Sol kulak",
+   "resim": "resim/fren_kulak_sol_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "mil yatağı (burç ya da 688ZZ)",
+   "gram": 21,
+   "dk": 43,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "fren_kulak_sag_x1.stl",
+   "ad": "Sağ kulak (sensörlü)",
+   "resim": "resim/fren_kulak_sag_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "mil yatağı (burç ya da 688ZZ) ve sensör",
+   "gram": 19,
+   "dk": 46,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "fren_kol_sol_x1.stl",
+   "ad": "Sol kol",
+   "resim": "resim/fren_kol_sol_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "8 mm mil",
+   "gram": 17,
+   "dk": 33,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
+   "dosya": "fren_kol_sag_x1.stl",
+   "ad": "Sağ kol (mıknatıslı)",
+   "resim": "resim/fren_kol_sag_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "8 mm mil ve mıknatıs",
+   "gram": 16,
+   "dk": 34,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
+   "dosya": "fren_sensor_kapak_x1.stl",
+   "ad": "Sensör ve kablo kapağı",
+   "resim": "resim/fren_sensor_kapak_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    50,
+    33,
+    6
+   ],
+   "olc": "sensör kartı ve kablo",
+   "gram": 3,
+   "dk": 8,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "gaz_taban_x1.stl",
+   "ad": "Taban (kablo kanalı altında)",
+   "resim": "resim/gaz_taban_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    86,
+    158,
+    18
+   ],
+   "olc": "sensör kablosunun kalınlığı",
+   "gram": 100,
+   "dk": 155,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
+   "dosya": "gaz_kulak_sol_x1.stl",
+   "ad": "Sol kulak",
+   "resim": "resim/gaz_kulak_sol_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "mil yatağı (burç ya da 688ZZ)",
+   "gram": 21,
+   "dk": 43,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "gaz_kulak_sag_x1.stl",
+   "ad": "Sağ kulak (sensörlü)",
+   "resim": "resim/gaz_kulak_sag_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "mil yatağı (burç ya da 688ZZ) ve sensör",
+   "gram": 19,
+   "dk": 45,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "gaz_kol_sol_x1.stl",
+   "ad": "Sol kol",
+   "resim": "resim/gaz_kol_sol_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "8 mm mil",
+   "gram": 16,
+   "dk": 35,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
+   "dosya": "gaz_kol_sag_x1.stl",
+   "ad": "Sağ kol (mıknatıslı)",
+   "resim": "resim/gaz_kol_sag_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "8 mm mil ve mıknatıs",
+   "gram": 16,
+   "dk": 36,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
+   "dosya": "gaz_sensor_kapak_x1.stl",
+   "ad": "Sensör ve kablo kapağı",
+   "resim": "resim/gaz_sensor_kapak_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    50,
+    33,
+    6
+   ],
+   "olc": "sensör kartı ve kablo",
+   "gram": 3,
+   "dk": 8,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "kutu_kutu_govde_x1.stl",
+   "ad": "Çekmece",
+   "resim": "resim/kutu_kutu_govde_x1.jpg",
+   "adet": {
+    "kutu": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    131,
+    127,
+    23
+   ],
+   "olc": "profilin yan yuvası ve kart boyu",
+   "gram": 54,
+   "dk": 98,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
+   "dosya": "kutu_kutu_kapak_x1.stl",
+   "ad": "Kart kapağı",
+   "resim": "resim/kutu_kutu_kapak_x1.jpg",
+   "adet": {
+    "kutu": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    51,
+    120,
+    4
+   ],
+   "olc": "kart boyu (çekmeceyle birlikte)",
+   "gram": 12,
+   "dk": 17,
+   "renk": [
+    0.29,
+    0.318,
+    0.357
+   ]
+  },
+  {
+   "dosya": "kutu_kutu_panel_x1.stl",
+   "ad": "Soket paneli (açıklık varsayım)",
+   "resim": "resim/kutu_kutu_panel_x1.jpg",
+   "adet": {
+    "kutu": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    21,
+    42,
+    2
+   ],
+   "olc": "Ethernet soketi",
+   "gram": 2,
+   "dk": 4,
+   "renk": [
+    0.114,
+    0.604,
+    0.541
+   ]
+  },
+  {
+   "dosya": "kutu_kanal_x1.stl",
+   "ad": "Kablo kanalı",
+   "resim": "resim/kutu_kanal_x1.jpg",
+   "adet": {
+    "kutu": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    18,
+    136,
+    14
+   ],
+   "olc": "sensör kablosunun kalınlığı",
+   "gram": 14,
+   "dk": 29,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
+   "dosya": "kutu_durdurucu_x1.stl",
+   "ad": "Durdurucu (çekmece fazla çekilmesin)",
+   "resim": "resim/kutu_durdurucu_x1.jpg",
+   "adet": {
+    "kutu": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    18,
+    15,
+    16
+   ],
+   "olc": "profilin yan yuvası",
+   "gram": 2,
+   "dk": 9,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  }
+ ]
+}
