@@ -34,6 +34,28 @@
  ],
  "parcalar": [
   {
+   "dosya": "debriyaj_taban_x1.stl",
+   "ad": "Taban (kablo kanalı altında)",
+   "resim": "resim/debriyaj_taban_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    86,
+    158,
+    18
+   ],
+   "olc": "",
+   "gram": 148,
+   "dk": 232,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
    "dosya": "ortak_dayama_on_x6.stl",
    "ad": "Bırakma dayaması",
    "resim": "resim/ortak_dayama_on_x6.jpg",
@@ -192,6 +214,28 @@
    ]
   },
   {
+   "dosya": "fren_taban_x1.stl",
+   "ad": "Taban (kablo kanalı altında)",
+   "resim": "resim/fren_taban_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    86,
+    158,
+    26
+   ],
+   "olc": "",
+   "gram": 170,
+   "dk": 280,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
    "dosya": "fren_aci_blok_x1.stl",
    "ad": "Açı bloğu (3 kademe)",
    "resim": "resim/fren_aci_blok_x1.jpg",
@@ -343,6 +387,28 @@
     0.478,
     0.322,
     0.702
+   ]
+  },
+  {
+   "dosya": "gaz_taban_x1.stl",
+   "ad": "Taban (kablo kanalı altında)",
+   "resim": "resim/gaz_taban_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    86,
+    158,
+    18
+   ],
+   "olc": "",
+   "gram": 100,
+   "dk": 155,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
    ]
   },
   {
@@ -500,28 +566,6 @@
    ]
   },
   {
-   "dosya": "debriyaj_taban_x1.stl",
-   "ad": "Taban (kablo kanalı altında)",
-   "resim": "resim/debriyaj_taban_x1.jpg",
-   "adet": {
-    "debriyaj": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    86,
-    158,
-    18
-   ],
-   "olc": "sensör kablosunun kalınlığı",
-   "gram": 148,
-   "dk": 232,
-   "renk": [
-    0.231,
-    0.251,
-    0.282
-   ]
-  },
-  {
    "dosya": "debriyaj_kulak_sol_x1.stl",
    "ad": "Sol kulak",
    "resim": "resim/debriyaj_kulak_sol_x1.jpg",
@@ -645,35 +689,13 @@
     33,
     6
    ],
-   "olc": "sensör kartı ve kablo",
+   "olc": "sensör kartı",
    "gram": 3,
    "dk": 8,
    "renk": [
     0.184,
     0.498,
     0.82
-   ]
-  },
-  {
-   "dosya": "fren_taban_x1.stl",
-   "ad": "Taban (kablo kanalı altında)",
-   "resim": "resim/fren_taban_x1.jpg",
-   "adet": {
-    "fren": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    86,
-    158,
-    26
-   ],
-   "olc": "sensör kablosunun kalınlığı",
-   "gram": 170,
-   "dk": 280,
-   "renk": [
-    0.231,
-    0.251,
-    0.282
    ]
   },
   {
@@ -777,35 +799,13 @@
     33,
     6
    ],
-   "olc": "sensör kartı ve kablo",
+   "olc": "sensör kartı",
    "gram": 3,
    "dk": 8,
    "renk": [
     0.184,
     0.498,
     0.82
-   ]
-  },
-  {
-   "dosya": "gaz_taban_x1.stl",
-   "ad": "Taban (kablo kanalı altında)",
-   "resim": "resim/gaz_taban_x1.jpg",
-   "adet": {
-    "gaz": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    86,
-    158,
-    18
-   ],
-   "olc": "sensör kablosunun kalınlığı",
-   "gram": 100,
-   "dk": 155,
-   "renk": [
-    0.231,
-    0.251,
-    0.282
    ]
   },
   {
@@ -909,7 +909,7 @@
     33,
     6
    ],
-   "olc": "sensör kartı ve kablo",
+   "olc": "sensör kartı",
    "gram": 3,
    "dk": 8,
    "renk": [
