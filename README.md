@@ -14,13 +14,21 @@
 | Elektronik | Şemalar ve kartlar çizildi, henüz yapılmadı |
 | Yazılım | Yeni sürüm derleniyor ve simülasyonda çalışıyor, gerçek kartta denenmedi |
 
-## Dallar
+## Depoda ne var
+
+| Klasör | İçinde ne var |
+|---|---|
+| [`KAVRAM_ALTTAN_KUTU`](KAVRAM_ALTTAN_KUTU) | Güncel 3D model ve basılacak STL dosyaları (`baski`) |
+| [`BASKI_TABLASI`](BASKI_TABLASI) | Parçaları tablada gösteren sayfanın ortak kodu |
+| [`SITE`](SITE) | Sitenin ana sayfası |
+| `KAVRAM_PEDAL_SETI`, `KAVRAM_FREN` | Eski modeller, bunları basma |
+| `PEDALSET.ino` ve yanındaki kodlar | Potansiyometreli ilk pedallar için yazılmış eski kod |
+
+Henüz ana dala alınmayanlar:
 
 | Dal | İçinde ne var |
 |---|---|
-| `main` | Potansiyometreli ilk pedallar için yazılmış eski kod |
 | [`pedal-simulasyonu`](https://github.com/MaliWhiteTea/PEDALSET/tree/pedal-simulasyonu) | Yeni Leonardo yazılımı, testleri ve simülasyon |
-| [`alttan-kutu`](https://github.com/MaliWhiteTea/PEDALSET/tree/alttan-kutu) | Güncel 3D model, STL dosyaları ve site sayfaları |
 | [`pedal-semalari`](https://github.com/MaliWhiteTea/PEDALSET/tree/pedal-semalari) | KiCad şemaları ve kartlar |
 
 ## Leonardo'ya yükleme
