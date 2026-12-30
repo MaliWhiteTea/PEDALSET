@@ -37,6 +37,8 @@ Değerler vida, somun ve temas kenarlarından 1,5 mm uzakta okunmuştur. Tam ken
 
 ## Dosyalar
 
+- `baski_inceleme.html`: baskı sayfasındaki "3D incele" penceresi; `baski_paketi.py` bunu `baski/index.html` içine koyar. STL'yi ağdan okuduğu için dosyaya çift tıklayınca değil, yayımlanan sayfada çalışır.
+
 ```bash
 ~/.local/share/build123d/bin/python pedal_seti.py        # model, çakışma, çekmece ve takma denetimi
 ~/.local/share/build123d/bin/python baski_denetimi.py    # desteksiz basılabilirlik
