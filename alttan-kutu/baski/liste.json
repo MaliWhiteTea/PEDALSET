@@ -5,6 +5,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -23,6 +26,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -42,6 +48,10 @@
    "debriyaj",
    "gaz"
   ],
+  "say": {
+   "debriyaj": 2,
+   "gaz": 2
+  },
   "adet": 4,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -60,6 +70,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -80,6 +93,11 @@
    "fren",
    "gaz"
   ],
+  "say": {
+   "debriyaj": 2,
+   "fren": 2,
+   "gaz": 2
+  },
   "adet": 6,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -98,6 +116,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -116,6 +137,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -135,6 +159,10 @@
    "debriyaj",
    "fren"
   ],
+  "say": {
+   "debriyaj": 1,
+   "fren": 1
+  },
   "adet": 2,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%40",
@@ -154,6 +182,10 @@
    "debriyaj",
    "gaz"
   ],
+  "say": {
+   "debriyaj": 1,
+   "gaz": 1
+  },
   "adet": 2,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -168,10 +200,13 @@
  },
  {
   "dosya": "debriyaj_on_kulak_sol_x1.stl",
-  "ad": "Yay kulağı",
+  "ad": "Yay kulağı (sol)",
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -186,10 +221,13 @@
  },
  {
   "dosya": "debriyaj_on_kulak_sag_x1.stl",
-  "ad": "Yay kulağı",
+  "ad": "Yay kulağı (sağ)",
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -208,6 +246,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 2
+  },
   "adet": 2,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -226,6 +267,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%40",
@@ -244,6 +288,9 @@
   "ped": [
    "debriyaj"
   ],
+  "say": {
+   "debriyaj": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -262,6 +309,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -280,6 +330,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -298,6 +351,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -316,6 +372,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -334,6 +393,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -352,6 +414,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -366,10 +431,13 @@
  },
  {
   "dosya": "fren_on_kulak_sol_x1.stl",
-  "ad": "Yay kulağı",
+  "ad": "Yay kulağı (sol)",
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -388,6 +456,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%40",
@@ -406,6 +477,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "TPU",
   "doluluk": "%20 (denenecek)",
@@ -424,6 +498,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -442,6 +519,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -460,6 +540,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -478,6 +561,9 @@
   "ped": [
    "fren"
   ],
+  "say": {
+   "fren": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -496,6 +582,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%40",
@@ -514,6 +603,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -532,6 +624,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -550,6 +645,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -568,6 +666,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -586,6 +687,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%40",
@@ -600,10 +704,13 @@
  },
  {
   "dosya": "gaz_on_kulak_sol_x1.stl",
-  "ad": "Yay kulağı",
+  "ad": "Yay kulağı (sol)",
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -618,10 +725,13 @@
  },
  {
   "dosya": "gaz_on_kulak_sag_x1.stl",
-  "ad": "Yay kulağı",
+  "ad": "Yay kulağı (sağ)",
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -640,6 +750,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 2
+  },
   "adet": 2,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -658,6 +771,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA+ ya da PETG",
   "doluluk": "%100",
@@ -676,6 +792,9 @@
   "ped": [
    "gaz"
   ],
+  "say": {
+   "gaz": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -694,6 +813,9 @@
   "ped": [
    "kutu"
   ],
+  "say": {
+   "kutu": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -712,6 +834,9 @@
   "ped": [
    "kutu"
   ],
+  "say": {
+   "kutu": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -730,6 +855,9 @@
   "ped": [
    "kutu"
   ],
+  "say": {
+   "kutu": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -748,6 +876,9 @@
   "ped": [
    "kutu"
   ],
+  "say": {
+   "kutu": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -766,6 +897,9 @@
   "ped": [
    "kutu"
   ],
+  "say": {
+   "kutu": 6
+  },
   "adet": 6,
   "malzeme": "TPU",
   "doluluk": "%40",
@@ -784,6 +918,9 @@
   "ped": [
    "kutu"
   ],
+  "say": {
+   "kutu": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
@@ -802,6 +939,9 @@
   "ped": [
    "kutu"
   ],
+  "say": {
+   "kutu": 1
+  },
   "adet": 1,
   "malzeme": "PLA",
   "doluluk": "%20",
