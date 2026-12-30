@@ -8,7 +8,7 @@ void PedalKanali::ayarla(const PedalAyari &ayar) {
   denetim_.sifirla();
   filtre_.sifirla();
   kablo_ = KabloDurumu::SAGLAM;
-  suzulmus_ = ayar.hamBirakilmis;
+  suzulmus_ = ayar.hamBirakilmis();
   cikis_ = 0;
 }
 

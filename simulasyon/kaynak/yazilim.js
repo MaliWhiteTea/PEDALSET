@@ -10,7 +10,10 @@ export async function yazilimYukle(baytlar) {
       yumusatma: c.ayarYumusatma(p),
       koruma: !!c.ayarKoruma(p),
     }),
-    kur: (p, { uclar, yumusatma, koruma }) => c.kur(p, uclar[0], uclar[1], yumusatma, koruma ? 1 : 0),
+    kur(p, { olcumler, yumusatma, koruma }) {
+      olcumler.forEach((ham, i) => c.olcumYaz(i, ham));
+      c.kur(p, olcumler.length, yumusatma, koruma ? 1 : 0);
+    },
     isle(p, ham) {
       const oyun = c.isle(p, ham);
       return { oyun, suzulmus: c.suzulmus(p), kablo: c.kabloDurumu(p) };

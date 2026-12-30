@@ -10,6 +10,7 @@ const DOGRUDAN_SURE_MS = 8;
 
 export class Simulasyon {
   sensorAdi = 'hall';
+  duzeltme = true; // Kapalıyken yazılım sensörün yalnızca iki ucunu bilir
 
   // stroklar: { gaz: derece, ... }
   constructor(yazilim, stroklar) {
@@ -34,7 +35,7 @@ export class Simulasyon {
       const ayar = this.yazilim.ayar(p.no);
       p.sensor = SENSORLER[this.sensorAdi].olustur({ strok: p.strok, potUclar: ayar.uclar });
       this.yazilim.kur(p.no, {
-        uclar: p.sensor.uclar,
+        olcumler: this.duzeltme ? p.sensor.olcumler : p.sensor.uclar,
         yumusatma: this.filtre ? ayar.yumusatma : 0,
         koruma: this.koruma,
       });

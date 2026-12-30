@@ -49,22 +49,44 @@ static void uclarVeYon() {
     k.ayarla(PEDAL_AYARLARI[p]);
     const PedalAyari &a = PEDAL_AYARLARI[p];
     int once = -1;
-    for (int ham = a.hamBirakilmis; ham >= a.hamBasili; ham--) {
+    for (int ham = a.hamBirakilmis(); ham >= a.hamBasili(); ham--) {
       int v = 0;
       for (int i = 0; i < 80; i++) v = k.isle(ham);
       BEKLE(v >= once, "basarken azaldı p=%d ham=%d", p, ham);
-      if (ham == a.hamBirakilmis) BEKLE(v == 0, "bırakılmışken %d", v);
+      if (ham == a.hamBirakilmis()) BEKLE(v == 0, "bırakılmışken %d", v);
       once = v;
     }
     BEKLE(once == 1023, "tam basılıyken %d", once);
   }
   PedalAyari ters = yalin(GAZ);
-  ters.hamBirakilmis = 200;
-  ters.hamBasili = 800;
+  ters.olcum[0] = 200;
+  ters.olcum[1] = 800;
   BEKLE(Kalibrasyon::pedalYolu(200, ters) == 0 && Kalibrasyon::pedalYolu(800, ters) == 1023 &&
             abs(Kalibrasyon::pedalYolu(500, ters) - 511) <= 1, "ters yönlü sensör");
-  ters.hamBasili = 200;
+  ters.olcum[1] = 200;
   BEKLE(Kalibrasyon::pedalYolu(500, ters) == 0, "kalibresiz pedal");
+}
+
+// Uçlarda düzleşen hall benzeri ölçümler, iki yönde de
+static void egriSensor() {
+  for (bool ters : {false, true}) {
+    PedalAyari a = PEDAL_AYARLARI[GAZ];
+    const int16_t olcum[] = {818, 818, 746, 653, 572, 511, 451, 370, 277, 206, 205};
+    a.olcumSayisi = 11;
+    for (int i = 0; i < 11; i++) a.olcum[i] = static_cast<int16_t>(ters ? 1023 - olcum[i] : olcum[i]);
+    auto yol = [&](int ham) { return Kalibrasyon::pedalYolu(static_cast<int16_t>(ters ? 1023 - ham : ham), a); };
+    for (int i = 3; i <= 7; i++) BEKLE(abs(yol(olcum[i]) - i * 1023 / 10) <= 1, "nokta %d: %d", i, yol(olcum[i]));
+    BEKLE(yol(818) == 0 && yol(813) == 0 && yol(1000) == 0, "bırakılmışken basılı");
+    BEKLE(yol(205) == 1023 && yol(210) == 1023 && yol(100) == 1023, "tam basılmıyor");
+    int once = 0;
+    for (int ham = 830; ham >= 190; ham--) {
+      const int v = yol(ham);
+      BEKLE(v >= once && v - once <= 12, "sıçrama ham=%d: %d -> %d", ham, once, v);
+      once = v;
+    }
+    a.olcum[1] = static_cast<int16_t>(a.olcum[1] + (ters ? -2 : 2));  // Ölçüm hatası: sıra bozuk
+    for (int ham = 830, o = 0; ham >= 190; ham--) { BEKLE(yol(ham) >= o, "bozuk ölçümde azaldı"); o = yol(ham); }
+  }
 }
 
 static void titreme() {
@@ -122,6 +144,7 @@ static void kopukKablo() {
 int main() {
   eskiKodlaAyni();
   uclarVeYon();
+  egriSensor();
   titreme();
   kopukKablo();
   puts(hata ? "BAŞARISIZ" : "hepsi geçti");

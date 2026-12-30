@@ -18,6 +18,28 @@ async function yeni(sensor, ayarla = {}) {
 const bas = (s, ad, konum) => { s.pedal[ad].hedef = s.pedal[ad].konum = konum; };
 const yurut = (s, n) => { for (let i = 0; i < n; i++) s.adim(); };
 
+test('hall: düzeltme açıkken oyun değeri pedalı izler', async (t) => {
+  const enBuyuk = {};
+  for (const duzeltme of [false, true]) {
+    const s = await yeni('hall', { duzeltme });
+    s.titremeAyarla(0);
+    for (const ad of ['gaz', 'debriyaj']) {
+      const satir = [];
+      let hata = 0;
+      for (let k = 0; k <= 20; k++) {
+        bas(s, ad, k / 20);
+        yurut(s, 60);
+        const oyun = s.pedal[ad].oyun / 10.23;
+        if (k >= 4 && k <= 16) hata = Math.max(hata, Math.abs(oyun - k * 5));
+        if (k <= 10) satir.push(`${k * 5}>${Math.round(oyun)}`);
+      }
+      (enBuyuk[ad] ??= {})[duzeltme] = hata;
+      t.diagnostic(`${ad} düzeltme ${duzeltme ? 'açık' : 'kapalı'}, pedal%>oyun%: ${satir.join(' ')}  %20-80 arası en büyük fark ${hata.toFixed(1)}`);
+    }
+  }
+  for (const h of Object.values(enBuyuk)) assert.ok(h.true < 3 && h.true < h.false / 2);
+});
+
 for (const sensor of ['hall', 'pot']) {
   test(`${sensor}: bırakılmış 0, basılı 1023, basınca ham değer düşer, oyun değeri artar`, async (t) => {
     const s = await yeni(sensor);

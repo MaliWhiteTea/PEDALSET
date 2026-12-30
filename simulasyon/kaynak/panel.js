@@ -58,7 +58,7 @@ export class Panel {
     $('#titreme').oninput = titreme;
     titreme();
 
-    for (const alan of ['filtre', 'koruma']) {
+    for (const alan of ['duzeltme', 'filtre', 'koruma']) {
       $(`#${alan}`).checked = sim[alan];
       $(`#${alan}`).onchange = (e) => { sim[alan] = e.target.checked; sim.kur(); };
     }

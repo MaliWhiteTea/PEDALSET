@@ -42,7 +42,8 @@ function tablola(islev, ADIM = 400) {
   };
 }
 
-// Her sensör: gerilim(konum), 5V'u kopunca verdiği gerilim ve doğru kalibrasyon uçları
+// Her sensör: gerilim(konum), 5V'u kopunca verdiği gerilim, kalibrasyon uçları ve
+// pedal eşit aralıklarla basılırken ölçülecek ham değerler
 export const SENSORLER = {
   hall: {
     ad: 'Hall sensör (SS49E)',
@@ -52,6 +53,7 @@ export const SENSORLER = {
         gerilim,
         beslemesizGerilim: () => VARSAYIM.hallBeslemesiz.deger,
         uclar: [voltHam(gerilim(0)), voltHam(gerilim(1))],
+        olcumler: Array.from({ length: 11 }, (_, i) => voltHam(gerilim(i / 10))),
       };
     },
   },
@@ -68,6 +70,7 @@ export const SENSORLER = {
           return (KART.besleme * alt) / (alt + KART.yukariDirenc);
         },
         uclar: [birakilmis, basili],
+        olcumler: [birakilmis, basili],
       };
     },
   },

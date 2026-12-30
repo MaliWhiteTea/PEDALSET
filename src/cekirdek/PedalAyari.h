@@ -10,15 +10,18 @@
 constexpr int16_t EKSEN_MAX = 1023;  // Oyuna giden en büyük değer
 constexpr int16_t HAM_MAX = 1023;    // Sensörden okunabilen en büyük değer
 
+constexpr uint8_t EN_COK_OLCUM = 11;  // Her %10'da bir ölçüm
+
 enum PedalNo : uint8_t { GAZ = 0, FREN = 1, DEBRIYAJ = 2, PEDAL_SAYISI = 3 };
 
 struct PedalAyari {
-  // Kalibrasyon: sensörün iki uçta verdiği ham değer. Basınca değer düşüyorsa
-  // birakilmis > basili olur; ters bağlı sensörde ikisi yer değiştirir.
-  int16_t hamBirakilmis;
-  int16_t hamBasili;
+  // Kalibrasyon: pedal eşit aralıklarla basılırken okunan ham değerler. İlki bırakılmış,
+  // sonuncusu tam basılıdır. 2 ölçüm düz çizgi demektir, 11 ölçüm her %10'da bir.
+  uint8_t olcumSayisi;
+  int16_t olcum[EN_COK_OLCUM];
 
-  // Uçlardaki ölü bölge (0..1023 ölçeğinde). Titreme uçlarda 0'ı ve tam basmayı bozmasın.
+  // Uçlardaki ölü bölge (sensörün toplam değişiminin 1023'te kaçı). Titreme uçlarda
+  // 0'ı ve tam basmayı bozmasın.
   int16_t altOluBolge;
   int16_t ustOluBolge;
 
@@ -36,6 +39,9 @@ struct PedalAyari {
   int16_t arizaUst;
   // true: kablo sorununda pedal "basılmamış" sayılır. false: yalnızca haber verilir.
   bool kopukKorumasi;
+
+  constexpr int16_t hamBirakilmis() const { return olcum[0]; }
+  constexpr int16_t hamBasili() const { return olcum[olcumSayisi - 1]; }
 };
 
 #endif
