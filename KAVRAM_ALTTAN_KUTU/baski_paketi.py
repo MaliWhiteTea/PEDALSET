@@ -15,11 +15,14 @@ X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 ters = lambda v: tuple(-q for q in v)
 from baski_denetimi import YON
 
-# Önce ölçülmesi gereken şey; burada olmayan parça şimdiden basılabilir
-OLC = dict(kulak_sag="mil yatağı (burç ya da 688ZZ) ve sensör", kulak_sol="mil yatağı (burç ya da 688ZZ)", yatak_sag="8 mm mil", yatak_sol="8 mm mil",
-           kol_sag="8 mm mil ve mıknatıs", kol_sol="8 mm mil", sensor_kapak="sensör kartı",
-           kutu_govde="profilin yan yuvası ve kart boyu", kutu_kapak="kart boyu (çekmeceyle birlikte)",
-           kutu_panel="Ethernet soketi", durdurucu="profilin yan yuvası")
+# Satın alınan parçadan önce ölçülecek şey ve uygun aralığı; burada olmayan parça hemen basılabilir. Anahtar: parça ya da (pedal, parça)
+MIL_OLC = "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
+RULMAN_OLC = "688ZZ rulmanın dış çapı 16,0 mm, kalınlığı 5,0 mm olmalı"
+OLC = {"yatak_sag": MIL_OLC, "yatak_sol": MIL_OLC, "kol_sol": MIL_OLC,
+       "kol_sag": MIL_OLC + "; mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
+       ("fren", "kulak_sag"): RULMAN_OLC, ("fren", "kulak_sol"): RULMAN_OLC}
+# Ürünü ya da boyu daha seçilmemiş parçalar
+BEKLE = dict(kutu_govde="kart boyu ve profilin yan yuvası", kutu_kapak="kart boyu (çekmeceyle birlikte)", kutu_panel="Ethernet soketi", durdurucu="profilin yan yuvası")
 YUK = {"taban", "kulak_sag", "kulak_sol", "kol_sag", "kol_sol", "tpu_destek", "arka_destek", "itici", "aci_blok", "yuz", "on_kulak_sag", "on_kulak_sol", "yatak_sag", "yatak_sol"}
 
 
@@ -74,7 +77,8 @@ if __name__ == "__main__":
         r["malzeme"] = "TPU" if r["k"] in ("tpu", "ayak") else "PLA+ ya da PETG" if r["k"] in YUK else "PLA"
         r["doluluk"] = "%100" if r["k"] in YUK and r["k"] != "yuz" and r["dosya"] not in ("gaz_taban_x1.stl", "debriyaj_arka_destek_x1.stl") else "%20 (denenecek)" if r["k"] == "tpu" else "%40" if r["k"] in ("yuz", "ayak", "hucre", "taban", "arka_destek") else "%20"
         r["duvar"] = 6 if r["k"] in YUK else 4 if r["k"] in ("mandal", "durdurucu", "hucre", "ayak") else 3
-        r["olc"] = OLC.get(r["k"], "")
+        r["bekle"] = r["k"] in BEKLE
+        r["olc"] = BEKLE.get(r["k"]) or OLC.get(r["k"]) or next((OLC[a, r["k"]] for a in r["ped"] if (a, r["k"]) in OLC), "")
         export_stl(r["s"], os.path.join(K, r["dosya"]), tolerance=.03, angular_tolerance=.1)
         r["ped"] = sorted(r["ped"])
     json.dump([{a: r[a] for a in ("dosya", "ad", "ped", "say", "adet", "malzeme", "doluluk", "duvar", "boy", "cm3", "olc")} for r in L],
@@ -86,7 +90,7 @@ if __name__ == "__main__":
     NOT = dict(gaz="Yalnız gaz pedalını denemek için bu bölüm yeter, çekmece parçaları gerekmez.", fren="", debriyaj="",
                kutu="Bunlar tek bir pedala ait değil: kart çekmecesi, kablo kanalı ve bütün setin ayakları.")
     sn = lambda t: sum(int(a) * dict(d=86400, h=3600, m=60, s=1)[b] for a, b in re.findall(r"(\d+)([dhms])", t))
-    grup = {a: sorted((r for r in L if a in r["ped"]), key=lambda r: bool(r["olc"])) for a in PAD}
+    grup = {a: sorted((r for r in L if a in r["ped"]), key=lambda r: (r["bekle"], bool(r["olc"]))) for a in PAD}
 
     def sure(t):
         dk = round(sn(t) / 60)
@@ -103,12 +107,14 @@ if __name__ == "__main__":
         satir = {"Malzeme": r["malzeme"], "Duvar": r["duvar"], "Doluluk": r["doluluk"], "Boy": "×".join(map(str, r["boy"])) + " mm", "Baskı": f'{sure(d["sure"])}, {d["gram"]} g' if d else "-"}
         return (f'<li class="kart"><a class="res" href="#incele={a}/{n}" tabindex="-1" aria-hidden="true"><img src="resim/{n}.jpg" alt="" width="640" height="480" loading="lazy"></a><div class="yan">'
                 f'<div class="ad"><h4>{r["ad"]}</h4><span class="adet">{r["say"][a]} adet</span></div>' + (f'<small>Bütün sette {r["adet"]} adet</small>' if len(r["ped"]) > 1 else "")
-                + (f'<p class="olc">Önce ölç: {r["olc"]}</p>' if r["olc"] else "") + "<dl>" + "".join(f"<dt>{q}<dd>{w}" for q, w in satir.items())
+                + (f'<p class="olc">{"Ölçü bekliyor" if r["bekle"] else "Önce ölç"}: {r["olc"]}</p>' if r["olc"] else "") + "<dl>" + "".join(f"<dt>{q}<dd>{w}" for q, w in satir.items())
                 + f'</dl><div class="dug"><a class="inc" href="#incele={a}/{n}" aria-label="{r["ad"]}, 3D incele">3D incele</a><a href="{r["dosya"]}" download aria-label="{r["ad"]}, STL indir">STL indir</a></div></div></li>')
 
     def bolum(a):
         h = f'<section id="b-{a}"><h2>{PAD[a]}</h2>' + (f"<p>{NOT[a]}</p>" if NOT[a] else "")
-        for ad, S in (("Şimdiden basılabilir", [r for r in grup[a] if not r["olc"]]), ("Ölçü bekliyor", [r for r in grup[a] if r["olc"]])):
+        for ad, S in (("Hemen basılabilir", [r for r in grup[a] if not r["olc"]]), ("Aldığın parçayı ölç, sonra bas", [r for r in grup[a] if r["olc"] and not r["bekle"]]), ("Ölçü bekliyor", [r for r in grup[a] if r["bekle"]])):
+            if not S:
+                continue
             h += f'<div class="grup"><h3>{ad}</h3><span>{ozet(a, S)}</span></div><ul>{"".join(kart(a, r) for r in S)}</ul>'
         return h + "</section>"
     # Sayfa içinde canlı inceleme: STL yalnız düğmeye basılınca yüklenir
@@ -116,8 +122,8 @@ if __name__ == "__main__":
     inceleme = open(os.path.join(p.BURASI, "baski_inceleme.html"), encoding="utf-8").read().replace("/*LISTE*/", json.dumps(B, ensure_ascii=False))
     # Baskı tablası sayfası: ortak modül ../BASKI_TABLASI, verisi baski/tabla.json
     json.dump(dict(tabla=220, baglar=[dict(ad="Ana sayfa", yol="../../"), dict(ad="Parça listesi", yol="../baski/"), dict(ad="3D model", yol="../")], gruplar=[dict(k=a, ad=PAD[a]) for a in PAD],
-                   parcalar=[dict(dosya=r["dosya"], ad=r["ad"], resim=f"resim/{r['dosya'][:-4]}.jpg", adet=r["say"], malzeme=r["malzeme"], boy=r["boy"], olc=r["olc"], gram=D.get(r["dosya"], {}).get("gram", 0),
-                                  dk=round(sn(D.get(r["dosya"], {}).get("sure", "")) / 60), renk=[round(int(r["renk"][i:i + 2], 16) / 255, 3) for i in (1, 3, 5)]) for r in sorted(L, key=lambda r: bool(r["olc"]))]),
+                   parcalar=[dict(dosya=r["dosya"], ad=r["ad"], resim=f"resim/{r['dosya'][:-4]}.jpg", adet=r["say"], malzeme=r["malzeme"], boy=r["boy"], olc=("Ölçü bekliyor: " if r["bekle"] else "Önce ölç: ") + r["olc"] if r["olc"] else "", gram=D.get(r["dosya"], {}).get("gram", 0),
+                                  dk=round(sn(D.get(r["dosya"], {}).get("sure", "")) / 60), renk=[round(int(r["renk"][i:i + 2], 16) / 255, 3) for i in (1, 3, 5)]) for r in sorted(L, key=lambda r: (r["bekle"], bool(r["olc"])))]),
               open(os.path.join(K, "tabla.json"), "w"), ensure_ascii=False, indent=1)
     MODUL, T = os.path.join(p.BURASI, "..", "BASKI_TABLASI"), os.path.join(p.BURASI, "tabla")
     os.makedirs(T, exist_ok=True)

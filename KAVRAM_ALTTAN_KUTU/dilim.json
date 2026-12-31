@@ -9,7 +9,7 @@
  },
  "debriyaj_kol_sag_x1.stl": {
   "gram": 17,
-  "sure": "31m 56s"
+  "sure": "32m 3s"
  },
  "debriyaj_kol_sol_x1.stl": {
   "gram": 17,
@@ -17,7 +17,7 @@
  },
  "debriyaj_kulak_sag_x1.stl": {
   "gram": 19,
-  "sure": "44m 49s"
+  "sure": "44m 8s"
  },
  "debriyaj_kulak_sol_x1.stl": {
   "gram": 21,
@@ -32,8 +32,8 @@
   "sure": "14m 40s"
  },
  "debriyaj_sensor_kapak_x1.stl": {
-  "gram": 3,
-  "sure": "8m 16s"
+  "gram": 4,
+  "sure": "9m 11s"
  },
  "debriyaj_taban_x1.stl": {
   "gram": 154,
@@ -57,15 +57,15 @@
  },
  "fren_kol_sag_x1.stl": {
   "gram": 16,
-  "sure": "33m 43s"
+  "sure": "33m 46s"
  },
  "fren_kol_sol_x1.stl": {
   "gram": 16,
   "sure": "33m 9s"
  },
  "fren_kulak_sag_x1.stl": {
-  "gram": 18,
-  "sure": "45m 33s"
+  "gram": 19,
+  "sure": "44m 40s"
  },
  "fren_kulak_sol_x1.stl": {
   "gram": 20,
@@ -76,8 +76,8 @@
   "sure": "9m 59s"
  },
  "fren_sensor_kapak_x1.stl": {
-  "gram": 3,
-  "sure": "8m 18s"
+  "gram": 4,
+  "sure": "9m 24s"
  },
  "fren_taban_x1.stl": {
   "gram": 176,
@@ -101,7 +101,7 @@
  },
  "gaz_kol_sag_x1.stl": {
   "gram": 16,
-  "sure": "35m 38s"
+  "sure": "35m 40s"
  },
  "gaz_kol_sol_x1.stl": {
   "gram": 16,
@@ -109,7 +109,7 @@
  },
  "gaz_kulak_sag_x1.stl": {
   "gram": 19,
-  "sure": "44m 43s"
+  "sure": "44m 3s"
  },
  "gaz_kulak_sol_x1.stl": {
   "gram": 21,
@@ -124,8 +124,8 @@
   "sure": "8m 7s"
  },
  "gaz_sensor_kapak_x1.stl": {
-  "gram": 3,
-  "sure": "8m 16s"
+  "gram": 4,
+  "sure": "9m 12s"
  },
  "gaz_taban_x1.stl": {
   "gram": 105,
@@ -177,7 +177,7 @@
  },
  "ortak_yatak_sol_x4.stl": {
   "gram": 1,
-  "sure": "2m 58s"
+  "sure": "2m 54s"
  },
  "ortak_yuz_x2.stl": {
   "gram": 23,

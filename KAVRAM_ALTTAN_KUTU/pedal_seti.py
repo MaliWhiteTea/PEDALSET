@@ -308,7 +308,8 @@ def parcalar(ped):
         for q in day:
             s -= silx(V5, x0 - 1, x1 + 1, *q)
         if sx > 0:
-            s -= kutu(16, 26, sy - 3.5, sy + 3.5, sz - 3.5, sz + 3.5)
+            # Kör yuva: sensörün yüzü dibe dayanır, mıknatısa uzaklık lehime bağlı kalmaz
+            s -= kutu(KOL_DIS + SENSOR_BOSLUK, 26, sy - 3.5, sy + 3.5, sz - 5, sz + 2)
         if sx > 0:                 # sensör kablosunun kanalı, dibinde içeriye geçer
             s -= yan_levha(trace(Polyline(*kyol), KANAL_G - .5), KULAK_DIS - 4.5, 26)
             s -= kutu(16, 26, y0 + KABLO_Y - KANAL_G / 2, y0 + KABLO_Y + KANAL_G / 2, -1, KANAL_D)
@@ -318,7 +319,7 @@ def parcalar(ped):
         ekle("vida_" + k, "Kulak vidaları (M4x20) ve somunları", "#9aa1a9", "sabit", (sx * 42, 0, -30),
              [silz(2, BAS_Z, BAS_Z + 20, sx * 21, q) + silz(4, BAS_Z - 3.1, BAS_Z, sx * 21, q) + Pos(sx * 21, q, 13.05) * Rot(0, 0, 0) * extrude(RegularPolygon(3.5, 6, major_radius=False, rotation=0), 3.2) for q in KULAK_VIDA])
         bx = 17.1 if sx > 0 else -22.1
-        rul = silx(8, bx, bx + 5, *MIL) - silx(4, bx - 1, bx + 6, *MIL)
+        rul = silx(8, bx, bx + 5, *MIL) - silx(4 if fren else 4.15, bx - 1, bx + 6, *MIL)      # burçta mil döner: 0,3 mm boşluk
         if fren:
             for q in (bx - .01, bx + 4.51):
                 rul -= silx(6.8, q, q + .5, *MIL) - silx(5.2, q, q + .5, *MIL)
@@ -346,9 +347,9 @@ def parcalar(ped):
         if sx > 0:
             yv = [(MIK_R * math.sin(q * yari), MIK_R * math.cos(q * yari)) for q in (-1, 1)]
             for q in yv:
-                s -= silx(MIK_D / 2 + GEC, x1 - MIK_H, x1 + 1, *q)
+                s -= silx(MIK_D / 2 + GEC, x1 - MIK_H - .15, x1 + 1, *q)
             if math.dist(*yv) < MIK_D + 1.6:      # araları çok ince kalacaksa iki mıknatıs tek yuvaya girer
-                s -= yan_levha(Sketch() + sar(*[daire(MIK_D / 2 + GEC, *q) for q in yv]), x1 - MIK_H, x1 + 1)
+                s -= yan_levha(Sketch() + sar(*[daire(MIK_D / 2 + GEC, *q) for q in yv]), x1 - MIK_H - .15, x1 + 1)
         ekle(k, ad, "#d8344f", "kol", (sx * 22, -30, 12), s)
     ekle("setskur", "Setskur (kolu mile kilitler)", "#6c737b", "kol", (0, -62, 12),
          [Plane((sx * 12.5, -4, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * extrude(Circle(1.25), 6) for sx in (-1, 1)])
@@ -511,16 +512,19 @@ def parcalar(ped):
     x0 = KOL_DIS + SENSOR_BOSLUK
     ekle("sensor", "SS49E hall sensörü (sabit)", "#111111", "sabit", (52, 0, 30), kutu(x0, x0 + 1.5, sy - 2, sy + 2, sz - 1.5, sz + 1.5))
     ekle("bacak", "Sensör bacakları", "#d9b44a", "sabit", (56, 0, 30),
-         [kutu(x0 + 1.5, 25, sy + q - .22, sy + q + .22, sz - .2, sz + .2) for q in (-1.27, 0, 1.27)])
+         [boru([(x0 + .75, sy + q, sz - 1.5), (x0 + .75, sy + q, sz - 2.4), (x0 + 1.75, sy + 2 * q, sz - 3.39), (27.2, sy + 2 * q, sz - 3.39)], .25) for q in (-1.27, 0, 1.27)])
     kz = 3.15
     ekle("kablo", "Sensör kablosu (üç tel sarılı)", "#ff9f1a", "sabit", (74, 0, 0),
-         [boru([(27.35, sy + 1 + q, sz - 5), (27.35, sy + 1 + q / 3, sz - 8.8)], TEL_DIS / 2) for q in (-2.54, 0, 2.54)] + [boru([(27.35, sy + 1, sz - 8.8), (23, *kyol[1]), (23, *kyol[2]), (23, *kyol[3]), (23, kyol[3][0], kz), (0, kyol[3][0], kz), (0, CIKIS[ped], kz)])])
+         [boru([(27.35, sy + q, sz - 5.93), (27.35, sy + 1 + q / 3, sz - 8.8)], TEL_DIS / 2) for q in (-2.54, 0, 2.54)] + [boru([(27.35, sy + 1, sz - 8.8), (23, *kyol[1]), (23, *kyol[2]), (23, *kyol[3]), (23, kyol[3][0], kz), (0, kyol[3][0], kz), (0, CIKIS[ped], kz)])])
     # Sensör kapağı: kartı ve kulaktaki kanalı örter, arka dayama cıvatasıyla tutulur
     kd = Sketch() + RectangleRounded(20, 25, 2).locate(Location((sy, sz - 2.5))) + trace(Polyline(*kyol[:4], (kyol[3][0], 8.2)), 9.5) + daire(6.5, *day[1])
     kd = kd - daire(6.7, *MIL) - daire(4.6, *day[0]) - dikd(y0 - 40, y0 + 60, -10, 8.2)
-    kp = yan_levha(kd, KULAK_DIS, KAPAK_DIS) - kutu(24, 29.1, sy - 8.4, sy + 8.4, sz - 12.6, sz + 8.4) - silx(V5, 20, 40, *day[1])
+    kp = yan_levha(kd, KULAK_DIS, KAPAK_DIS) - silx(V5, 20, 40, *day[1])
+    # Kartın yuvası; iki yandaki basamak kartı kulağa bastırır, alttaki iki köşe aşağı kaymasını önler
+    kp -= kutu(24, 26.8, sy - 7, sy + 7, sz - 7.7, sz + 8.5) + kutu(24, 29.1, sy - 4.7, sy + 4.7, sz - 12.6, sz + 8.5)
     ekle("sensor_kapak", "Sensör ve kablo kapağı", "#2f7fd1", "sabit", (76, 0, 30), kp)
-    ekle("kart", "Sensör kartı", "#2aa84a", "sabit", (62, 0, 30), kutu(25, 26.6, sy - 8, sy + 8, sz - 7, sz + 8))
+    ekle("kart", "Sensör kartı (delikli kart, 5x6 delik)", "#2aa84a", "sabit", (62, 0, 30), kutu(25, 26.6, sy - 6.35, sy + 6.35, sz - 7.2, sz + 8.04)
+         - [silx(.5, 24, 28, sy + 2.54 * i, sz + 6.77 - 2.54 * j) for i in range(-2, 3) for j in range(6)])
     return P
 
 

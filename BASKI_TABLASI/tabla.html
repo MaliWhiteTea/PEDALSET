@@ -42,7 +42,7 @@ const sayac=[];let suz='';const MALZ=[...new Set(D.parcalar.map(p=>p.malzeme))];
 for(const m of ['',...MALZ]){const b=el('button',{textContent:m||'Bütün malzemeler',onclick:()=>{suz=m;for(const q of $('malz').children)q.setAttribute('aria-pressed',q===b);for(const s of sayac)s.li.hidden=!!m&&s.p.malzeme!==m;for(const d of $('liste').children)d.hidden=!d.querySelector('li:not([hidden])')}});b.setAttribute('aria-pressed',!m);$('malz').append(b)}
 D.gruplar.forEach((gr,i)=>{const L=D.parcalar.filter(p=>p.adet[gr.k]),u=el('ul');
  for(const p of L){const say=el('small'),im=el('img',{src:KOK+p.resim,alt:'',loading:'lazy',draggable:false}),art=el('button',{className:'art',textContent:'+',title:'Tablaya ekle',onclick:()=>ekle(p)});art.setAttribute('aria-label',p.ad+', tablaya ekle');
-  const li=el('li',{},im,el('div',{},el('b',{textContent:p.ad}),el('small',{textContent:`${p.malzeme}, ${p.boy.join('×')} mm`}),say,...(p.olc?[el('small',{className:'olc',textContent:'Ölçü bekliyor'})]:[])),art);
+  const li=el('li',{},im,el('div',{},el('b',{textContent:p.ad}),el('small',{textContent:`${p.malzeme}, ${p.boy.join('×')} mm`}),say,...(p.olc?[el('small',{className:'olc',textContent:p.olc})]:[])),art);
   li.addEventListener('pointerdown',e=>{if(e.button||e.target===art||(e.pointerType==='touch'&&e.target!==im))return;e.preventDefault();cek(p,e,im)});u.append(li);sayac.push({p,li,say,gk:gr.k})}
  $('liste').append(el('details',{open:i===0},el('summary',{},gr.ad,el('span',{textContent:L.reduce((t,p)=>t+p.adet[gr.k],0)+' parça'})),el('button',{className:'hepsi',textContent:'Bu grubu tablaya ekle',onclick:()=>topluEkle(L.filter(p=>!suz||p.malzeme===suz),gr.k)}),u))});
 

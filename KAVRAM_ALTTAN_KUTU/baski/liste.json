@@ -39,7 +39,7 @@
    8
   ],
   "cm3": 17.16369703533454,
-  "olc": "mil yatağı (burç ya da 688ZZ)"
+  "olc": ""
  },
  {
   "dosya": "ortak_yatak_sol_x4.stl",
@@ -61,8 +61,8 @@
    16,
    5
   ],
-  "cm3": 0.75398223686155,
-  "olc": "8 mm mil"
+  "cm3": 0.7347792517664825,
+  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
  },
  {
   "dosya": "debriyaj_kulak_sag_x1.stl",
@@ -82,8 +82,8 @@
    65,
    8
   ],
-  "cm3": 15.482407668267394,
-  "olc": "mil yatağı (burç ya da 688ZZ) ve sensör"
+  "cm3": 15.689345168267392,
+  "olc": ""
  },
  {
   "dosya": "ortak_dayama_on_x6.stl",
@@ -129,7 +129,7 @@
    8
   ],
   "cm3": 13.99162554720519,
-  "olc": "8 mm mil"
+  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
  },
  {
   "dosya": "debriyaj_kol_sag_x1.stl",
@@ -149,8 +149,8 @@
    22,
    8
   ],
-  "cm3": 13.81048133595309,
-  "olc": "8 mm mil ve mıknatıs"
+  "cm3": 13.801424124111161,
+  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
  },
  {
   "dosya": "ortak_yuz_x2.stl",
@@ -300,8 +300,8 @@
    33,
    6
   ],
-  "cm3": 3.308471182265006,
-  "olc": "sensör kartı"
+  "cm3": 3.8076211822650072,
+  "olc": ""
  },
  {
   "dosya": "fren_taban_x1.stl",
@@ -343,7 +343,7 @@
    8
   ],
   "cm3": 17.010858435016136,
-  "olc": "mil yatağı (burç ya da 688ZZ)"
+  "olc": "688ZZ rulmanın dış çapı 16,0 mm, kalınlığı 5,0 mm olmalı"
  },
  {
   "dosya": "fren_kulak_sag_x1.stl",
@@ -363,8 +363,8 @@
    65,
    8
   ],
-  "cm3": 15.29229502216401,
-  "olc": "mil yatağı (burç ya da 688ZZ) ve sensör"
+  "cm3": 15.499232522163997,
+  "olc": "688ZZ rulmanın dış çapı 16,0 mm, kalınlığı 5,0 mm olmalı"
  },
  {
   "dosya": "fren_kol_sol_x1.stl",
@@ -385,7 +385,7 @@
    8
   ],
   "cm3": 13.758529403755066,
-  "olc": "8 mm mil"
+  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
  },
  {
   "dosya": "fren_kol_sag_x1.stl",
@@ -405,8 +405,8 @@
    22,
    8
   ],
-  "cm3": 13.5665674744311,
-  "olc": "8 mm mil ve mıknatıs"
+  "cm3": 13.556143246728201,
+  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
  },
  {
   "dosya": "fren_aci_blok_x1.stl",
@@ -573,8 +573,8 @@
    33,
    6
   ],
-  "cm3": 3.3610053675232896,
-  "olc": "sensör kartı"
+  "cm3": 3.8601553675232916,
+  "olc": ""
  },
  {
   "dosya": "gaz_taban_x1.stl",
@@ -616,7 +616,7 @@
    8
   ],
   "cm3": 17.176521109324526,
-  "olc": "mil yatağı (burç ya da 688ZZ)"
+  "olc": ""
  },
  {
   "dosya": "gaz_kulak_sag_x1.stl",
@@ -636,8 +636,8 @@
    65,
    8
   ],
-  "cm3": 15.499370399699377,
-  "olc": "mil yatağı (burç ya da 688ZZ) ve sensör"
+  "cm3": 15.706307899699366,
+  "olc": ""
  },
  {
   "dosya": "gaz_kol_sol_x1.stl",
@@ -658,7 +658,7 @@
    8
   ],
   "cm3": 13.525433256111048,
-  "olc": "8 mm mil"
+  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
  },
  {
   "dosya": "gaz_kol_sag_x1.stl",
@@ -678,8 +678,8 @@
    22,
    8
   ],
-  "cm3": 13.377334275444568,
-  "olc": "8 mm mil ve mıknatıs"
+  "cm3": 13.368277063654789,
+  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
  },
  {
   "dosya": "gaz_yuz_x1.stl",
@@ -804,8 +804,8 @@
    33,
    6
   ],
-  "cm3": 3.302496136259216,
-  "olc": "sensör kartı"
+  "cm3": 3.801646136259219,
+  "olc": ""
  },
  {
   "dosya": "kutu_kutu_govde_x1.stl",
@@ -826,7 +826,7 @@
    23
   ],
   "cm3": 49.17267819470141,
-  "olc": "profilin yan yuvası ve kart boyu"
+  "olc": "kart boyu ve profilin yan yuvası"
  },
  {
   "dosya": "kutu_kutu_kapak_x1.stl",

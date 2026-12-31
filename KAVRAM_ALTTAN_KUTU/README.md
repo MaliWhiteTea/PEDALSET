@@ -26,6 +26,13 @@ Kart kutusunun pedalların altında, iki profilin arasında durduğu deneme sür
 - Mile bilezik gerekmez: burç ve rulman yan kulağa içeriden girer, dışarı kaçmasını kulaktaki omuz, içeri kaçmasını kol önler. Mil 50 mm; iki koldaki setskurlar sıkılır.
 - Mil kulakların dışına, profil vidalarının kulelerine kayamaz. Bu yüzden mil sonradan yandan sokulmaz: kulaklar, burçlar, mil ve kollar birleştirilip tabana birlikte indirilir.
 
+## Sensör kartı
+
+- Delikli karttan 5x6 deliklik parça kesilir (yaklaşık 12,7 x 15,2 mm, en çok 13,8 x 16).
+- Dik tutulduğunda SS49E'nin bacakları alttan ikinci sıranın ortadaki üç deliğine, kablolar en alt sıraya gelir. Bacaklar 1,27 mm aralıklıdır, dıştaki ikisi açılır.
+- Sensör kartın kulağa bakan yüzünde durur, etiketli yüzü mıknatıslara bakar. Önce bacaklar gevşek bırakılır, sensör kulaktaki yuvanın dibine dayanır, sonra lehimlenir. Yüzü karttan 4,5 mm önde olur; mıknatısa 4 mm kalır.
+- Mil deliği kolda 8,2, burçta 8,3 mm; mıknatıs yuvası 6,2 x 3,15 mm çizildi.
+
 ## Vidalar
 
 Tasarım eldeki vidalara göre uyarlandı (boylar başsız).
