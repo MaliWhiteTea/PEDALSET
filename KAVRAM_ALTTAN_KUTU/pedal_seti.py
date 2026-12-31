@@ -167,6 +167,15 @@ def sar(*s):
 
 
 SOMUN = {2.5: (8.0, 4.7), 2: (7.0, 3.2), 1.5: (5.5, 2.4)}      # vida yarıçapı: somunun anahtar ağzı ve kalınlığı (ISO 4032)
+PROFIL_OTURMA, BAS_Z = 20.1, 3.2   # M5x25 profil vidasının ve alttan M4x20 kulak vidasının oturduğu yükseklik (Mali'nin elindeki yıldız mercimek başlılar)
+
+
+def bas_yuvasi(x, y):
+    """Tabanın altından M4 mercimek baş yuvası. Tavanı iki adımda daralır ki desteksiz köprü kurulabilsin."""
+    d = silz(4.2, BAS_Z - .01, 9, x, y)
+    return silz(V4, -1, 9, x, y) + silz(4.2, -1, BAS_Z, x, y) + (d & kutu(x - V4, x + V4, y - 5, y + 5, BAS_Z - .01, BAS_Z + .2)) + kutu(x - V4, x + V4, y - V4, y + V4, BAS_Z, BAS_Z + .4)
+
+
 KOL_BAS, KOL_SOMUN = 2.6, 3.5      # koldaki gömme yuvaların derinliği: sağda bombe başlı M4x30 (ISO 7380), solda M4 somun
 
 
@@ -243,7 +252,7 @@ def parcalar(ped):
     # Taban
     fren = ped == "fren"
     t = Sketch() + RectangleRounded(80, 155, 6) + [Pos(0, s * 70.5) * RectangleRounded(81, 14, 6.9) for s in (-1, 1)]
-    t += Pos(0, -75.25) * RectangleRounded(86, 10.5, 2)          # ön kulak vidasının çevresinde et kalsın
+    t += Pos(0, -75.6) * RectangleRounded(86, 11.2, 2)          # ön kulak vidasının çevresinde et kalsın
     t = extrude(t, TABAN_K)
     # Yan kirişler: tam frende tabanın kulak ile destek arasında bükülmesini önler
     kz = 26 if fren else 18
@@ -251,15 +260,18 @@ def parcalar(ped):
     for q in (-1, 1):
         yan += kutu(26.6, 36, *((62, 78) if q > 0 else (-80.5, -62)), 0, 14)
     t += [yan, mirror(yan, Plane.YZ)]
+    for sx in (-1, 1):             # profil vidalarının kuleleri: eldeki M5x25 bunların üstüne oturur
+        for s in (-1, 1):
+            t += silz(7.5, 0, PROFIL_OTURMA, sx * 33.5, s * 70.5) & kutu(*sorted((sx * 26.3, sx * 43)), -90, 90, -1, 30)
     if fren:                       # ön destek vidalarının çekişini iki kirişe dağıtan enine kiriş
         t += yan_levha(make_face(Polyline((-20, 0), (-9.4, 0), (-9.4, 8.6), (-15.5, 16), (-20, 16), close=True)), -36, 36)
     for s in (-1, 1):
         for sx in (-1, 1):
-            t -= silz(2.75, -1, 9, sx * 33.5, s * 70.5) + silz(5.2, TABAN_K, 30, sx * 33.5, s * 70.5)
-            # Kulağın dili üstten girer; kulağı alttan iki gömme M4 vida çeker
+            t -= silz(V5, -1, 30, sx * 33.5, s * 70.5) + silz(5.4, PROFIL_OTURMA, 30, sx * 33.5, s * 70.5)
+            # Kulağın dili üstten girer; kulağı alttan iki M4x20 vida çeker
             t -= kutu(sx * 21 - 4.2, sx * 21 + 4.2, *(q + s_ * .15 for q, s_ in zip(KULAK_DIL, (-1, 1))), -1, 9)
             for q in KULAK_VIDA:
-                t -= silz(V4, -1, 9, sx * 21, q) + Pos(sx * 21, q, 1.2) * Cone(4.3, V4, 2.4)
+                t -= bas_yuvasi(sx * 21, q)
             for q in ay_vida:
                 if fren and q == 0:  # alttan gömme başlı, boydan boya geçen vida
                     t -= silz(V4, -1, 9, sx * 21, q) + Pos(sx * 21, q, 1.2) * Cone(4.3, V4, 2.4)
@@ -289,8 +301,10 @@ def parcalar(ped):
     for sx, k, ad in ((-1, "kulak_sol", "Sol kulak"), (1, "kulak_sag", "Sağ kulak (sensörlü)")):
         x0, x1 = (KULAK_IC, KULAK_DIS) if sx > 0 else (-KULAK_DIS, -KULAK_IC)
         dis = ust + ayak + trace(Polyline(*kyol[:4]), KANAL_G + 5) if sx > 0 else ust + ayak      # kanalın iki yanında dolgu kalsın
-        s = yan_levha(dis, x0, x1) - silx(6, x0 - 1, x1 + 1, *MIL)
-        s -= silx(8 + GEC, 20, 26, *MIL) if sx > 0 else silx(8 + GEC, -26, -20, *MIL)
+        s = yan_levha(dis, x0, x1) - silx(6.8, x0 - 1, x1 + 1, *MIL)
+        # Burç yuvası içeriden açılır: dışta 45 derecelik omuz, içte kol burcu tutar; mile bilezik gerekmez
+        omuz = silx(8 + GEC, 16, 22.2, *MIL) + Plane((22.2, *MIL), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * extrude(Circle(8 + GEC), 1.2 + GEC, taper=45)
+        s -= omuz if sx > 0 else mirror(omuz, Plane.YZ)
         for q in day:
             s -= silx(V5, x0 - 1, x1 + 1, *q)
         if sx > 0:
@@ -299,25 +313,23 @@ def parcalar(ped):
             s -= yan_levha(trace(Polyline(*kyol), KANAL_G - .5), KULAK_DIS - 4.5, 26)
             s -= kutu(16, 26, y0 + KABLO_Y - KANAL_G / 2, y0 + KABLO_Y + KANAL_G / 2, -1, KANAL_D)
         for q in KULAK_VIDA:       # dik vida yolu ve yandan sokulan M4 somunun penceresi
-            s -= silz(V4, 7, 21.5, sx * 21, q) + kutu(sx * 21 - 5, sx * 21 + 5, q - 3.6, q + 3.6, 13, 16.5)
+            s -= silz(V4, 7, BAS_Z + 20.3, sx * 21, q) + kutu(sx * 21 - 5, sx * 21 + 5, q - 3.6, q + 3.6, 13, 16.5)
         ekle(k, ad, "#2f7fd1", "sabit", (sx * 42, 0, 0), s)
-        ekle("vida_" + k, "Kulak vidaları (M4x20 gömme) ve somunları", "#9aa1a9", "sabit", (sx * 42, 0, -30),
-             [silz(2, .1, 20, sx * 21, q) + Pos(sx * 21, q, 1.25) * Cone(4, 2, 2.3) + Pos(sx * 21, q, 13.05) * Rot(0, 0, 0) * extrude(RegularPolygon(3.5, 6, major_radius=False, rotation=0), 3.2) for q in KULAK_VIDA])
-        bx = 20 if sx > 0 else -25
+        ekle("vida_" + k, "Kulak vidaları (M4x20) ve somunları", "#9aa1a9", "sabit", (sx * 42, 0, -30),
+             [silz(2, BAS_Z, BAS_Z + 20, sx * 21, q) + silz(4, BAS_Z - 3.1, BAS_Z, sx * 21, q) + Pos(sx * 21, q, 13.05) * Rot(0, 0, 0) * extrude(RegularPolygon(3.5, 6, major_radius=False, rotation=0), 3.2) for q in KULAK_VIDA])
+        bx = 17.1 if sx > 0 else -22.1
         rul = silx(8, bx, bx + 5, *MIL) - silx(4, bx - 1, bx + 6, *MIL)
         if fren:
             for q in (bx - .01, bx + 4.51):
                 rul -= silx(6.8, q, q + .5, *MIL) - silx(5.2, q, q + .5, *MIL)
         ekle("yatak_" + k[6:], "688ZZ rulman (8x16x5)" if fren else "Basılmış burç (8x16x5)", "#e8c33a" if fren else "#f0e2c4",
              "sabit", (sx * 62, 0, 0), rul)
-        ekle("bilezik_" + k[6:], "Mil bileziği", "#8d949c", "sabit", (sx * 80, 0, 0),
-             silx(6, 25.2, 31.2, *MIL) - silx(4, 25, 32, *MIL) if sx > 0 else silx(6, -31.2, -25.2, *MIL) - silx(4, -32, -25, *MIL))
     for q, k, ad, pat in ((day[0], "dayama_on", "Bırakma dayaması", (0, -45, 20)), (day[1], "dayama_arka", "Basma dayaması", (0, 34, 14))):
         ekle(k, ad, "#4a5058", "sabit", pat, silx(4, -16.9, 16.9, *q) - silx(V5, -17, 17, *q))
         ekle("civata_" + k[7:], "Dayama cıvatası (M5)", "#9aa1a9", "sabit", (90, *pat[1:]),
              vida_x(2.5, -KULAK_DIS, KAPAK_DIS if k == "dayama_arka" else KULAK_DIS, *q, 4.25, 5))
 
-    ekle("mil", "8 mm düz mil", "#eef1f4", "kol", (0, -38, -14), silx(4, -32, 32))
+    ekle("mil", "8 mm düz mil", "#eef1f4", "kol", (0, -38, -14), silx(4, -KULAK_DIS, KULAK_DIS))
 
     # Kollar
     kg = kol_sekli(c)
@@ -354,15 +366,15 @@ def parcalar(ped):
     for q in YUZ_VIDA:
         levha -= yv(V4, on - 1, 0, q) + yv(4.4, on - 1, vb, q)
     ekle("yuz", "Pedal yüzü", "#23262b", "yuz", (0, -85, 28), levha)
-    ekle("yuz_vida", "Yüz vidaları (M4x16) ve somunları", "#9aa1a9", "yuz", (0, -112, 28),
-         [yv(2, vb, vb + 16, q) + yv(3.8, vb - 2.4, vb, q) + kutu(-3.5, 3.5, YUZ_ARKA + 7.5, YUZ_ARKA + 10.7, q - 3.5, q + 3.5) for q in YUZ_VIDA])
+    ekle("yuz_vida", "Yüz vidaları (M4x20) ve somunları", "#9aa1a9", "yuz", (0, -112, 28),
+         [yv(2, vb, vb + 20, q) + yv(4, vb - 3.1, vb, q) + kutu(-3.5, 3.5, YUZ_ARKA + 7.5, YUZ_ARKA + 10.7, q - 3.5, q + 3.5) for q in YUZ_VIDA])
     dlk = []
     for q in YATIS:
         dv, du = don((0, 19), BIRAK - q["aci"])
         dlk += [q["L"], (q["L"][0] + dv, q["L"][1] + du)]
     yuz = yan_levha(Sketch() + sar(*[daire(4.5, *q) for q in dlk], dikd(YUZ_ARKA, YUZ_ARKA + 12, 0, 33)), -8.4, 8.4)
     for q in YUZ_VIDA:             # vida yolu ve yandan sokulan somunun yuvası
-        yuz -= yv(V4, YUZ_ARKA - 1, YUZ_ARKA + 13, q) + kutu(-3.7, 9, YUZ_ARKA + 7.4, YUZ_ARKA + 10.9, q - 3.6, q + 3.6)
+        yuz -= yv(V4, YUZ_ARKA - 1, YUZ_ARKA + 16.3, q) + kutu(-3.7, 9, YUZ_ARKA + 7.4, YUZ_ARKA + 10.9, q - 3.6, q + 3.6)
     for q in dlk:
         yuz -= silx(V4, -10, 10, *q)
     if fren:                       # her kademede iticinin geçtiği yer
@@ -419,9 +431,10 @@ def parcalar(ped):
                 s -= silx(V4, x0 - 1, x1 + 1, 0, q)
             s -= silx(V5, x0 - 1, x1 + 1, v, u)
             ekle("on_kulak_" + ("sag" if x > 0 else "sol"), "Yay kulağı", YAY_RENK, "kol", (52 if x > 0 else -52, 0, 0), s)
-            q = vida_x(2.5, KOL_DIS, YAN + 1.9, v, u, 4.25, 5)      # somun kulağın iç yüzünde
+            # Eldeki M5x25: baş içeride, somun dışarıda (ucu içeri bakarsa açı bloğuna değer)
+            q = silx(4.75, KOL_DIS - 3.7, KOL_DIS, v, u) + silx(2.5, KOL_DIS, KOL_DIS + 25, v, u) + altigen(8, YAN + 1.9, YAN + 6.6, v, u)
             ps.append(q if x > 0 else mirror(q, Plane.YZ))
-        ekle("pim_on", "Amortisörün ön cıvatası (M5)", "#9aa1a9", "kol", (84 if len(ps) > 1 else -84, 10, 22), ps)
+        ekle("pim_on", "Amortisörün ön cıvatası (M5x25)", "#9aa1a9", "kol", (84 if len(ps) > 1 else -84, 10, 22), ps)
 
     # Arka pim (M3)
     if c["yer"] == (0,):
@@ -490,8 +503,8 @@ def parcalar(ped):
     ekle("vida_destek", "Destek vidaları (M4)", "#9aa1a9", "sabit", (0, 60, 32),
          [silz(2, .1, 30, sx * 21, q) + Pos(sx * 21, q, 1.25) * Cone(4, 2, 2.3) + Pos(sx * 21, q, 24) * extrude(RegularPolygon(3.5, 6, major_radius=False), 3.2)
           if fren and q == 0 else silz(1.65, 1, 12, sx * 21, q) + silz(3.5, 12, 15, sx * 21, q) for sx in (-1, 1) for q in ay_vida])
-    ekle("vida_profil", "Profil vidaları (M5) ve T somun", "#9aa1a9", "sabit", (0, 0, 40),
-         [silz(2.5, -4.9, TABAN_K, a * 33.5, b * 70.5) + silz(4.5, TABAN_K, TABAN_K + 4, a * 33.5, b * 70.5)
+    ekle("vida_profil", "Profil vidaları (M5x25) ve T somun", "#9aa1a9", "sabit", (0, 0, 40),
+         [silz(2.5, PROFIL_OTURMA - 25, PROFIL_OTURMA, a * 33.5, b * 70.5) + silz(4.75, PROFIL_OTURMA, PROFIL_OTURMA + 3.7, a * 33.5, b * 70.5)
           + kutu(a * 33.5 - 5, a * 33.5 + 5, b * 70.5 - 4.2, b * 70.5 + 4.2, -4.9, -2.1) for a in (-1, 1) for b in (-1, 1)])
 
     # Sensör
@@ -663,8 +676,9 @@ def kutu_parcalari():
     for x in (-100, 0):
         kn -= kutu(x - 4, x + 4, 50, y1 + 1, z1 - d - 1, z1 + 1)
     ekle("kanal", "Kablo kanalı", "#3b4048", (0, -30, -25), kn, "kutu")
-    ekle("kutu_profil", "Kanalı profile bağlayan M5 vidalar", "#9aa1a9", (0, -60, -25),
-         [yv_(2.5, x, -10, y0, 65.4) + yv_(4.5, x, -10, y0 - 3.5, y0) + kutu(x - 5, x + 5, 62.6, 65.4, -14.2, -5.8) for x in bag], "kutu")
+    ekle("kanal_pul", "Kanal vidası burcu", "#3b4048", (0, -45, -25), [yv_(5.2, x, -10, y0 - 5.6, y0) - yv_(V5, x, -10, y0 - 6, y0 + 1) for x in bag], "kutu")
+    ekle("kutu_profil", "Kanalı profile bağlayan M5x25 vidalar", "#9aa1a9", (0, -60, -25),
+         [yv_(2.5, x, -10, y0 - 5.6, 65.4) + yv_(4.75, x, -10, y0 - 9.3, y0 - 5.6) + kutu(x - 5, x + 5, 62.6, 65.4, -14.2, -5.8) for x in bag], "kutu")
     ay = [(x, s * 70.5) for x in (-134, 0, 134) for s in (-1, 1)]
     ekle("ayak", "TPU ayak (yükseltir, kaydırmaz)", "#23262b", (0, 0, -45), [ayak_yap(x, y) for x, y in ay], "kutu")
     ekle("vida_ayak_alt", "Ayak vidaları (M5)", "#9aa1a9", (0, 0, -70),
@@ -673,11 +687,11 @@ def kutu_parcalari():
     m = Pos(0, 0, .2) * extrude(Sketch() + sar(daire(6.4, mx, my), daire(3, 156.2, 52), daire(3, 156.2, 47)), 4)
     m += kutu(154.5, 158.5, 45, 54, -9, 1)
     ekle("mandal", "Mandal (çekmeceyi kilitler)", "#d8344f", (0, 0, 30), m - silz(V5, -1, 9, mx, my), "mandal")
-    ekle("vida_mandal", "Mandal vidası (M5)", "#9aa1a9", (0, 0, 55), silz(2.5, -4.9, 4.2, mx, my) + silz(4.5, 4.2, 7.7, mx, my) + kutu(mx - 5, mx + 5, my - 4.2, my + 4.2, -4.9, -2.1), "kutu")
+    ekle("vida_mandal", "Mandal vidası (M5x10 ve pul)", "#9aa1a9", (0, 0, 55), silz(2.5, -4.9, 4.2, mx, my) + silz(4.5, 4.2, 7.7, mx, my) + kutu(mx - 5, mx + 5, my - 4.2, my + 4.2, -4.9, -2.1), "kutu")
     dx, dy = DURDUR
     q = kutu(143.4, 158.7, -79, -62.9, 0, 4) + kutu(155.2, 158.7, -79, -62.9, -14, 4) + kutu(148, 156, -65, -62.9, -12.6, -7.4)
     ekle("durdurucu", "Durdurucu (çekmece fazla çekilmesin)", "#d8344f", (40, 0, 10), q - silz(V5, -1, 9, dx, dy), "kutu")
-    ekle("vida_durdur", "Durdurucu vidası (M5)", "#9aa1a9", (40, 0, 40), silz(2.5, -4.9, 4, dx, dy) + silz(4.5, 4, 7.5, dx, dy) + kutu(dx - 5, dx + 5, dy - 4.2, dy + 4.2, -4.9, -2.1), "kutu")
+    ekle("vida_durdur", "Durdurucu vidası (M5x10 ve pul)", "#9aa1a9", (40, 0, 40), silz(2.5, -4.9, 4, dx, dy) + silz(4.5, 4, 7.5, dx, dy) + kutu(dx - 5, dx + 5, dy - 4.2, dy + 4.2, -4.9, -2.1), "kutu")
     return P
 
 
@@ -773,7 +787,7 @@ def takma_denetle(ped):
     c = PEDAL[ped]
     if ped == "fren":
         M["tpu"] = [yerlesim(c, BIRAK)[0]["tpu"] * s for s in P["tpu"]]
-    M = {k: v for k, v in M.items() if not k.startswith(("bilezik", "civata", "dayama", "yatak", "sensor", "bacak", "kablo", "kart", "vida"))}
+    M = {k: v for k, v in M.items() if not k.startswith(("civata", "dayama", "yatak", "sensor", "bacak", "kablo", "kart", "vida"))}
     for k in [q for q in ("tpu", "hucre", "arka_destek", "tpu_destek", "kulak_sag", "kulak_sol") if q in M]:
         s = M.pop(k)
         for h in (.5, 2, 5, 9, 15, 25, 45, 80):
@@ -783,6 +797,13 @@ def takma_denetle(ped):
                         i = (Pos(0, 0, h) * x) & y
                         if i and sum(q.volume for q in i.solids()) > .05:
                             yaz.append(f"SORUN: {ped} {k} yukarı {h} mm çekilince {b} parçasına takılıyor")
+    # Mil kulelerin arasından yandan giremez: iki kulak, burçlar, mil ve kollar birlikte yukarıdan iner
+    birim = [Pos(0, *MIL) * x if k.startswith(("mil", "kol")) else x for k in ("mil", "kol_sag", "kol_sol", "kulak_sag", "kulak_sol", "yatak_sag", "yatak_sol") for x in P[k]]
+    for h in (.5, 2, 5, 9, 15, 25):
+        for x in birim:
+            i = (Pos(0, 0, h) * x) & P["taban"][0]
+            if i and sum(q.volume for q in i.solids()) > .05:
+                yaz.append(f"SORUN: {ped} milli birim yukarı {h} mm çekilince tabana takılıyor")
     return bool(yaz), "\n".join(yaz) or f"{ped}: takma sırası denetlendi, parçalar yerine giriyor"
 
 
@@ -816,7 +837,7 @@ def denetle(ped):
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     hata = False
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor(2) as ex:
         for h, y in [f.result() for f in [ex.submit(cekmece_denetle)] + [ex.submit(takma_denetle, a) for a in PEDAL] + [ex.submit(denetle, a) for a in PEDAL]]:
             print(y)
             hata |= h

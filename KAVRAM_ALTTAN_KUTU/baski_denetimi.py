@@ -17,7 +17,7 @@ ters = lambda v: tuple(-q for q in v)
 YON = dict(taban=Z, kulak_sag=X, kulak_sol=ters(X), kol_sag=X, kol_sol=ters(X), aci_blok=X, yuz=ters(Y), itici=ters(Y),
            arka_destek=Z, on_kulak_sag=ters(X), on_kulak_sol=X, tpu_destek=Z, sensor_kapak=ters(X),
            dayama_on=X, dayama_arka=X, ara_arka=X, yatak_sag=X, yatak_sol=X, tpu=Z,
-           kutu_govde=Z, kutu_kapak=ters(Z), kutu_panel=X, kanal=Y, ayak=ters(Z), mandal=ters(Z), durdurucu=ters(Y))
+           kutu_govde=Z, kutu_kapak=ters(Z), kutu_panel=X, kanal=Y, kanal_pul=Y, ayak=ters(Z), mandal=ters(Z), durdurucu=ters(Y))
 
 
 def denetle(s, yon):

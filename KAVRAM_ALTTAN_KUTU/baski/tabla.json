@@ -43,12 +43,12 @@
    "malzeme": "PLA+ ya da PETG",
    "boy": [
     86,
-    158,
-    18
+    159,
+    20
    ],
    "olc": "",
-   "gram": 148,
-   "dk": 232,
+   "gram": 154,
+   "dk": 248,
    "renk": [
     0.231,
     0.251,
@@ -223,12 +223,12 @@
    "malzeme": "PLA+ ya da PETG",
    "boy": [
     86,
-    158,
+    159,
     26
    ],
    "olc": "",
-   "gram": 170,
-   "dk": 280,
+   "gram": 176,
+   "dk": 296,
    "renk": [
     0.231,
     0.251,
@@ -399,12 +399,12 @@
    "malzeme": "PLA+ ya da PETG",
    "boy": [
     86,
-    158,
-    18
+    159,
+    20
    ],
    "olc": "",
-   "gram": 100,
-   "dk": 155,
+   "gram": 105,
+   "dk": 168,
    "renk": [
     0.231,
     0.251,
@@ -537,6 +537,28 @@
    "olc": "",
    "gram": 14,
    "dk": 29,
+   "renk": [
+    0.231,
+    0.251,
+    0.282
+   ]
+  },
+  {
+   "dosya": "kutu_kanal_pul_x2.stl",
+   "ad": "Kanal vidası burcu",
+   "resim": "resim/kutu_kanal_pul_x2.jpg",
+   "adet": {
+    "kutu": 2
+   },
+   "malzeme": "PLA",
+   "boy": [
+    10,
+    10,
+    6
+   ],
+   "olc": "",
+   "gram": 1,
+   "dk": 3,
    "renk": [
     0.231,
     0.251,
@@ -734,8 +756,8 @@
     8
    ],
    "olc": "mil yatağı (burç ya da 688ZZ)",
-   "gram": 21,
-   "dk": 43,
+   "gram": 20,
+   "dk": 42,
    "renk": [
     0.184,
     0.498,
@@ -756,7 +778,7 @@
     8
    ],
    "olc": "mil yatağı (burç ya da 688ZZ) ve sensör",
-   "gram": 19,
+   "gram": 18,
    "dk": 46,
    "renk": [
     0.184,
@@ -778,7 +800,7 @@
     8
    ],
    "olc": "8 mm mil",
-   "gram": 17,
+   "gram": 16,
    "dk": 33,
    "renk": [
     0.847,
@@ -955,7 +977,7 @@
    ],
    "olc": "profilin yan yuvası ve kart boyu",
    "gram": 54,
-   "dk": 98,
+   "dk": 99,
    "renk": [
     0.231,
     0.251,

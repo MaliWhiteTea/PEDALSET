@@ -1,182 +1,186 @@
 {
  "debriyaj_ara_arka_x2.stl": {
-  "sure": "2m 50s",
-  "gram": 1
+  "gram": 1,
+  "sure": "2m 50s"
  },
  "debriyaj_arka_destek_x1.stl": {
-  "sure": "1h 36m 51s",
-  "gram": 43
+  "gram": 43,
+  "sure": "1h 36m 51s"
  },
  "debriyaj_kol_sag_x1.stl": {
-  "sure": "31m 56s",
-  "gram": 17
+  "gram": 17,
+  "sure": "31m 56s"
  },
  "debriyaj_kol_sol_x1.stl": {
-  "sure": "30m 40s",
-  "gram": 17
+  "gram": 17,
+  "sure": "30m 40s"
  },
  "debriyaj_kulak_sag_x1.stl": {
-  "sure": "45m 1s",
-  "gram": 19
+  "gram": 19,
+  "sure": "44m 49s"
  },
  "debriyaj_kulak_sol_x1.stl": {
-  "sure": "42m 44s",
-  "gram": 21
+  "gram": 21,
+  "sure": "42m 35s"
  },
  "debriyaj_on_kulak_sag_x1.stl": {
-  "sure": "15m 4s",
-  "gram": 7
+  "gram": 7,
+  "sure": "15m 4s"
  },
  "debriyaj_on_kulak_sol_x1.stl": {
-  "sure": "14m 40s",
-  "gram": 7
+  "gram": 7,
+  "sure": "14m 40s"
  },
  "debriyaj_sensor_kapak_x1.stl": {
-  "sure": "8m 16s",
-  "gram": 3
+  "gram": 3,
+  "sure": "8m 16s"
  },
  "debriyaj_taban_x1.stl": {
-  "sure": "3h 52m 3s",
-  "gram": 148
+  "gram": 154,
+  "sure": "4h 7m 58s"
  },
  "fren_aci_blok_x1.stl": {
-  "sure": "47m 59s",
-  "gram": 15
+  "gram": 15,
+  "sure": "48m 3s"
  },
  "fren_arka_destek_x1.stl": {
-  "sure": "18m 59s",
-  "gram": 4
+  "gram": 4,
+  "sure": "18m 59s"
  },
  "fren_hucre_x1.stl": {
-  "sure": "8m 41s",
-  "gram": 4
+  "gram": 4,
+  "sure": "8m 41s"
  },
  "fren_itici_x1.stl": {
-  "sure": "14m 54s",
-  "gram": 6
+  "gram": 6,
+  "sure": "14m 54s"
  },
  "fren_kol_sag_x1.stl": {
-  "sure": "33m 40s",
-  "gram": 16
+  "gram": 16,
+  "sure": "33m 43s"
  },
  "fren_kol_sol_x1.stl": {
-  "sure": "32m 50s",
-  "gram": 17
+  "gram": 16,
+  "sure": "33m 9s"
  },
  "fren_kulak_sag_x1.stl": {
-  "sure": "45m 34s",
-  "gram": 19
+  "gram": 18,
+  "sure": "45m 33s"
  },
  "fren_kulak_sol_x1.stl": {
-  "sure": "42m 38s",
-  "gram": 21
+  "gram": 20,
+  "sure": "42m 26s"
  },
  "fren_on_kulak_sol_x1.stl": {
-  "sure": "9m 59s",
-  "gram": 4
+  "gram": 4,
+  "sure": "9m 59s"
  },
  "fren_sensor_kapak_x1.stl": {
-  "sure": "8m 18s",
-  "gram": 3
+  "gram": 3,
+  "sure": "8m 18s"
  },
  "fren_taban_x1.stl": {
-  "sure": "4h 39m 55s",
-  "gram": 170
+  "gram": 176,
+  "sure": "4h 55m 54s"
  },
  "fren_tpu_destek_x1.stl": {
-  "sure": "3h 31m 48s",
-  "gram": 149
+  "gram": 149,
+  "sure": "3h 31m 48s"
  },
  "fren_tpu_x1.stl": {
-  "sure": "33m 58s",
-  "gram": 5
+  "gram": 5,
+  "sure": "33m 58s"
  },
  "gaz_ara_arka_x2.stl": {
-  "sure": "2m 48s",
-  "gram": 1
+  "gram": 1,
+  "sure": "2m 48s"
  },
  "gaz_arka_destek_x1.stl": {
-  "sure": "24m 33s",
-  "gram": 10
+  "gram": 10,
+  "sure": "24m 33s"
  },
  "gaz_kol_sag_x1.stl": {
-  "sure": "35m 34s",
-  "gram": 16
+  "gram": 16,
+  "sure": "35m 38s"
  },
  "gaz_kol_sol_x1.stl": {
-  "sure": "34m 47s",
-  "gram": 16
+  "gram": 16,
+  "sure": "34m 59s"
  },
  "gaz_kulak_sag_x1.stl": {
-  "sure": "45m 5s",
-  "gram": 19
+  "gram": 19,
+  "sure": "44m 43s"
  },
  "gaz_kulak_sol_x1.stl": {
-  "sure": "42m 38s",
-  "gram": 21
+  "gram": 21,
+  "sure": "42m 37s"
  },
  "gaz_on_kulak_sag_x1.stl": {
-  "sure": "7m 49s",
-  "gram": 3
+  "gram": 3,
+  "sure": "7m 49s"
  },
  "gaz_on_kulak_sol_x1.stl": {
-  "sure": "8m 7s",
-  "gram": 3
+  "gram": 3,
+  "sure": "8m 7s"
  },
  "gaz_sensor_kapak_x1.stl": {
-  "sure": "8m 16s",
-  "gram": 3
+  "gram": 3,
+  "sure": "8m 16s"
  },
  "gaz_taban_x1.stl": {
-  "sure": "2h 35m 14s",
-  "gram": 100
+  "gram": 105,
+  "sure": "2h 47m 43s"
  },
  "gaz_yuz_x1.stl": {
-  "sure": "41m 1s",
-  "gram": 23
+  "gram": 23,
+  "sure": "41m 1s"
  },
  "kutu_ayak_x6.stl": {
-  "sure": "23m 59s",
-  "gram": 6
+  "gram": 6,
+  "sure": "23m 59s"
  },
  "kutu_durdurucu_x1.stl": {
-  "sure": "8m 41s",
-  "gram": 2
+  "gram": 2,
+  "sure": "8m 41s"
+ },
+ "kutu_kanal_pul_x2.stl": {
+  "gram": 1,
+  "sure": "2m 49s"
  },
  "kutu_kanal_x1.stl": {
-  "sure": "29m 27s",
-  "gram": 14
+  "gram": 14,
+  "sure": "29m 27s"
  },
  "kutu_kutu_govde_x1.stl": {
-  "sure": "1h 38m 26s",
-  "gram": 54
+  "gram": 54,
+  "sure": "1h 38m 46s"
  },
  "kutu_kutu_kapak_x1.stl": {
-  "sure": "16m 48s",
-  "gram": 12
+  "gram": 12,
+  "sure": "16m 48s"
  },
  "kutu_kutu_panel_x1.stl": {
-  "sure": "4m 5s",
-  "gram": 2
+  "gram": 2,
+  "sure": "4m 5s"
  },
  "kutu_mandal_x1.stl": {
-  "sure": "7m 24s",
-  "gram": 2
+  "gram": 2,
+  "sure": "7m 24s"
  },
  "ortak_aci_blok_x2.stl": {
-  "sure": "47m 39s",
-  "gram": 15
+  "gram": 15,
+  "sure": "47m 37s"
  },
  "ortak_dayama_on_x6.stl": {
-  "sure": "15m 25s",
-  "gram": 1
+  "gram": 1,
+  "sure": "15m 25s"
  },
  "ortak_yatak_sol_x4.stl": {
-  "sure": "2m 58s",
-  "gram": 1
+  "gram": 1,
+  "sure": "2m 58s"
  },
  "ortak_yuz_x2.stl": {
-  "sure": "40m 8s",
-  "gram": 23
+  "gram": 23,
+  "sure": "40m 8s"
  }
 }

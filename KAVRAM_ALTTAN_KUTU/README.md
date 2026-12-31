@@ -14,7 +14,7 @@ Kart kutusunun pedalların altında, iki profilin arasında durduğu deneme sür
 
 ## Asıl modelden farkları
 
-1. **Yan kulakların bağlantısı.** Asıl modelde kulağın dibi tabandaki yuvadan geçmiyor, yani kulak yerine takılamıyor. Burada kulak üstten girer, alttan iki gömme M4x20 vida ve kulağın içindeki somunla sıkılır.
+1. **Yan kulakların bağlantısı.** Asıl modelde kulağın dibi tabandaki yuvadan geçmiyor, yani kulak yerine takılamıyor. Burada kulak üstten girer, alttan iki M4x20 vida ve kulağın içindeki somunla sıkılır.
 2. **Taban.** Düz 8 mm taban 600 N frende yaklaşık 4 mm bükülüyordu. İki yanına kiriş (frende 26 mm, öbürlerinde 18 mm yüksek), frende kulaklarla destek arasına bir de enine kiriş eklendi.
 3. **Kulağın topuğu** 9 mm arkaya uzadı; basma dayamasının altındaki keskin iç köşe dolduruldu.
 4. **Fren desteği.** Yukarı çekilen iki ön vida artık alttan gömme M4x30, tabanı ve desteği boydan boya geçip üstte somunla sıkılıyor. Somunların altına pul konmalı.
@@ -23,6 +23,20 @@ Kart kutusunun pedalların altında, iki profilin arasında durduğu deneme sür
 
 - Her sensörün üç teli birbirine sarılı geçebilir: tel 1,3 mm, demet 2,8 mm. Bütün yol 3,2 mm'lik demetle denetlendi.
 - Gaz yay kulağının ve fren iticisinin vidaları M4x30 bombe başlı (ISO 7380). Silindir başlı M4 yuvaya sığmaz, yan kulağa değer. Somun sol koldaki altıgen yuvaya girer.
+- Mile bilezik gerekmez: burç ve rulman yan kulağa içeriden girer, dışarı kaçmasını kulaktaki omuz, içeri kaçmasını kol önler. Mil 50 mm; iki koldaki setskurlar sıkılır.
+- Mil kulakların dışına, profil vidalarının kulelerine kayamaz. Bu yüzden mil sonradan yandan sokulmaz: kulaklar, burçlar, mil ve kollar birleştirilip tabana birlikte indirilir.
+
+## Vidalar
+
+Tasarım eldeki vidalara göre uyarlandı (boylar başsız).
+
+| Eldeki vida | Yeri | Adet |
+|---|---|---|
+| M5x25 yıldız başlı | Taban-profil 12, amortisör önü 3, kablo kanalı 2 | 17 |
+| M5x25, başı kesilip 16 mm'ye kısaltılmış | Gaz amortisörünün ön pimi | 1 |
+| M4x20 yıldız başlı | Yan kulaklar 12, pedal yüzleri 6 | 18 |
+
+M5x40 ve M10x30 kullanılmıyor. M10 basılan parçalar için fazla büyük; M5x40 açı bloğundaki delikler arasında 1,1 mm duvar bırakıyor.
 
 ## Dayanım kontrolü
 
@@ -31,14 +45,14 @@ Doğrusal sonlu eleman hesabı, dolu PLA kabulü (E 3000 MPa, akma 45 MPa). Yük
 | Parça | En yüksek gerilme | Pay |
 |---|---|---|
 | Fren kolu | 23 MPa | 2,0 |
-| Yan kulaklar | 19 MPa | 2,3 |
-| Tabanlar | 17 MPa | 2,6 |
+| Yan kulaklar | 23 MPa | 2,0 |
+| Tabanlar | 20 MPa | 2,2 |
 | Fren desteği | 16 MPa | 2,8; katmanlara dik zorlanırsa (25 MPa kabulü) 1,5 |
 | Pedal yüzü | 16 MPa | 2,8 |
 
 Değerler vida, somun ve temas kenarlarından 1,5 mm uzakta okunmuştur. Tam kenarda hesap sıfır yarıçaplı köşe yüzünden sınırsız büyür ve anlamlı değildir; 1 mm uzakta taban ve kulakta 30 MPa'ya kadar çıkar. Somun altındaki ezilme elle hesapla en çok 17 MPa.
 
-İlk kontroldür, sertifika değildir. Darbe, yorulma, sünme ve baskı hataları hesapta yok. Taban çekmeceye doğru en çok 0,4 mm esner, boşluk 2,5 mm'dir. Gaz tabanı ayrıca çözülmedi; debriyajınkiyle aynı şekildedir ve daha az yük alır.
+İlk kontroldür, sertifika değildir. Darbe, yorulma, sünme ve baskı hataları hesapta yok. Taban çekmeceye doğru en çok 0,5 mm esner, boşluk 2,5 mm'dir. Gaz tabanı ayrıca çözülmedi; debriyajınkiyle aynı şekildedir ve daha az yük alır.
 
 ## Dosyalar
 
