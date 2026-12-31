@@ -8,7 +8,7 @@ import { Kinematik } from './kinematik.js';
 
 const RAD = Math.PI / 180;
 const GRUPLAR = ['sabit', 'kol', 'on', 'arka', 'yay', 'tpu', 'pim', 'yuz'];
-const METAL = /^(mil|civata|bilezik|vida|yuz_vida|pim|am_kapak|am_burc|am_mil|yay|profil|setskur|bacak|on_vida|kutu_vida|kutu_pvida|kutu_profil|kart_vida)/;
+const METAL = /^(mil|civata|vida|yuz_vida|pim|am_kapak|am_burc|am_mil|yay|profil|setskur|bacak|on_vida|kutu_vida|kutu_pvida|kutu_profil|kart_vida)/;
 const KABLO_RENK = { saglam: 0xff9f1a, kopuk: 0xff2f2f };
 
 export class Sahne3B {
