@@ -56,6 +56,50 @@
    ]
   },
   {
+   "dosya": "debriyaj_kulak_sol_x1.stl",
+   "ad": "Sol kulak",
+   "resim": "resim/debriyaj_kulak_sol_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "",
+   "gram": 21,
+   "dk": 43,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "debriyaj_kulak_sag_x1.stl",
+   "ad": "Sağ kulak (sensörlü)",
+   "resim": "resim/debriyaj_kulak_sag_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "",
+   "gram": 19,
+   "dk": 44,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
    "dosya": "ortak_dayama_on_x6.stl",
    "ad": "Bırakma dayaması",
    "resim": "resim/ortak_dayama_on_x6.jpg",
@@ -211,6 +255,28 @@
     0.478,
     0.322,
     0.702
+   ]
+  },
+  {
+   "dosya": "debriyaj_sensor_kapak_x1.stl",
+   "ad": "Sensör ve kablo kapağı",
+   "resim": "resim/debriyaj_sensor_kapak_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    50,
+    33,
+    6
+   ],
+   "olc": "",
+   "gram": 4,
+   "dk": 9,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
    ]
   },
   {
@@ -390,6 +456,28 @@
    ]
   },
   {
+   "dosya": "fren_sensor_kapak_x1.stl",
+   "ad": "Sensör ve kablo kapağı",
+   "resim": "resim/fren_sensor_kapak_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    50,
+    33,
+    6
+   ],
+   "olc": "",
+   "gram": 4,
+   "dk": 9,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
    "dosya": "gaz_taban_x1.stl",
    "ad": "Taban (kablo kanalı altında)",
    "resim": "resim/gaz_taban_x1.jpg",
@@ -409,6 +497,50 @@
     0.231,
     0.251,
     0.282
+   ]
+  },
+  {
+   "dosya": "gaz_kulak_sol_x1.stl",
+   "ad": "Sol kulak",
+   "resim": "resim/gaz_kulak_sol_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "",
+   "gram": 21,
+   "dk": 43,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
+   "dosya": "gaz_kulak_sag_x1.stl",
+   "ad": "Sağ kulak (sensörlü)",
+   "resim": "resim/gaz_kulak_sag_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    59,
+    65,
+    8
+   ],
+   "olc": "",
+   "gram": 19,
+   "dk": 44,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
    ]
   },
   {
@@ -522,6 +654,28 @@
    ]
   },
   {
+   "dosya": "gaz_sensor_kapak_x1.stl",
+   "ad": "Sensör ve kablo kapağı",
+   "resim": "resim/gaz_sensor_kapak_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA",
+   "boy": [
+    50,
+    33,
+    6
+   ],
+   "olc": "",
+   "gram": 4,
+   "dk": 9,
+   "renk": [
+    0.184,
+    0.498,
+    0.82
+   ]
+  },
+  {
    "dosya": "kutu_kanal_x1.stl",
    "ad": "Kablo kanalı",
    "resim": "resim/kutu_kanal_x1.jpg",
@@ -610,28 +764,6 @@
    ]
   },
   {
-   "dosya": "debriyaj_kulak_sol_x1.stl",
-   "ad": "Sol kulak",
-   "resim": "resim/debriyaj_kulak_sol_x1.jpg",
-   "adet": {
-    "debriyaj": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    59,
-    65,
-    8
-   ],
-   "olc": "mil yatağı (burç ya da 688ZZ)",
-   "gram": 21,
-   "dk": 43,
-   "renk": [
-    0.184,
-    0.498,
-    0.82
-   ]
-  },
-  {
    "dosya": "ortak_yatak_sol_x4.stl",
    "ad": "Basılmış burç (8x16x5)",
    "resim": "resim/ortak_yatak_sol_x4.jpg",
@@ -645,35 +777,13 @@
     16,
     5
    ],
-   "olc": "8 mm mil",
+   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
    "gram": 1,
    "dk": 3,
    "renk": [
     0.941,
     0.886,
     0.769
-   ]
-  },
-  {
-   "dosya": "debriyaj_kulak_sag_x1.stl",
-   "ad": "Sağ kulak (sensörlü)",
-   "resim": "resim/debriyaj_kulak_sag_x1.jpg",
-   "adet": {
-    "debriyaj": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    59,
-    65,
-    8
-   ],
-   "olc": "mil yatağı (burç ya da 688ZZ) ve sensör",
-   "gram": 19,
-   "dk": 45,
-   "renk": [
-    0.184,
-    0.498,
-    0.82
    ]
   },
   {
@@ -689,7 +799,7 @@
     22,
     8
    ],
-   "olc": "8 mm mil",
+   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
    "gram": 17,
    "dk": 31,
    "renk": [
@@ -711,35 +821,13 @@
     22,
     8
    ],
-   "olc": "8 mm mil ve mıknatıs",
+   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
    "gram": 17,
    "dk": 32,
    "renk": [
     0.847,
     0.204,
     0.31
-   ]
-  },
-  {
-   "dosya": "debriyaj_sensor_kapak_x1.stl",
-   "ad": "Sensör ve kablo kapağı",
-   "resim": "resim/debriyaj_sensor_kapak_x1.jpg",
-   "adet": {
-    "debriyaj": 1
-   },
-   "malzeme": "PLA",
-   "boy": [
-    50,
-    33,
-    6
-   ],
-   "olc": "sensör kartı",
-   "gram": 3,
-   "dk": 8,
-   "renk": [
-    0.184,
-    0.498,
-    0.82
    ]
   },
   {
@@ -755,7 +843,7 @@
     65,
     8
    ],
-   "olc": "mil yatağı (burç ya da 688ZZ)",
+   "olc": "Önce ölç: 688ZZ rulmanın dış çapı 16,0 mm, kalınlığı 5,0 mm olmalı",
    "gram": 20,
    "dk": 42,
    "renk": [
@@ -777,9 +865,9 @@
     65,
     8
    ],
-   "olc": "mil yatağı (burç ya da 688ZZ) ve sensör",
-   "gram": 18,
-   "dk": 46,
+   "olc": "Önce ölç: 688ZZ rulmanın dış çapı 16,0 mm, kalınlığı 5,0 mm olmalı",
+   "gram": 19,
+   "dk": 45,
    "renk": [
     0.184,
     0.498,
@@ -799,7 +887,7 @@
     22,
     8
    ],
-   "olc": "8 mm mil",
+   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
    "gram": 16,
    "dk": 33,
    "renk": [
@@ -821,79 +909,13 @@
     22,
     8
    ],
-   "olc": "8 mm mil ve mıknatıs",
+   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
    "gram": 16,
    "dk": 34,
    "renk": [
     0.847,
     0.204,
     0.31
-   ]
-  },
-  {
-   "dosya": "fren_sensor_kapak_x1.stl",
-   "ad": "Sensör ve kablo kapağı",
-   "resim": "resim/fren_sensor_kapak_x1.jpg",
-   "adet": {
-    "fren": 1
-   },
-   "malzeme": "PLA",
-   "boy": [
-    50,
-    33,
-    6
-   ],
-   "olc": "sensör kartı",
-   "gram": 3,
-   "dk": 8,
-   "renk": [
-    0.184,
-    0.498,
-    0.82
-   ]
-  },
-  {
-   "dosya": "gaz_kulak_sol_x1.stl",
-   "ad": "Sol kulak",
-   "resim": "resim/gaz_kulak_sol_x1.jpg",
-   "adet": {
-    "gaz": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    59,
-    65,
-    8
-   ],
-   "olc": "mil yatağı (burç ya da 688ZZ)",
-   "gram": 21,
-   "dk": 43,
-   "renk": [
-    0.184,
-    0.498,
-    0.82
-   ]
-  },
-  {
-   "dosya": "gaz_kulak_sag_x1.stl",
-   "ad": "Sağ kulak (sensörlü)",
-   "resim": "resim/gaz_kulak_sag_x1.jpg",
-   "adet": {
-    "gaz": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    59,
-    65,
-    8
-   ],
-   "olc": "mil yatağı (burç ya da 688ZZ) ve sensör",
-   "gram": 19,
-   "dk": 45,
-   "renk": [
-    0.184,
-    0.498,
-    0.82
    ]
   },
   {
@@ -909,7 +931,7 @@
     22,
     8
    ],
-   "olc": "8 mm mil",
+   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
    "gram": 16,
    "dk": 35,
    "renk": [
@@ -931,35 +953,13 @@
     22,
     8
    ],
-   "olc": "8 mm mil ve mıknatıs",
+   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
    "gram": 16,
    "dk": 36,
    "renk": [
     0.847,
     0.204,
     0.31
-   ]
-  },
-  {
-   "dosya": "gaz_sensor_kapak_x1.stl",
-   "ad": "Sensör ve kablo kapağı",
-   "resim": "resim/gaz_sensor_kapak_x1.jpg",
-   "adet": {
-    "gaz": 1
-   },
-   "malzeme": "PLA",
-   "boy": [
-    50,
-    33,
-    6
-   ],
-   "olc": "sensör kartı",
-   "gram": 3,
-   "dk": 8,
-   "renk": [
-    0.184,
-    0.498,
-    0.82
    ]
   },
   {
@@ -975,7 +975,7 @@
     127,
     23
    ],
-   "olc": "profilin yan yuvası ve kart boyu",
+   "olc": "Ölçü bekliyor: kart boyu ve profilin yan yuvası",
    "gram": 54,
    "dk": 99,
    "renk": [
@@ -997,7 +997,7 @@
     120,
     4
    ],
-   "olc": "kart boyu (çekmeceyle birlikte)",
+   "olc": "Ölçü bekliyor: kart boyu (çekmeceyle birlikte)",
    "gram": 12,
    "dk": 17,
    "renk": [
@@ -1019,7 +1019,7 @@
     42,
     2
    ],
-   "olc": "Ethernet soketi",
+   "olc": "Ölçü bekliyor: Ethernet soketi",
    "gram": 2,
    "dk": 4,
    "renk": [
@@ -1041,7 +1041,7 @@
     15,
     16
    ],
-   "olc": "profilin yan yuvası",
+   "olc": "Ölçü bekliyor: profilin yan yuvası",
    "gram": 2,
    "dk": 9,
    "renk": [
