@@ -2,7 +2,7 @@
 
 3D baskıyla evde yapılan sim yarış pedal seti: gaz, fren ve debriyaj. Pedalların konumunu hall sensörler okur, Arduino Leonardo bilgisayara oyun kolu olarak bildirir.
 
-**[Siteyi aç](https://maliwhitetea.github.io/PEDALSET/)**: 3D model, parça listesi, baskı tablası ve simülasyon.
+**[Siteyi aç](https://maliwhitetea.github.io/PEDALSET/)**: 3D model, parça listesi, baskı tablası, simülasyon ve alışveriş listesi.
 
 [![Pedal seti 3D modeli](https://maliwhitetea.github.io/PEDALSET/resim/model.jpg)](https://maliwhitetea.github.io/PEDALSET/alttan-kutu/)
 
@@ -20,7 +20,7 @@
 |---|---|
 | [`KAVRAM_ALTTAN_KUTU`](KAVRAM_ALTTAN_KUTU) | Güncel 3D model ve basılacak STL dosyaları (`baski`) |
 | [`BASKI_TABLASI`](BASKI_TABLASI) | Parçaları tablada gösteren sayfanın ortak kodu |
-| [`SITE`](SITE) | Sitenin ana sayfası |
+| [`SITE`](SITE) | Sitenin ana sayfası ve alışveriş listesi |
 | `KAVRAM_PEDAL_SETI`, `KAVRAM_FREN` | Eski modeller, bunları basma |
 | `PEDALSET.ino` ve yanındaki kodlar | Potansiyometreli ilk pedallar için yazılmış eski kod |
 

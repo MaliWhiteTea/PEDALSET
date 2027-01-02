@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PEDALSET</title>
-<meta name="description" content="3D baskıyla evde yapılan sim yarış pedal seti: model, baskı parçaları, tabla ve simülasyon.">
+<meta name="description" content="3D baskıyla evde yapılan sim yarış pedal seti: model, baskı parçaları, tabla, simülasyon ve alışveriş listesi.">
 <style>
 :root{--yazi:#1d232b;--soluk:#55606c;--cizgi:#d5dce3;--mavi:#1d5fa8;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:var(--yazi);font:16px/1.5 system-ui,sans-serif}a{color:var(--mavi)}img{display:block;width:100%;height:auto}
@@ -7,12 +7,13 @@
 header{background:#e9edf1;border-bottom:1px solid var(--cizgi)}header .ic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px;min-height:420px}
 h1{font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}header p{margin:0 0 22px;color:#414b56;font-size:18px;max-width:34ch}
 .dug{display:inline-block;padding:11px 20px;border-radius:7px;background:var(--mavi);color:#fff;font-weight:600;text-decoration:none}.dug:hover{background:#174d89}
-nav.ic{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:32px auto 28px}
+nav.ic{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:32px auto 28px}
 nav a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--cizgi);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}nav a:hover{border-color:var(--mavi)}nav a:hover h2{color:var(--mavi)}
 .res{aspect-ratio:16/10;overflow:hidden;background:#e9eef3}.res>img{width:100%;height:100%;object-fit:cover}.dort{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--cizgi)}.dort img{height:100%;object-fit:cover;min-height:0}
 .yan{padding:14px 16px 16px}h2{font-size:19px;margin:0 0 3px}nav p{margin:0;color:var(--soluk);font-size:15px}
 footer{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--cizgi);padding-top:18px!important;padding-bottom:36px!important;font-size:15px;color:var(--soluk)}
 :focus-visible{outline:3px solid #7fb2ec;outline-offset:2px}
+@media(max-width:1000px){nav.ic{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.ic{padding:0 16px}header .ic{grid-template-columns:1fr;gap:4px;padding-top:30px;min-height:0}header p{margin-bottom:18px;font-size:17px}nav.ic{grid-template-columns:1fr;gap:12px;margin:18px auto 22px}nav a{flex-direction:row;align-items:center}.res{flex:0 0 38%;aspect-ratio:4/3}.yan{padding:10px 14px}h2{font-size:17px}nav p{font-size:14px;line-height:1.4}}
 </style></head><body>
 <header><div class="ic"><div><h1>PEDALSET</h1><p>3D baskıyla evde yapılan sim yarış pedalları: gaz, fren ve debriyaj. Tasarım sürüyor, ilk baskı daha yapılmadı.</p><a class="dug" href="alttan-kutu/">3D modeli aç</a></div>
@@ -21,6 +22,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--cizgi
 <a href="alttan-kutu/baski/"><div class="res dort"><img src="alttan-kutu/baski/resim/gaz_on_kulak_sol_x1.jpg" alt=""><img src="alttan-kutu/baski/resim/gaz_kol_sag_x1.jpg" alt=""><img src="alttan-kutu/baski/resim/gaz_kulak_sag_x1.jpg" alt=""><img src="alttan-kutu/baski/resim/ortak_aci_blok_x2.jpg" alt=""></div><div class="yan"><h2>Parça listesi</h2><p>Basılacak parçalar, baskı ayarları ve STL dosyaları.</p></div></a>
 <a href="alttan-kutu/tabla/"><div class="res"><img src="resim/tabla.jpg" alt=""></div><div class="yan"><h2>Baskı tablası</h2><p>Parçaları sürükle, 22x22 cm tablaya nasıl sığdığını gör.</p></div></a>
 <a href="simulasyon/"><div class="res"><img src="resim/simulasyon.jpg" alt=""></div><div class="yan"><h2>Simülasyon</h2><p>Pedallara bas, oyuna giden değeri canlı izle.</p></div></a>
+<a href="alisveris/"><div class="res"><img src="resim/alisveris.jpg" alt="" style="object-position:left top"></div><div class="yan"><h2>Alışveriş listesi</h2><p>Alınacak parçalar, adetleri ve fiyatları.</p></div></a>
 </nav></main>
 <footer class="ic"><a href="https://github.com/MaliWhiteTea/PEDALSET">Kod ve çizimler (GitHub)</a><span><a href="eski-model/">Eski 3D model</a>, yalnız karşılaştırmak için. Onu basma.</span></footer>
 </body></html>
