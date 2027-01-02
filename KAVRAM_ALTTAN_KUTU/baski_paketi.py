@@ -16,10 +16,9 @@ ters = lambda v: tuple(-q for q in v)
 from baski_denetimi import YON
 
 # Satın alınan parçadan önce ölçülecek şey ve uygun aralığı; burada olmayan parça hemen basılabilir. Anahtar: parça ya da (pedal, parça)
-MIL_OLC = "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
+# Mil ölçülmez: hazır 8 mm silindirik pim (en çok 8,02 mm) bütün deliklere girer
 RULMAN_OLC = "688ZZ rulmanın dış çapı 16,0 mm, kalınlığı 5,0 mm olmalı"
-OLC = {"yatak_sag": MIL_OLC, "yatak_sol": MIL_OLC, "kol_sol": MIL_OLC,
-       "kol_sag": MIL_OLC + "; mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
+OLC = {"kol_sag": "mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
        ("fren", "kulak_sag"): RULMAN_OLC, ("fren", "kulak_sol"): RULMAN_OLC}
 # Ürünü ya da boyu daha seçilmemiş parçalar
 BEKLE = dict(kutu_govde="kart boyu ve profilin yan yuvası", kutu_kapak="kart boyu (çekmeceyle birlikte)", kutu_panel="Ethernet soketi", durdurucu="profilin yan yuvası")
