@@ -330,7 +330,7 @@ def parcalar(ped):
         ekle("civata_" + k[7:], "Dayama cıvatası (M5)", "#9aa1a9", "sabit", (90, *pat[1:]),
              vida_x(2.5, -KULAK_DIS, KAPAK_DIS if k == "dayama_arka" else KULAK_DIS, *q, 4.25, 5))
 
-    ekle("mil", "8 mm düz mil", "#eef1f4", "kol", (0, -38, -14), silx(4, -KULAK_DIS, KULAK_DIS))
+    ekle("mil", "Mil (hazır 8x50 mm silindirik pim)", "#eef1f4", "kol", (0, -38, -14), silx(4, -KULAK_DIS, KULAK_DIS))
 
     # Kollar
     kg = kol_sekli(c)
@@ -412,17 +412,17 @@ def parcalar(ped):
 
     # Yayın öndeki kulakları: yay değişirse yalnız bunlar ve arka ayak yeniden basılır
     v, u = c["P"]
-    if c["yer"] == (0,):           # iki kolun arasında: tek çatal, pim kolların arasında hapis
+    if c["yer"] == (0,):           # iki kolun arasında: tek çatal, pim iki kulağın kör deliklerinde hapis
         for x, k in ((-1, "sol"), (1, "sag")):                    # iki yarım, ortada birleşir
             b = [daire(5.2, 0, q) for q in GAZ_VIDA]
             ince = Sketch() + sar(*b, daire(4.9, v, u))
             s = yan_levha(ince, 2.1, 8.4) + yan_levha((Sketch() + sar(*b)) + (ince & dikd(-9, v - 5.8, 0, 90)), .05, 2.2)
             for q in GAZ_VIDA:
                 s -= silx(V4, -1, 9, 0, q)
-            s -= silx(V5 - .1, -1, 9, v, u)
+            s -= silx(V5 - .1, -1, 7.75, v, u)      # kör delik: kol pimin yalnız kenarını örtüyor, pimi bu dip tutar
             ekle("on_kulak_" + k, "Yay kulağı", YAY_RENK, "kol", (x * 8, 40, 0), s if x > 0 else mirror(s, Plane.YZ))
         ekle("vida_kulak", "Yay kulağı vidaları (M4, gömme)", "#9aa1a9", "kol", (60, 0, 4), [vida_x(2, KOL_SOMUN - KOL_DIS, KOL_DIS - KOL_BAS, 0, q, 3.8, 2.2) for q in GAZ_VIDA])
-        ekle("pim_on", "Amortisörün ön pimi (M5x16 setskur)", "#9aa1a9", "kol", (40, 40, 0), silx(2.5, -8, 8, v, u))
+        ekle("pim_on", "Amortisörün ön pimi (hazır 5x15 mm silindirik pim)", "#9aa1a9", "kol", (40, 40, 0), silx(2.5, -7.5, 7.5, v, u))
     else:                          # kolun dışında: pedal yüzünün iki vidasıyla tutulan düz levha
         ps = []
         for x in c["yer"]:

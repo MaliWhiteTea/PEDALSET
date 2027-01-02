@@ -109,8 +109,9 @@ if __name__ == "__main__":
             continue
         for s in p.liste(q["s"])[:1]:
             boy, temas, cik, ince = denetle(s, YON[q["k"]])
+            # Gaz yay kulağında pimin dibi tablaya yatan 3 katlık taban; yük taşımaz, yalnız pimi tutar
             sorun = [f"köprü {c}" for c in cik if c[0] > KOPRU] + (["tabla temasi az"] if temas < 20 else []) \
-                + (["ince duvar"] if ince < DUVAR - .02 else []) + (["tablaya sığmıyor"] if max(boy[:2]) > TABLA else [])
+                + (["ince duvar"] if ince < (.6 if ped == "gaz" and q["k"].startswith("on_kulak") else DUVAR) - .02 else []) + (["tablaya sığmıyor"] if max(boy[:2]) > TABLA else [])
             hata |= bool(sorun)
             print(f"{ped:9}{q['k']:13} {boy[0]:.0f}x{boy[1]:.0f}x{boy[2]:.0f} mm, temas {temas:.0f} mm2, en ince {ince:.1f}, "
                   f"köprüler {[c[:2] for c in cik if c[0] > 3][:8]} {'SORUN ' + str(sorun) if sorun else 'uygun'}")

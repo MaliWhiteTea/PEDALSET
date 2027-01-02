@@ -23,7 +23,7 @@ Kart kutusunun pedalların altında, iki profilin arasında durduğu deneme sür
 
 - Her sensörün üç teli birbirine sarılı geçebilir: tel 1,3 mm, demet 2,8 mm. Bütün yol 3,2 mm'lik demetle denetlendi.
 - Gaz yay kulağının ve fren iticisinin vidaları M4x30 bombe başlı (ISO 7380). Silindir başlı M4 yuvaya sığmaz, yan kulağa değer. Somun sol koldaki altıgen yuvaya girer.
-- Mile bilezik gerekmez: burç ve rulman yan kulağa içeriden girer, dışarı kaçmasını kulaktaki omuz, içeri kaçmasını kol önler. Mil 50 mm; iki koldaki setskurlar sıkılır.
+- Mile bilezik gerekmez: burç ve rulman yan kulağa içeriden girer, dışarı kaçmasını kulaktaki omuz, içeri kaçmasını kol önler. Mil, hazır 8x50 mm silindirik pimdir, kesilmez; iki koldaki setskurlar sıkılır.
 - Mil kulakların dışına, profil vidalarının kulelerine kayamaz. Bu yüzden mil sonradan yandan sokulmaz: kulaklar, burçlar, mil ve kollar birleştirilip tabana birlikte indirilir.
 
 ## Sensör kartı
@@ -40,8 +40,11 @@ Tasarım eldeki vidalara göre uyarlandı (boylar başsız).
 | Eldeki vida | Yeri | Adet |
 |---|---|---|
 | M5x25 yıldız başlı | Taban-profil 12, amortisör önü 3, kablo kanalı 2 | 17 |
-| M5x25, başı kesilip 16 mm'ye kısaltılmış | Gaz amortisörünün ön pimi | 1 |
 | M4x20 yıldız başlı | Yan kulaklar 12, pedal yüzleri 6 | 18 |
+
+Gaz amortisörünün ön pimi hazır 5x15 mm silindirik pimdir. İki yay kulağının kör deliklerinde durur; kulaklar birleştirilirken araya konur, sonradan yandan girmez.
+
+Silindirik pimler genelde m6 toleranslıdır (8 mm'de 0,006-0,015 mm kalın). Baskı burçta (8,3 mm delik) sorun olmaz. Frendeki 688ZZ rulmana sıkı geçer: hesapla yaklaşık 350-1400 N ister, elle itilmez. Mengeneyle ya da çekiçle, yalnız rulmanın iç bileziğine basan bir boruyla çakılır; iki kol, ikinci rulmandan önce mile geçirilir. h8 ya da h6 toleranslı pim elle geçer.
 
 M5x40 ve M10x30 kullanılmıyor. M10 basılan parçalar için fazla büyük; M5x40 açı bloğundaki delikler arasında 1,1 mm duvar bırakıyor.
 
