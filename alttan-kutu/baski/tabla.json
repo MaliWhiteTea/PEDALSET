@@ -78,6 +78,29 @@
    ]
   },
   {
+   "dosya": "ortak_yatak_sol_x4.stl",
+   "ad": "Basılmış burç (8x16x5)",
+   "resim": "resim/ortak_yatak_sol_x4.jpg",
+   "adet": {
+    "debriyaj": 2,
+    "gaz": 2
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    16,
+    16,
+    5
+   ],
+   "olc": "",
+   "gram": 1,
+   "dk": 3,
+   "renk": [
+    0.941,
+    0.886,
+    0.769
+   ]
+  },
+  {
    "dosya": "debriyaj_kulak_sag_x1.stl",
    "ad": "Sağ kulak (sensörlü)",
    "resim": "resim/debriyaj_kulak_sag_x1.jpg",
@@ -121,6 +144,28 @@
     0.29,
     0.314,
     0.345
+   ]
+  },
+  {
+   "dosya": "debriyaj_kol_sol_x1.stl",
+   "ad": "Sol kol",
+   "resim": "resim/debriyaj_kol_sol_x1.jpg",
+   "adet": {
+    "debriyaj": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "",
+   "gram": 17,
+   "dk": 31,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
    ]
   },
   {
@@ -299,6 +344,28 @@
     0.231,
     0.251,
     0.282
+   ]
+  },
+  {
+   "dosya": "fren_kol_sol_x1.stl",
+   "ad": "Sol kol",
+   "resim": "resim/fren_kol_sol_x1.jpg",
+   "adet": {
+    "fren": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "",
+   "gram": 16,
+   "dk": 33,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
    ]
   },
   {
@@ -544,6 +611,28 @@
    ]
   },
   {
+   "dosya": "gaz_kol_sol_x1.stl",
+   "ad": "Sol kol",
+   "resim": "resim/gaz_kol_sol_x1.jpg",
+   "adet": {
+    "gaz": 1
+   },
+   "malzeme": "PLA+ ya da PETG",
+   "boy": [
+    96,
+    22,
+    8
+   ],
+   "olc": "",
+   "gram": 16,
+   "dk": 35,
+   "renk": [
+    0.847,
+    0.204,
+    0.31
+   ]
+  },
+  {
    "dosya": "gaz_yuz_x1.stl",
    "ad": "Pedal yüzü",
    "resim": "resim/gaz_yuz_x1.jpg",
@@ -764,51 +853,6 @@
    ]
   },
   {
-   "dosya": "ortak_yatak_sol_x4.stl",
-   "ad": "Basılmış burç (8x16x5)",
-   "resim": "resim/ortak_yatak_sol_x4.jpg",
-   "adet": {
-    "debriyaj": 2,
-    "gaz": 2
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    16,
-    16,
-    5
-   ],
-   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
-   "gram": 1,
-   "dk": 3,
-   "renk": [
-    0.941,
-    0.886,
-    0.769
-   ]
-  },
-  {
-   "dosya": "debriyaj_kol_sol_x1.stl",
-   "ad": "Sol kol",
-   "resim": "resim/debriyaj_kol_sol_x1.jpg",
-   "adet": {
-    "debriyaj": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    96,
-    22,
-    8
-   ],
-   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
-   "gram": 17,
-   "dk": 31,
-   "renk": [
-    0.847,
-    0.204,
-    0.31
-   ]
-  },
-  {
    "dosya": "debriyaj_kol_sag_x1.stl",
    "ad": "Sağ kol (mıknatıslı)",
    "resim": "resim/debriyaj_kol_sag_x1.jpg",
@@ -821,7 +865,7 @@
     22,
     8
    ],
-   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
+   "olc": "Önce ölç: mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
    "gram": 17,
    "dk": 32,
    "renk": [
@@ -875,28 +919,6 @@
    ]
   },
   {
-   "dosya": "fren_kol_sol_x1.stl",
-   "ad": "Sol kol",
-   "resim": "resim/fren_kol_sol_x1.jpg",
-   "adet": {
-    "fren": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    96,
-    22,
-    8
-   ],
-   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
-   "gram": 16,
-   "dk": 33,
-   "renk": [
-    0.847,
-    0.204,
-    0.31
-   ]
-  },
-  {
    "dosya": "fren_kol_sag_x1.stl",
    "ad": "Sağ kol (mıknatıslı)",
    "resim": "resim/fren_kol_sag_x1.jpg",
@@ -909,31 +931,9 @@
     22,
     8
    ],
-   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
+   "olc": "Önce ölç: mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
    "gram": 16,
    "dk": 34,
-   "renk": [
-    0.847,
-    0.204,
-    0.31
-   ]
-  },
-  {
-   "dosya": "gaz_kol_sol_x1.stl",
-   "ad": "Sol kol",
-   "resim": "resim/gaz_kol_sol_x1.jpg",
-   "adet": {
-    "gaz": 1
-   },
-   "malzeme": "PLA+ ya da PETG",
-   "boy": [
-    96,
-    22,
-    8
-   ],
-   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)",
-   "gram": 16,
-   "dk": 35,
    "renk": [
     0.847,
     0.204,
@@ -953,7 +953,7 @@
     22,
     8
    ],
-   "olc": "Önce ölç: mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
+   "olc": "Önce ölç: mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)",
    "gram": 16,
    "dk": 36,
    "renk": [

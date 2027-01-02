@@ -62,7 +62,7 @@
    5
   ],
   "cm3": 0.7347792517664825,
-  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
+  "olc": ""
  },
  {
   "dosya": "debriyaj_kulak_sag_x1.stl",
@@ -129,7 +129,7 @@
    8
   ],
   "cm3": 13.99162554720519,
-  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
+  "olc": ""
  },
  {
   "dosya": "debriyaj_kol_sag_x1.stl",
@@ -150,7 +150,7 @@
    8
   ],
   "cm3": 13.801424124111161,
-  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
+  "olc": "mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
  },
  {
   "dosya": "ortak_yuz_x2.stl",
@@ -385,7 +385,7 @@
    8
   ],
   "cm3": 13.758529403755066,
-  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
+  "olc": ""
  },
  {
   "dosya": "fren_kol_sag_x1.stl",
@@ -406,7 +406,7 @@
    8
   ],
   "cm3": 13.556143246728201,
-  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
+  "olc": "mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
  },
  {
   "dosya": "fren_aci_blok_x1.stl",
@@ -658,7 +658,7 @@
    8
   ],
   "cm3": 13.525433256111048,
-  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun)"
+  "olc": ""
  },
  {
   "dosya": "gaz_kol_sag_x1.stl",
@@ -679,7 +679,7 @@
    8
   ],
   "cm3": 13.368277063654789,
-  "olc": "mil çapı 8,0 mm olmalı (7,9 ile 8,05 arası uygun); mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
+  "olc": "mıknatıs 6,0×3,0 mm olmalı (çap en çok 6,1, kalınlık en çok 3,1)"
  },
  {
   "dosya": "gaz_yuz_x1.stl",
